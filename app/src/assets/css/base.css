@@ -1,0 +1,26 @@
+/* ================= */
+/* |      Body     | */
+/* ================= */
+
+:root {
+     --beige: #fffbf3;
+     --brown: #996633;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: "DMSerifDisplay", serif;
+}
+
+body {
+    background-color: #fffbf3;
+}
+
+::selection {
+    background-color: #996633;
+    color: #fffbf3;
+}
+
