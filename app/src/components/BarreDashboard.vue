@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
-
+const emit = defineEmits(['changer-page']);
 // menu burger
 const montrerMenu = ref(false)
 const basculerMenuMobile = () => {
@@ -78,7 +78,8 @@ const modulesDispo = computed(() => {
             </div>
         </div>
         <div class="dashboard font-serif">
-            <a v-for="m in modulesDispo" :key="m.titre" :href="m.href" class="blanc">{{ m.titre }}</a>
+            <a v-for="m in modulesDispo" :key="m.titre" href="#" @click.prevent="$emit('changer-page', m.titre)"
+                class="blanc">{{ m.titre }}</a>
         </div>
     </aside>
 </template>
@@ -156,6 +157,7 @@ a {
     text-align: left;
     font-size: 1.5rem;
     font-weight: bold;
+    box-sizing: border-box;
 }
 
 a:hover {
@@ -222,13 +224,13 @@ a:hover {
     .dashboard {
         padding: 1.5rem 0;
         flex-direction: column;
-        gap: 2rem;
+        gap: 1.5rem;
         align-items: center;
         /* justify-content: space-evenly; */
     }
 
     a {
-        font-size: 2.5rem;
+        font-size: 2rem;
         margin-top: 0;
         text-align: center;
         padding: 1rem;

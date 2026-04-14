@@ -1,6 +1,6 @@
 <?php
 
-namespace core/database/Database;
+namespace core\database\config;
 
 use PDO;
 use PDOException;
