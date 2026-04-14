@@ -105,6 +105,10 @@ h2 {
   width: 38%; 
 }
 
+button:hover {
+    background-color: #996633;
+}
+
 .bloc-droite {
   width: 55%;
   display: flex;

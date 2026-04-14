@@ -1,15 +1,43 @@
-<script setup></script>
+<script setup>
+import { ref } from 'vue'
+
+// menu burger
+const montrerMenu = ref(false)
+const basculerMenuMobile = () => {
+    montrerMenu.value = !montrerMenu.value
+};
+</script>
 
 <template>
-    <aside class="blanc">
+    <button class="burger-btn" @click="basculerMenuMobile">
+        <svg v-if="!montrerMenu" viewBox="0 0 24 24" fill="none" stroke="#996633" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg v-else viewBox="0 0 24 24" fill="none" stroke="#996633" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+    <aside class="blanc" :class="{ 'ouvert': montrerMenu }">
         <div class="profil font-serif">
-            <h2 class="font-serif">Prenom</h2>
-            <h2 class="font-serif">Nom</h2>
+            <div class="avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#996633" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="noms">
+                <h2 class="font-serif">Prenom</h2>
+                <h2 class="font-serif">Nom</h2>
+            </div>
         </div>
         <div class="dashboard font-serif">
-            <a href="">Accueil</a>
-            <a href="">Incidents</a>
-            <a href="">Annonces</a>
+            <a class="blanc" href="">Accueil</a>
+            <a class="blanc" href="">Incidents</a>
+            <a class="blanc" href="">Annonces</a>
         </div>
     </aside>
 </template>
@@ -17,17 +45,21 @@
 <style scoped>
 aside {
     background-color: #996633;
-    /* color: #fffbf3; */
     width: 25%;
     height: 100vh;
     display: flex;
     flex-direction: column;
+    align-items: start;
+    position: sticky;
+    top: 0;
+    gap: 1rem;
     align-items: center;
-    /* padding-top: 2%; */
+    justify-content: center;
 }
 
+
 .profil {
-    text-align: center;
+    /* text-align: center; */
     background-color: #d7ae85;
     width: 100%;
     height: 25%;
@@ -35,25 +67,129 @@ aside {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-evenly;
     /* gap: 5%; */
     font-weight: normal;
+}
+
+.avatar {
+    width: 5rem;
+    height: 5rem;
+    background-color: #fffbf3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: #996633 0.25rem solid;
+}
+
+.avatar svg {
+    width: 4rem;
+    height: 4rem;
+}
+
+.noms {
+    text-align: center;
+}
+
+.noms h2 {
+    margin: 0;
 }
 
 .dashboard {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    /* justify-content: space-between; */
+    align-items: start;
     height: 100%;
+    width: 100%;
 }
 
 a {
-    margin-top: 20%;
-    padding: 3%;
+    width: 100%;
+    padding: 1rem 2rem;
     text-decoration: none;
-    color: #fffbf3;
+    text-align: left;
     font-size: 1.5rem;
     font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.burger-btn {
+    /* Invisible sur grand écran */
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    aside {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 1000;
+        /* justify-content: center; */
+    }
+
+    .burger-btn {
+        display: block;
+    }
+
+    .burger-btn {
+        display: block;
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 2005;
+        /*pour être au dessus du aside*/
+    }
+
+    aside.ouvert {
+        transform: translateX(0);
+    }
+
+    .profil {
+        flex-direction: column;
+        padding: 1.5rem 0;
+        /* align-items: center; */
+        /* justify-content: space-evenly; */
+    }
+
+    .noms {
+        width: 50%;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .dashboard {
+        padding: 1.5rem 0;
+        flex-direction: column;
+        gap: 2rem;
+        align-items: center;
+        /* justify-content: space-evenly; */
+    }
+
+    a {
+        font-size: 2.5rem;
+        margin-top: 0;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
 }
 </style>

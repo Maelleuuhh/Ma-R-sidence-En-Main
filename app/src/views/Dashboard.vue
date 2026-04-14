@@ -1,13 +1,15 @@
 <script setup>
 import BarreDashboard from '../components/BarreDashboard.vue';
-import PageDashboard from '../components/PageDashboard.vue';
+import Acceuil from '../components/Acceuil.vue';
+import Incidents from '../components/Incidents.vue';
+
 </script>
 
 <template>
     <div class="dashboard">
         <BarreDashboard />
         <div class="droite">
-            <PageDashboard />
+            <Incidents/>
         </div>
     </div>
 </template>

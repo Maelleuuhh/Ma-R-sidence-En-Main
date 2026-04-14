@@ -155,6 +155,10 @@ h3 {
   margin-left: 0; 
 }
 
+button:hover {
+    background-color: #996633;
+}
+
 .svg {
     position: relative;
     display: block;
