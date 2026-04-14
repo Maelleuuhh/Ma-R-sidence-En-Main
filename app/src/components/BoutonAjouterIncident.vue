@@ -1,0 +1,32 @@
+<template>
+  <div class="container-action">
+        <button class="font-serif btn-ajouter">Ajouter un incident</button>
+    </div>
+</template>
+
+<style scoped>
+
+.container-action {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.btn-ajouter {
+  background-color: #963;
+  color: #fffbf3;
+  border: none;
+  border-radius: 25px;
+  padding: 1%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-ajouter:hover {
+    background-color: #D4B291;
+    text-decoration: underline;
+}
+
+
+</style>
