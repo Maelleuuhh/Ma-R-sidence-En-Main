@@ -1,7 +1,7 @@
 <script setup>
 import BarreDashboard from '../components/BarreDashboard.vue';
 import Acceuil from '../components/Acceuil.vue';
-import Incidents from '../components/Incidents.vue';
+import Incidents from '../components/Incidents.vue'
 
 </script>
 
@@ -9,7 +9,8 @@ import Incidents from '../components/Incidents.vue';
     <div class="dashboard">
         <BarreDashboard />
         <div class="droite">
-            <Incidents/>
+            <!-- <Incidents/> -->
+            <Acceuil/>
         </div>
     </div>
 </template>

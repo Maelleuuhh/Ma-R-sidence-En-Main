@@ -1,11 +1,54 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 // menu burger
 const montrerMenu = ref(false)
 const basculerMenuMobile = () => {
     montrerMenu.value = !montrerMenu.value
 };
+
+//role: resident, entreprise, syndic, proprio
+const role = ref('syndic');
+// modules: Accueil, Incidents, Annonces, Appels d'offres, Devis, Votes, Voisins
+const module = [{
+    titre: 'Accueil',
+    href: '',
+    roles: ['resident', 'entreprise', 'syndic', 'proprio']
+},
+{
+    titre: 'Incidents',
+    href: '',
+    roles: ['resident', 'syndic', 'proprio']
+},
+{
+    titre: 'Annonces',
+    href: '',
+    roles: ['resident', 'proprio', 'syndic']
+},
+{
+    titre: 'Appels d\'offres',
+    href: '',
+    roles: ['proprio', 'entreprise', 'syndic']
+},
+{
+    titre: 'Devis',
+    href: '',
+    roles: ['proprio', 'syndic']
+},
+{
+    titre: 'Votes',
+    href: '',
+    roles: ['syndic']
+},
+{
+    titre: 'Voisins',
+    href: '',
+    roles: ['resident', 'syndic', 'proprio']
+}
+];
+const modulesDispo = computed(() => {
+    return module.filter(m => m.roles.includes(role.value));
+});
 </script>
 
 <template>
@@ -35,9 +78,7 @@ const basculerMenuMobile = () => {
             </div>
         </div>
         <div class="dashboard font-serif">
-            <a class="blanc" href="">Accueil</a>
-            <a class="blanc" href="">Incidents</a>
-            <a class="blanc" href="">Annonces</a>
+            <a v-for="m in modulesDispo" :key="m.titre" :href="m.href" class="blanc">{{ m.titre }}</a>
         </div>
     </aside>
 </template>
@@ -46,6 +87,8 @@ const basculerMenuMobile = () => {
 aside {
     background-color: #996633;
     width: 25%;
+    min-width: 250px;
+    /* max-width: 350px; */
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -54,7 +97,8 @@ aside {
     top: 0;
     gap: 1rem;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    /* overflow-y: auto */
 }
 
 
@@ -97,6 +141,7 @@ aside {
 }
 
 .dashboard {
+    padding-top: 0.5rem;
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -117,6 +162,7 @@ a:hover {
     text-decoration: underline;
 }
 
+/*======================== Responsive ========================*/
 .burger-btn {
     /* Invisible sur grand écran */
     display: none;

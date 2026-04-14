@@ -68,7 +68,7 @@
         </div>
       </div>
       
-      <button type="submit" class="font-seasons">S'insrire</button>
+      <button type="submit" class="font-seasons">S'inscrire</button>
       <button type="submit" class="font-seasons">Se connecter à votre compte</button>
     </form>
 </div>
