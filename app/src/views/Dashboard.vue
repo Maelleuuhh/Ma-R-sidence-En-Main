@@ -1,5 +1,5 @@
 <script setup>
-import { ref, shallowRef } from 'vue';
+import { ref, shallowRef,  provide } from 'vue';
 import BarreDashboard from '../components/BarreDashboard.vue';
 import Acceuil from '../components/Acceuil.vue';
 import Incidents from '../components/Incidents.vue'
@@ -7,6 +7,10 @@ import Annonces from '../components/Annonces.vue'
 import AppelsOffres from '../components/AppelOffreRecent.vue'
 import Devis from '../components/Devis.vue'
 import Voisins from '../components/Voisins.vue'
+
+//role: resident, entreprise, syndic, proprio
+const role = ref('proprio');
+provide('role', role);
 
 const componentActif = shallowRef(Acceuil);
 

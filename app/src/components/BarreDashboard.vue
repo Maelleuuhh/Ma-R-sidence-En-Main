@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, inject } from 'vue'
 const emit = defineEmits(['changer-page']);
 // menu burger
 const montrerMenu = ref(false)
@@ -8,7 +8,9 @@ const basculerMenuMobile = () => {
 };
 
 //role: resident, entreprise, syndic, proprio
-const role = ref('syndic');
+// const role = ref('syndic');
+const role = inject('role');
+
 // modules: Accueil, Incidents, Annonces, Appels d'offres, Devis, Votes, Voisins
 const module = [{
     titre: 'Accueil',

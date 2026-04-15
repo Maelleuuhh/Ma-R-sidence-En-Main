@@ -1,38 +1,38 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, inject } from 'vue';
 
 //role: syndic, proprio
 // const role = ref('proprio');
-const role = ref('syndic');
+const role = inject('role');
 
 const appelsDOffres = ref([
     {
         id: 1,
-        titre: "Rénovation complète du hall d'entrée",
+        titre: "Peinture dans le hall d'entrée",
         date_mise_en_ligne: "2026-04-01 10:00:00",
         date_expiration: "2026-05-15 23:59:59",
-        choixProprio: null,
+        choixProprio: 103,
         devis: [
             {
                 id: 101,
-                titre_devis: "Devis Peinture et Sols",
-                nom: "Bâti Rénov Pro",
+                titre_devis: "Devis Peinture",
+                nom: "De Vinci",
                 fichier: "../assets/images/devis/cdc.pdf",
-                votes: 12
+                votes: 2
             },
             {
                 id: 102,
-                titre_devis: "Devis Hall Premium",
-                nom: "Azur Décoration",
+                titre_devis: "Devis peinture hall",
+                nom: "Van Gogh",
                 fichier: "../assets/images/devis/cdc.pdf",
-                votes: 45
+                votes: 37
             },
             {
                 id: 103,
-                titre_devis: "Devis Rénovation Standard",
-                nom: "Dupont Frères",
+                titre_devis: "Devis peinture et décoration du hall",
+                nom: "Michel-Ange",
                 fichier: "../assets/images/devis/cdc.pdf",
-                votes: 8
+                votes: 16
             }
         ]
     },
@@ -45,15 +45,15 @@ const appelsDOffres = ref([
         devis: [
             {
                 id: 201,
-                titre_devis: "Devis Vert Basic",
-                nom: "Eco Paysage",
+                titre_devis: "Devis entretien des espaces verts",
+                nom: "Edward Jardin d'argent",
                 fichier: "../assets/images/devis/cdc.pdf",
                 votes: 20
             },
             {
                 id: 202,
-                titre_devis: "Devis Premium Entretien",
-                nom: "Jardins de Provence",
+                titre_devis: "Devis entretien et elagage des espaces verts",
+                nom: "Hulk Jardin",
                 fichier: "../assets/images/devis/cdc.pdf",
                 votes: 20
             }
@@ -61,24 +61,54 @@ const appelsDOffres = ref([
     },
     {
         id: 3,
-        titre: "Mise aux normes de l'ascenseur principal",
+        titre: "Réparation de l'ascenseur",
         date_mise_en_ligne: "2026-04-12 14:15:00",
         date_expiration: "2026-08-30 23:59:59",
         choixProprio: null,
         devis: [
             {
                 id: 301,
-                titre_devis: "Mise aux normes sécurité",
-                nom: "Elevator Services",
+                titre_devis: "devis réparation express",
+                nom: "AscenSoeurs",
                 fichier: "../assets/images/devis/cdc.pdf",
                 votes: 5
             },
             {
                 id: 302,
-                titre_devis: "Modernisation complète",
-                nom: "Ascenseurs Azur",
+                titre_devis: "devis intervention rapide",
+                nom: "KONE Ascenseurs",
                 fichier: "../assets/images/devis/cdc.pdf",
                 votes: 32
+            },
+            {
+                id: 303,
+                titre_devis: "devis réparation ascenseur",
+                nom: "Claude François Elec",
+                fichier: "../assets/images/devis/cdc.pdf",
+                votes: 0
+            }
+        ]
+    },
+    {
+        id: 4,
+        titre: "Deratisation du local poubelles",
+        date_mise_en_ligne: "2026-03-11 11:11:11",
+        date_expiration: "2026-11-11 11:11:11",
+        choixProprio: null,
+        devis: [
+            {
+                id: 401,
+                titre_devis: "Devis deratisation local poubelles",
+                nom: "Ratatouille Services",
+                fichier: "../assets/images/devis/cdc.pdf",
+                votes: 18
+            },
+            {
+                id: 402,
+                titre_devis: "Devis deratisation et désinfection local poubelles",
+                nom: "Maitre Splinters",
+                fichier: "../assets/images/devis/cdc.pdf",
+                votes: 25
             }
         ]
     }
@@ -129,7 +159,8 @@ const classerDevis = (listeDevis) => {
                     <div class="classement">
                         <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id">
                             <div class="infos-devis">
-                                <p class="marronf">{{ devis.titre_devis }} <span class="entreprise marronc">par {{ devis.nom }}</span></p>
+                                <p class="marronf">{{ devis.titre_devis }} <span class="entreprise marronc">par {{
+                                    devis.nom }}</span></p>
                                 <p class="nb-vote blanc">{{ devis.votes }} vote<span v-if="devis.votes > 1">s</span></p>
                             </div>
                         </div>
@@ -231,6 +262,7 @@ form {
     border-radius: 20px;
     cursor: pointer;
     /* width: 100%; */
+    /* height: 3rem; */
     /* margin-top: 0.8rem; */
 }
 
@@ -270,6 +302,7 @@ form {
 .dots {
     color: #D4B291;
 }
+
 .classement {
     display: flex;
     flex-direction: column;
