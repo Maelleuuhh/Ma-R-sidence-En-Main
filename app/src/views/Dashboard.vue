@@ -3,9 +3,9 @@ import { ref, shallowRef } from 'vue';
 import BarreDashboard from '../components/BarreDashboard.vue';
 import Acceuil from '../components/Acceuil.vue';
 import Incidents from '../components/Incidents.vue'
-import Annonces from '../components/Annonces3.vue'
+import Annonces from '../components/Annonces.vue'
 import AppelsOffres from '../components/AppelOffreRecent.vue'
-import Devis from '../components/DevisVoter.vue'
+import Devis from '../components/Devis.vue'
 import Voisins from '../components/Voisins.vue'
 
 const componentActif = shallowRef(Acceuil);

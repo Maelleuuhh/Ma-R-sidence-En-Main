@@ -1,12 +1,12 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref} from 'vue';
 
 const voisins = ref([
-    { id: 4, prenom: 'Maxime', nom: 'Santarelli', appartement: 'F23', telephone: '06 05 04 03 04', email: 'maxime.santarelli@etu.unice.fr' },
-    { id: 1, prenom: 'Louis', nom: 'Ciebiera', appartement: 'J??', telephone: '06 05 04 03 01', email: 'louis.ciebiera@etu.unice.fr' },
-    { id: 3, prenom: 'Maëlle', nom: 'Robert', appartement: 'D17', telephone: '06 05 04 03 03', email: 'maelle.robert@etu.unice.fr' },
-    { id: 2, prenom: 'Reese', nom: 'Dode', appartement: 'M28', telephone: '06 05 04 03 02', email: 'reese.dode@etu.unice.fr' },
-    { id: 5, prenom: 'Kylian', nom: 'Mbappe', appartement: 'D20', telephone: 'indisponible', email: 'kylian.mbappe@realmadrid.com' }
+    { id: 4, prenom: 'Maxime', nom: 'Santarelli', appartement: 'F23', telephone: '05 02 23 20 05', email: 'maxime.santarelli@etu.unice.fr' },
+    { id: 1, prenom: 'Louis', nom: 'Ciebiera', appartement: 'J??', telephone: '04 00 07 20 04', email: 'louis.ciebiera@etu.unice.fr' },
+    { id: 3, prenom: 'Maëlle', nom: 'Robert', appartement: 'D17', telephone: '07 17 12 20 05', email: 'maelle.robert@etu.unice.fr' },
+    { id: 2, prenom: 'Reese', nom: 'Dode', appartement: 'M28', telephone: '06 28 03 20 05', email: 'reese.dode@etu.unice.fr' },
+    { id: 7, prenom: 'Antoine', nom: 'Griezmann', appartement: 'M21', telephone: '07 15 07 20 18', email: 'antoine.griezmann@champion.fr' },
 ]);
 
 </script>
@@ -23,7 +23,7 @@ const voisins = ref([
             <div v-for="voisin in voisins" :key="voisin.id" class="carre-marronc">
 
                 <div class="bloc-image">
-                    <div class="avatar-cercle font-seasons blanc">
+                    <div class="cercle font-seasons blanc">
                         {{ voisin.prenom.charAt(0) }}{{ voisin.nom.charAt(0) }}
                     </div>
                 </div>
@@ -75,7 +75,7 @@ const voisins = ref([
     box-sizing: border-box;
 }
 
-.avatar-cercle {
+.cercle {
     width: 6rem;
     height: 8rem;
     background-color: #996633;
@@ -128,7 +128,7 @@ const voisins = ref([
         padding: 1rem;
     }
 
-    .avatar-cercle {
+    .cercle {
         width: 5rem;
         height: 6rem;
         font-size: 1.8rem;
