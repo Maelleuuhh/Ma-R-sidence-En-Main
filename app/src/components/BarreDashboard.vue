@@ -67,7 +67,7 @@ const modulesDispo = computed(() => {
     </button>
     <aside class="blanc" :class="{ 'ouvert': montrerMenu }">
         <div class="profil font-serif">
-            <div class="avatar">
+            <div class="avatar" @click.prevent="$emit('changer-page', 'Profil')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#996633" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -75,8 +75,8 @@ const modulesDispo = computed(() => {
                 </svg>
             </div>
             <div class="noms">
-                <h2 class="font-serif">Prenom</h2>
-                <h2 class="font-serif">Nom</h2>
+                <h2 class="font-serif">Antoine</h2>
+                <h2 class="font-serif">Griezmann</h2>
             </div>
         </div>
         <div class="dashboard font-serif">
@@ -128,6 +128,7 @@ aside {
     align-items: center;
     justify-content: center;
     border: #996633 0.25rem solid;
+    cursor: pointer;
 }
 
 .avatar svg {

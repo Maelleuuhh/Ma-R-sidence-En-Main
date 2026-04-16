@@ -9,14 +9,16 @@ import Devis from '../components/Devis.vue'
 import Voisins from '../components/Voisins.vue'
 import AjoutIncident from '../views/AjoutIncident.vue';
 import AjoutDevis from '../views/AjoutDevis.vue';
+import Profil from '../components/Profil.vue';
 
 //role: resident, entreprise, syndic, proprio
-const role = ref('proprio');
+const role = ref('entreprise');
 provide('role', role);
 
 const componentActif = shallowRef(Acceuil);
 
 const naviguer = (nomPage) => {
+    localStorage.setItem('dernierePage', nomPage);
     if (nomPage === 'Accueil') {
         componentActif.value = Acceuil;
     } else if (nomPage === 'Incidents') {
@@ -35,12 +37,19 @@ const naviguer = (nomPage) => {
         componentActif.value = AjoutDevis;
     } else if (nomPage === 'Voisins') {
         componentActif.value = Voisins;
+    } else if (nomPage === 'Profil') {
+        componentActif.value = Profil;
     } else {
         componentActif.value = Acceuil; // Par défaut
     }
 };
 
 provide('naviguer', naviguer);
+
+const pageSauvegardee = localStorage.getItem('dernierePage');
+if (pageSauvegardee) {
+    naviguer(pageSauvegardee);
+}
 
 </script>
 
