@@ -1,6 +1,11 @@
+<script setup>
+  import { inject } from 'vue';
+  const naviguer = inject("naviguer");
+</script>
+
 <template>
   <div class="container-action">
-    <button class="font-serif btn-ajouter">Ajouter un devis en lien avec ectte appel d'offre</button>
+    <button class="font-serif btn-ajouter" @click="naviguer('AjoutDevis')">Ajouter un devis en lien avec cet appel d'offre</button>
   </div>
 </template>
 

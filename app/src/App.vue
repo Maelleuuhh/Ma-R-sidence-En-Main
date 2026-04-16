@@ -4,7 +4,7 @@ import Dashboard from './views/Dashboard.vue';
 import LandingPage from './views/LandingPage.vue';
 import Connexion from './views/Connexion.vue';
 import Inscription from './views/Inscription.vue';
-import Incident from './views/AjoutAppelOffre.vue';
+import Incident from './views/AjoutIncident.vue';
 </script>
 
 <template>

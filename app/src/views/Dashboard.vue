@@ -1,5 +1,5 @@
 <script setup>
-import { ref, shallowRef,  provide } from 'vue';
+import { ref, shallowRef, provide } from 'vue';
 import BarreDashboard from '../components/BarreDashboard.vue';
 import Acceuil from '../components/Acceuil.vue';
 import Incidents from '../components/Incidents.vue'
@@ -7,6 +7,8 @@ import Annonces from '../components/Annonces.vue'
 import AppelsOffres from '../components/AppelOffreRecent.vue'
 import Devis from '../components/Devis.vue'
 import Voisins from '../components/Voisins.vue'
+import AjoutIncident from '../views/AjoutIncident.vue';
+import AjoutDevis from '../views/AjoutDevis.vue';
 
 //role: resident, entreprise, syndic, proprio
 const role = ref('proprio');
@@ -27,12 +29,18 @@ const naviguer = (nomPage) => {
         componentActif.value = Devis;
     } else if (nomPage === 'Votes') {
         // componentActif.value = Votes;
+    } else if (nomPage === 'AjoutIncident') {
+        componentActif.value = AjoutIncident;
+    } else if (nomPage === 'AjoutDevis') {
+        componentActif.value = AjoutDevis;
     } else if (nomPage === 'Voisins') {
         componentActif.value = Voisins;
     } else {
         componentActif.value = Acceuil; // Par défaut
     }
 };
+
+provide('naviguer', naviguer);
 
 </script>
 
