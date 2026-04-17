@@ -1,50 +1,48 @@
 <script setup>
-import { ref, computed, inject } from 'vue'
-const emit = defineEmits(['changer-page']);
+import { ref, computed } from 'vue'
 // menu burger
-const montrerMenu = ref(false)
+const montrerMenu = ref(false);
 const basculerMenuMobile = () => {
     montrerMenu.value = !montrerMenu.value
 };
 
 //role: resident, entreprise, syndic, proprio
-// const role = ref('syndic');
-const role = inject('role');
+import { role } from '../store.js';
 
 // modules: Accueil, Incidents, Annonces, Appels d'offres, Devis, Votes, Voisins
 const module = [{
     titre: 'Accueil',
-    href: '',
+    path: '/dashboard',
     roles: ['resident', 'entreprise', 'syndic', 'proprio']
 },
 {
     titre: 'Incidents',
-    href: '',
+    path: '/dashboard/incidents',
     roles: ['resident', 'syndic', 'proprio']
 },
 {
     titre: 'Annonces',
-    href: '',
+    path: '/dashboard/annonces',
     roles: ['resident', 'proprio', 'syndic']
 },
 {
     titre: 'Appels d\'offres',
-    href: '',
+    path: '/dashboard/appels-offres',
     roles: ['proprio', 'entreprise', 'syndic']
 },
 {
     titre: 'Devis',
-    href: '',
+    path: '/dashboard/devis',
     roles: ['proprio', 'syndic']
 },
 {
     titre: 'Votes',
-    href: '',
+    path: '/dashboard/votes',
     roles: ['syndic']
 },
 {
     titre: 'Voisins',
-    href: '',
+    path: '/dashboard/voisins',
     roles: ['resident', 'syndic', 'proprio']
 }
 ];
@@ -67,21 +65,23 @@ const modulesDispo = computed(() => {
     </button>
     <aside class="blanc" :class="{ 'ouvert': montrerMenu }">
         <div class="profil font-serif">
-            <div class="avatar" @click.prevent="$emit('changer-page', 'Profil')">
+            <router-link to="/dashboard/profil" class="avatar" @click="montrerMenu = false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#996633" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                 </svg>
-            </div>
+            </router-link>
             <div class="noms">
                 <h2 class="font-serif">Antoine</h2>
                 <h2 class="font-serif">Griezmann</h2>
             </div>
         </div>
-        <div class="dashboard font-serif">
-            <a v-for="m in modulesDispo" :key="m.titre" href="#" @click.prevent="$emit('changer-page', m.titre)"
-                class="blanc">{{ m.titre }}</a>
+        <div class="dashboard">
+            <router-link v-for="m in modulesDispo" :key="m.titre" :to="m.path" class="blanc"
+                @click="montrerMenu = false">
+                {{ m.titre }}
+            </router-link>
         </div>
     </aside>
 </template>
@@ -129,11 +129,18 @@ aside {
     justify-content: center;
     border: #996633 0.25rem solid;
     cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
 }
 
 .avatar svg {
-    width: 4rem;
-    height: 4rem;
+    width: 67%;
+    height: 67%;
+    display: block;
 }
 
 .noms {
@@ -165,6 +172,13 @@ a {
 
 a:hover {
     text-decoration: underline;
+}
+
+.router-link-exact-active:not(.avatar) {
+    /* background-color: #d7ae85; */
+    color: #fffbf3;
+    font-style: italic;
+    text-decoration: 0.13rem solid #fffbf3 underline;
 }
 
 /*======================== Responsive ========================*/

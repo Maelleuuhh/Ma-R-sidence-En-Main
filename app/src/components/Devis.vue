@@ -1,9 +1,12 @@
 <script setup>
 import { ref, inject } from 'vue';
 
+import { Role } from '../store.js'
+console.log(userRole.value) // 'proprio'
+
 //role: syndic, proprio
 // const role = ref('proprio');
-const role = inject('role');
+// const role = inject('role');
 
 const appelsDOffres = ref([
     {
@@ -189,8 +192,21 @@ h1 {
     margin: 0.1rem 0 0 0;
 }
 
+h2 {
+    /* font-weight: normal; */
+    font-size: 2rem;
+}
+
+.liste-appel-d-offres {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
 .appel-d-offres {
-    margin: 1.5rem 0;
+    padding: 1.5rem 0 2.5rem 0;
+    /* border-bottom: #996633 2px dashed; */
 }
 
 .haut {
@@ -313,8 +329,8 @@ form {
     /* padding: 0.5rem 0; */
 }
 
-.classement-devis:last-child {
-    border-bottom: none;
+.classement-devis:last-child, .liste-appel-d-offres:last-child {
+    border-bottom: #996633 1px solid;
 }
 
 .infos-devis {

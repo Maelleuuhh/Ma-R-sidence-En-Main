@@ -1,11 +1,14 @@
 <script setup>
-  import { inject } from 'vue';
-  const naviguer = inject("naviguer");
+import { useRouter } from 'vue-router';
+const router = useRouter();
+const allerAjoutIncident = () => {
+  router.push('/dashboard/ajout-incidents');
+};
 </script>
 
 <template>
   <div class="container-action">
-        <button class="font-serif btn-ajouter" @click="naviguer('AjoutIncident')">Ajouter un incident</button>
+        <button class="font-serif btn-ajouter" @click="allerAjoutIncident">Ajouter un incident</button>
     </div>
 </template>
 

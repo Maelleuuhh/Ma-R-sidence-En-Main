@@ -1,4 +1,17 @@
 <script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter();
+
+// fonction pour aller au dashboard (temporaire)
+const gererConnexion = () => {
+  router.push('/dashboard')
+};
+
+const allerVersConnexion = () => {
+  router.push('/connexion')
+};
 </script>
 
 <template>
@@ -46,7 +59,7 @@
         <label>Mot de passe </label>
         <input 
           v-model="mot_de_passe" 
-          type="text" 
+          type="password"
         />
       </div>
 
@@ -69,7 +82,7 @@
       </div>
       
       <button type="submit" class="font-seasons">S'inscrire</button>
-      <button type="submit" class="font-seasons">Se connecter à votre compte</button>
+      <button type="submit" class="font-seasons" @click="allerVersConnexion">Se connecter à votre compte</button>
     </form>
 </div>
 <div class="custom-shape-divider-bottom-1773599053">
@@ -186,6 +199,8 @@ input {
   padding: 1%;
   border-radius: 10px;
   border: 1px solid #D4B291;
+  color: #996633;
+  padding-left: 10px;
 }
 
 form {
@@ -206,6 +221,7 @@ form {
   cursor: pointer;
 }
 
+/*======================== Responsive ========================*/
 @media (max-width: 768px) {
   .parent-flex {
     flex-direction: column;

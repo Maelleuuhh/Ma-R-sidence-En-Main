@@ -2,7 +2,8 @@
 import { ref, inject } from 'vue';
 
 //role: resident, entreprise, syndic, proprio
-const role = inject('role', 'ERREUR => role pas trouve');
+// const role = inject('role', 'ERREUR => role pas trouve');
+import { role } from '../store.js';
 
 const conversionDate = (dateBDD) => {
     if (!dateBDD) {
