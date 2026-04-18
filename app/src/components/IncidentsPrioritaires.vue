@@ -69,4 +69,36 @@ h3 {
     font-size: 1rem;
     margin: 0.5rem 0 0 0;
 }
+
+@media (max-width: 768px) {
+  h1 {
+    text-align: center;
+  }
+
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem;
+  }
+
+  .carre-marronc {
+    width: 100%; 
+    max-width: 35rem;
+    height: auto;
+    min-height: 18rem; 
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin-top: 1rem;
+  }
+
+  button {
+    padding: 3% 8%;
+    margin-bottom: 1rem;
+  }
+}
 </style>

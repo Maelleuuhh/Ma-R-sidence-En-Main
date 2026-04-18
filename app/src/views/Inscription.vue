@@ -12,6 +12,12 @@ const gererConnexion = () => {
 const allerVersConnexion = () => {
   router.push('/connexion')
 };
+
+const profilSelectionne = ref('syndic'); // Par défaut sur syndic
+const nomEntreprise = ref('');
+const secteursActivite = ref('');
+const nomCopropriete = ref('');
+const adresseCopropriete = ref('');
 </script>
 
 <template>
@@ -36,21 +42,37 @@ const allerVersConnexion = () => {
       <div class="input-group">
         <label>Nom</label>
         <input 
-          v-model="adresse_mail" 
+          v-model="nom" 
           type="text" 
         />
       </div>
       <div class="input-group">
         <label>Prénom</label>
         <input 
-          v-model="adresse_mail" 
+          v-model="prenom" 
           type="text" 
         />
       </div>
       <div class="input-group">
-        <label>Adresse mail </label>
+        <label>Adresse mail</label>
         <input 
           v-model="adresse_mail" 
+          type="text" 
+        />
+      </div>
+
+      <div class="input-group">
+        <label>Numéro de téléphone (optionnel)</label>
+        <input 
+          v-model="adresse_mail" 
+          type="text" 
+        />
+      </div>
+  
+      <div class="input-group">
+        <label>Adresse</label>
+        <input 
+          v-model="adresse" 
           type="text" 
         />
       </div>
@@ -80,6 +102,29 @@ const allerVersConnexion = () => {
           </div>
         </div>
       </div>
+
+          <div v-if="profilSelectionne === 'artisan'" class="champs-specifiques">
+          <div class="input-group">
+            <label>Nom de l'entreprise</label>
+            <input v-model="nomEntreprise" type="text" />
+          </div>
+          <div class="input-group">
+            <label>Secteurs d'activité (séparés par une virgule)</label>
+            <input v-model="secteursActivite" type="text" placeholder="Plomberie, Peinture, Électricité" />
+          </div>
+        </div>
+
+        <div v-if="profilSelectionne === 'syndic'" class="champs-specifiques">
+          <h4 class="font-serif">Ma première copropriété :</h4>
+          <div class="input-group">
+            <label>Nom de la copropriété</label>
+            <input v-model="nomCopropriete" type="text"/>
+          </div>
+          <div class="input-group">
+            <label>Adresse de la copropriété</label>
+            <input v-model="adresseCopropriete" type="text"/>
+          </div>
+        </div>
       
       <button type="submit" class="font-seasons">S'inscrire</button>
       <button type="submit" class="font-seasons" @click="allerVersConnexion">Se connecter à votre compte</button>
@@ -96,6 +141,23 @@ const allerVersConnexion = () => {
 </template>
 
 <style scoped>
+
+.champs-specifiques {
+  animation: fadeIn 0.2s ease-in;
+}
+
+h4 {
+  text-align: left;
+  margin-bottom: 0rem;
+  color: #996633;
+  font-weight: normal;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 button {
   background-color: #D4B291;

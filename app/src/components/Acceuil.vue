@@ -26,18 +26,25 @@
 </template>
 
 <style scoped>
-
 h1 {
     font-weight: normal;
     font-size: 2rem;
-    margin: 0.1rem 0 0 0;
+    margin-bottom: 1rem; 
 }
 
 .aligner {
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  align-items: flex-start;
+    display: flex;
+    flex-direction: row; 
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: center;
 }
 
+@media (max-width: 768px) {
+    .aligner {
+        flex-direction: column;
+        align-items: center;
+    }
+}
 </style>

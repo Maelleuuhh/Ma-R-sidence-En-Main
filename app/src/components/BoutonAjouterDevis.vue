@@ -23,7 +23,7 @@ const allerAjoutDevis = () => {
   color: #fffbf3;
   border: none;
   border-radius: 25px;
-  padding: 1%;
+  padding: 2%;
   font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;

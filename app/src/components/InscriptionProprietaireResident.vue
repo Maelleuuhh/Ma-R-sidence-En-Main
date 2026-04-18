@@ -31,6 +31,14 @@
       </div>
 
       <div class="input-group">
+        <label>Copropriété rattachée</label>
+        <input 
+          v-model="copro" 
+          type="text" 
+        />
+      </div>
+
+      <div class="input-group">
         <label>Mot de passe </label>
         <input 
           v-model="mot_de_passe" 
@@ -156,6 +164,5 @@ form {
     font-size: 1.8rem;
   }
 }
-
 
 </style>
