@@ -115,6 +115,46 @@ h1 {
     margin: 0.1rem 0 0 0;
 }
 
-/*======================== Responsive ========================*/
+@media (max-width: 768px) {
+    h1 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .annonces {
+        padding: 0 1rem;
+    }
+
+    .annonce {
+        padding: 1.5rem;
+        box-sizing: border-box;
+    }
+
+    .annonce p {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .bas {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+    }
+
+    .pagination {
+        gap: 0.3rem;
+    }
+
+    .page-num, .nav-btn {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 400px) {
+        .dots {
+            display: none;
+        }
+    }
+}
 
 </style>

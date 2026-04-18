@@ -347,5 +347,89 @@ form {
     transform: scale(1.1);
 }
 
-/*======================== Responsive ========================*/
+@media (max-width: 992px) {
+    .haut-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .vote {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .accepter-devis {
+        width: 100%;
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .carre-marronc, .appel-d-offres .haut {
+        max-width: 85%;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 1rem;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        text-align: center;
+    }
+
+    .haut {
+        border-radius: 20px;
+        padding: 1.2rem;
+    }
+
+    .haut h2 {
+        font-size: 1.3rem;
+    }
+
+    .voir-devis {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .voir-devis a {
+        width: 100%;
+        background-color: rgba(153, 102, 51, 0.1);
+        border: 1px solid #996633;
+        box-sizing: border-box;
+    }
+
+    .infos-devis {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.8rem 0;
+    }
+
+    .nb-vote {
+        align-self: flex-end; 
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+
+    .page-num, .nav-btn {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .haut-footer p {
+        font-size: 0.85rem;
+    }
+
+    .radio-item {
+        font-size: 0.9rem;
+    }
+}
 </style>

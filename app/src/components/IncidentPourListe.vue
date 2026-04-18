@@ -84,4 +84,41 @@ h3 {
     gap: 4%;
 }
 
+@media (max-width: 1024px) {
+  .carre-marronc {
+    width: 95%;
+    height: auto;
+    min-height: 16rem;
+    margin: 2rem auto;
+    flex-direction: column;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .contenu-texte {
+    margin-left: 0;
+    margin-top: 1.5rem;
+    align-items: center;
+  }
+
+  .img-illustration {
+    width: 100%;
+    max-width: 20rem;
+    height: 12rem;
+  }
+
+.etat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+  h3 {
+    text-align: center;
+  }
+}
+
+
 </style>

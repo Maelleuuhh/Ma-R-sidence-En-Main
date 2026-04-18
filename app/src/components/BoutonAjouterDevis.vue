@@ -5,7 +5,7 @@
 
 <template>
   <div class="container-action">
-    <button class="font-serif btn-ajouter" @click="naviguer('AjoutDevis')">Ajouter un devis en lien avec cet appel d'offre</button>
+    <button class="font-serif btn-ajouter" @click="naviguer('AjoutDevis')">Ajouter un devis</button>
   </div>
 </template>
 
@@ -20,7 +20,7 @@
   color: #fffbf3;
   border: none;
   border-radius: 25px;
-  padding: 1%;
+  padding: 2%;
   font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;

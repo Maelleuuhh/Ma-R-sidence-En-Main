@@ -4,15 +4,11 @@
 <template>
     <div class="page-container">
         <h1 class="marronf font-seasons">Dernières annonces :</h1>
-    <div>
     <div class="carre-marronc">
         <h2 class="font-serif centre titre-fin blanc">Réunion</h2>
         <h3 class="centre font-serif chiffre-gras blanc">blablablablala llalallalallalall alallalala lal ala lla lalal</h3>
     </div>
-    </div>
-    <div>
     <button class="marronf font-serif">Voir toutes les annonces</button>    
-    </div>
     </div>
 </template>
 
@@ -24,7 +20,6 @@ button {
   cursor: pointer;
   font-size: 1.2rem;
   margin-top: 8%;
-  margin-left: 15%;
   background-color: #963;
   border-radius: 15px;
   padding: 2%;
@@ -67,8 +62,19 @@ h3 {
     margin: 0.5rem 0 0 0;
 }
 
-
-.centre {
-    text-align: center;
+.page-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
+@media (max-width: 400px) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.4rem; }
+
+  .carre-marronc {
+        max-width: 90%;
+    }
+}
+
 </style>

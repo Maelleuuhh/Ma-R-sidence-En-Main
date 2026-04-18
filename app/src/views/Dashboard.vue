@@ -4,7 +4,7 @@ import BarreDashboard from '../components/BarreDashboard.vue';
 import Acceuil from '../components/Acceuil.vue';
 import Incidents from '../components/Incidents.vue'
 import Annonces from '../components/Annonces.vue'
-import AppelsOffres from '../components/AppelOffreRecent.vue'
+import AppelOffre from '../components/AppelOffre.vue'
 import Devis from '../components/Devis.vue'
 import Voisins from '../components/Voisins.vue'
 import AjoutIncident from '../views/AjoutIncident.vue';
@@ -24,7 +24,7 @@ const naviguer = (nomPage) => {
     } else if (nomPage === 'Annonces') {
         componentActif.value = Annonces;
     } else if (nomPage === 'Appels d\'offres') {
-        componentActif.value = AppelsOffres;
+        componentActif.value = AppelOffre;
     } else if (nomPage === 'Devis') {
         componentActif.value = Devis;
     } else if (nomPage === 'Votes') {

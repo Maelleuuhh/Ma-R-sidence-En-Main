@@ -83,4 +83,47 @@ h3 {
     gap: 4%;
 }
 
+
+@media (max-width: 1024px) {
+  .carre-marronc {
+    width: 95%;
+    height: auto;
+    min-height: 18rem;
+    margin: 20px auto;
+  }
+}
+
+@media (max-width:1024px) {
+  .carre-marronc {
+    flex-direction: column;
+    padding: 2rem;
+    height: auto;
+  }
+
+  .bloc-image {
+    margin-bottom: 1rem;
+  }
+
+  .img-illustration {
+    width: 100%;
+    max-width: 15rem;
+    height: 15rem;
+  }
+
+  .contenu-texte {
+    margin-left: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 0.95rem;
+  }
+
+  h3 {
+    text-align: center;
+    margin-top: 0.3rem;
+  }
+}
+
 </style>
