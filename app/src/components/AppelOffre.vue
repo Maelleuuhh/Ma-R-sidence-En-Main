@@ -1,6 +1,6 @@
 <script setup>
     import test1 from '../components/AppelOffrePourListe.vue';
-    import { role } from '../store.js';
+    import { etat } from '../store.js';
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 <script setup>
 import { ref, inject } from 'vue';
 
-import { Role } from '../store.js'
-console.log(userRole.value) // 'proprio'
+import { etat } from '../store.js'
+console.log(etat.value.role) // 'proprio'
 
 //role: syndic, proprio
 // const role = ref('proprio');
@@ -139,7 +139,7 @@ const classerDevis = (listeDevis) => {
                 </div>
             </div>
             <div class="bas">
-                <form v-if="role === 'proprio'" class="vote-devis" @submit.prevent="gererVote">
+                <form v-if="etat.role === 'proprio'" class="vote-devis" @submit.prevent="gererVote">
                     <h3 class="font-seasons marronf centre">Choisir un devis</h3>
 
                     <div class="vote">
@@ -157,7 +157,7 @@ const classerDevis = (listeDevis) => {
                     </div>
                 </form>
 
-                <div v-else-if="role === 'syndic'" class="vue-syndic marronc">
+                <div v-else-if="etat.role === 'syndic'" class="vue-syndic marronc">
                     <h3 class="font-seasons marronf centre">Classement des votes</h3>
                     <div class="classement">
                         <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id">

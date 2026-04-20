@@ -1,12 +1,21 @@
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
+import { etat, seConnecter } from '../store';
 
 const router = useRouter();
+const route = useRoute();
 
 // fonction pour aller au dashboard (temporaire)
-const gererConnexion = () => {
-  router.push('/dashboard')
+const gererConnexion = async () => {
+  // router.push('/dashboard')
+
+  const connexionReussi = seConnecter(adresse_mail.value, mot_de_passe.value);
+
+  if (connexionReussi){
+    const redirection = route.query.redirect || '/dashboard';
+    router.push(redirection);
+  }
 };
 
 const allerVersInscription = () => {
@@ -52,10 +61,16 @@ const mot_de_passe = ref('');
           type="password" 
         />
       </div>
-      <button type="submit" class="font-seasons">Se connecter</button>
+      <button type="submit" class="font-seasons">
+        <span v-if="etat.chargement">Connexion en cours...</span>
+        <span v-else>Se connecter</span>
+      </button>
       <!-- <button type="submit" class="font-seasons" >Créer un nouveau compte</button> -->
       <button type="button" class="font-seasons" @click="allerVersInscription">Créer un nouveau compte</button>
     </form>
+    <p v-if="etat.messageErreur !==''" class="erreur font-serif">
+      erreur : {{ etat.messageErreur }}
+    </p>
 </div>
 <div class="custom-shape-divider-bottom-1773599053">
   <svg data-name="Layer 1" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -163,6 +178,11 @@ input {
   box-sizing: border-box;
   color: #996633;
   padding-left: 10px;
+}
+
+.erreur {
+  color: red;
+  margin-top: 1rem;
 }
 
 /*======================== Responsive ========================*/

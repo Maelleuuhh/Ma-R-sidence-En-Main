@@ -7,7 +7,7 @@ const basculerMenuMobile = () => {
 };
 
 //role: resident, entreprise, syndic, proprio
-import { role } from '../store.js';
+import { etat } from '../store.js';
 
 // modules: Accueil, Incidents, Annonces, Appels d'offres, Devis, Votes, Voisins
 const module = [{
@@ -47,7 +47,7 @@ const module = [{
 }
 ];
 const modulesDispo = computed(() => {
-    return module.filter(m => m.roles.includes(role.value));
+    return module.filter(m => m.roles.includes(etat.value.role));
 });
 </script>
 

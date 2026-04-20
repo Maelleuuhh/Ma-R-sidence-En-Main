@@ -1,9 +1,12 @@
 <script setup>
 import { ref, inject } from 'vue';
 
-//role: resident, entreprise, syndic, proprio
-// const role = inject('role', 'ERREUR => role pas trouve');
-import { role } from '../store.js';
+import { etat, seDeconnecter } from '../store.js';
+
+const deconnexion = () => {
+    seDeconnecter();
+    router.push('/')
+}
 
 const conversionDate = (dateBDD) => {
     if (!dateBDD) {
@@ -50,13 +53,13 @@ const profil = ref({
             <div class="infos-role blanc">
                 <h3 class="font-seasons">Informations Spécifiques à votre rôle :</h3>
 
-                <div v-if="role === 'entreprise'" class="details-role">
+                <div v-if="etat.role === 'entreprise'" class="details-role">
                     <p class="font-serif"><strong>Entreprise :</strong> {{ profil.entreprise }}</p>
                     <p class="font-serif"><strong>Secteurs d'activité :</strong> {{ profil.activite1 }}, {{
                         profil.activite2 }}</p>
                 </div>
 
-                <div v-if="role === 'resident' || role === 'proprio'" class="details-role">
+                <div v-if="etat.role === 'resident' || etat.role === 'proprio'" class="details-role">
                     <p class="font-serif">
                         <strong>Partage des coordonnées avec les voisins :</strong>
                         {{ profil.partager_contact ? 'Oui' : 'Non' }}
@@ -64,6 +67,9 @@ const profil = ref({
                 </div>
             </div>
         </div>
+        <button @click="deconnexion" class="btn-deconnexion font-seasons">
+            Se déconnecter
+        </button>
     </div>
 </template>
 
@@ -111,5 +117,22 @@ h1 {
 
 .info-role {
     margin-top: 1rem;
+}
+
+.btn-deconnexion {
+    background-color: #D4B291;
+    color: #fffbf3;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    margin-top: 2%;
+    transition: background-color 0.3s ease;
+}
+
+.btn-deconnexion:hover {
+    background-color: #996633;
 }
 </style>
