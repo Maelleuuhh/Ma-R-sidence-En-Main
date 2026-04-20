@@ -283,6 +283,10 @@ form {
   cursor: pointer;
 }
 
+input::placeholder {
+  color: #9966338a;
+}
+
 /*======================== Responsive ========================*/
 @media (max-width: 768px) {
   .parent-flex {

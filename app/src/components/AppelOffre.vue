@@ -9,7 +9,7 @@
         <test1/>
         <test1/>
     </div>
-    <test2/>
+    <!-- <test2/> -->
 
     <div class="pagination">
     <button class="nav-btn">&lt;</button>
