@@ -1,11 +1,14 @@
 <script setup>
-  import { inject } from 'vue';
-  const naviguer = inject("naviguer");
+import { useRouter } from 'vue-router';
+const router = useRouter();
+const allerAjoutDevis = () => {
+  router.push('/dashboard/ajout-devis');
+};
 </script>
 
 <template>
   <div class="container-action">
-    <button class="font-serif btn-ajouter" @click="naviguer('AjoutDevis')">Ajouter un devis</button>
+    <button class="font-serif btn-ajouter" @click="allerAjoutDevis">Ajouter un devis en lien avec cet appel d'offre</button>
   </div>
 </template>
 

@@ -1,6 +1,7 @@
 <script setup>
     import test1 from '../components/IncidentPourListe.vue';
     import test2 from '../components/BoutonAjouterIncident.vue';
+    import { etat } from '../store.js';
 </script>
 
 <template>

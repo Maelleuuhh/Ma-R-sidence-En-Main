@@ -34,9 +34,9 @@ const basculerMenuMobile = () => {
                     </a>
                     <Transition name="menu">
                         <div v-if="montrerRect" class="rect">
-                            <a href="" class="font-serif blanc">Me connecter</a>
+                            <router-link to="/connexion" class="font-serif blanc">Me connecter</router-link>
                             <div class="separateur"></div>
-                            <a href="" class="font-serif blanc">M'inscrire</a>
+                            <router-link to="/inscription" class="font-serif blanc">M'inscrire</router-link>
                         </div>
                     </Transition>
                 </div>
@@ -187,7 +187,7 @@ a.espace.ouvert {
 @media (min-width: 769px) {
     .menu-principal {
         /* annule le v-show="false" sur les grands écrans */
-        display: flex !important; 
+        display: flex !important;
     }
 }
 

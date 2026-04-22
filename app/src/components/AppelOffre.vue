@@ -1,5 +1,6 @@
 <script setup>
     import test1 from '../components/AppelOffrePourListe.vue';
+    import { etat } from '../store.js';
 </script>
 
 <template>
@@ -8,7 +9,7 @@
         <test1/>
         <test1/>
     </div>
-    <test2/>
+    <!-- <test2/> -->
 
     <div class="pagination">
     <button class="nav-btn">&lt;</button>

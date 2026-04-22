@@ -1,9 +1,12 @@
 <script setup>
 import { ref, inject } from 'vue';
 
+import { etat } from '../store.js'
+console.log(etat.value.role) // 'proprio'
+
 //role: syndic, proprio
 // const role = ref('proprio');
-const role = inject('role');
+// const role = inject('role');
 
 const appelsDOffres = ref([
     {
@@ -136,7 +139,7 @@ const classerDevis = (listeDevis) => {
                 </div>
             </div>
             <div class="bas">
-                <form v-if="role === 'proprio'" class="vote-devis" @submit.prevent="gererVote">
+                <form v-if="etat.role === 'proprio'" class="vote-devis" @submit.prevent="gererVote">
                     <h3 class="font-seasons marronf centre">Choisir un devis</h3>
 
                     <div class="vote">
@@ -154,7 +157,7 @@ const classerDevis = (listeDevis) => {
                     </div>
                 </form>
 
-                <div v-else-if="role === 'syndic'" class="vue-syndic marronc">
+                <div v-else-if="etat.role === 'syndic'" class="vue-syndic marronc">
                     <h3 class="font-seasons marronf centre">Classement des votes</h3>
                     <div class="classement">
                         <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id">
@@ -189,8 +192,21 @@ h1 {
     margin: 0.1rem 0 0 0;
 }
 
+h2 {
+    /* font-weight: normal; */
+    font-size: 2rem;
+}
+
+.liste-appel-d-offres {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
 .appel-d-offres {
-    margin: 1.5rem 0;
+    padding: 1.5rem 0 2.5rem 0;
+    /* border-bottom: #996633 2px dashed; */
 }
 
 .haut {
@@ -313,8 +329,8 @@ form {
     /* padding: 0.5rem 0; */
 }
 
-.classement-devis:last-child {
-    border-bottom: none;
+.classement-devis:last-child, .liste-appel-d-offres:last-child {
+    border-bottom: #996633 1px solid;
 }
 
 .infos-devis {
