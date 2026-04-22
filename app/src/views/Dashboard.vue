@@ -9,6 +9,7 @@ import Devis from '../components/Devis.vue'
 import Voisins from '../components/Voisins.vue'
 import AjoutIncident from '../views/AjoutIncident.vue';
 import AjoutDevis from '../views/AjoutDevis.vue';
+import BoutonCopropriete from '../components/BoutonCopropriete.vue';
 
 //role: resident, entreprise, syndic, proprio
 const role = ref('proprio');
@@ -48,22 +49,42 @@ provide('naviguer', naviguer);
     <div class="dashboard">
         <BarreDashboard @changer-page="naviguer" />
         <div class="droite">
+            <div class="bouton"><BoutonCopropriete/></div>
+            
             <component :is="componentActif" />
         </div>
     </div>
 </template>
 
 <style scoped>
+.bouton {
+  display: flex;
+  justify-content: flex-end; 
+  width: 100%;
+  padding: 0 1rem 1rem 0; 
+  box-sizing: border-box;
+}
+
 .dashboard {
-    display: flex;
-    flex-direction: row;
-    min-height: 100vh;
-    width: 100%;
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  width: 100%;
 }
 
 .droite {
-    flex: 1;
-    overflow-y: auto;
-    padding: 4%;
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* Force les éléments à s'empiler verticalement */
+  overflow-y: auto;
+  padding: 2% 4%; /* Réduction du padding haut pour que le bouton soit bien en haut */
 }
+
+@media (max-width: 768px) {
+  .bouton {
+    justify-content: center; /* On le recentre sur mobile pour plus d'ergonomie */
+    padding: 1rem 0;
+  }
+}
+
 </style>
