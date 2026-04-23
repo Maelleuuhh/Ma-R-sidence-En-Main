@@ -11,14 +11,14 @@
       <div class="input-group">
         <label>Nom</label>
         <input 
-          v-model="adresse_mail" 
+          v-model="nom" 
           type="text" 
         />
       </div>
       <div class="input-group">
         <label>Prénom</label>
         <input 
-          v-model="adresse_mail" 
+          v-model="prenom" 
           type="text" 
         />
       </div>

@@ -1,5 +1,11 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
+import { etat, recupererAnnonces } from '../store.js';
+
+const annonces = ref([]);
+onMounted(async () => {
+    annonces.value = await recupererAnnonces();
+});
 
 const conversionDate = (dateBDD) => {
     if (!dateBDD) {
@@ -10,11 +16,6 @@ const conversionDate = (dateBDD) => {
     }
 };
 
-const annonces = ref([
-    { id: 1, titre: "Titre de l'annonce", message: "Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonce", date_mise_en_ligne: "2026-04-05", date_expiration: "2026-12-25" },
-    { id: 2, titre: "Titre de l'annonce", message: "Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonceMessage de l'annonceMessage de l'annonceMessage de l'annonce", date_mise_en_ligne: "2026-04-06", date_expiration: "2026-12-31" },
-    { id: 3, titre: "Titre de l'annonce", message: "Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l'annonce Message de l' annonceMessage de l' annonceMessage de l' annonceMessage de l' annonce", date_mise_en_ligne: "2026-04-07", date_expiration: "2027-01-01" },
-]);
 </script>
 
 <template>
@@ -55,21 +56,30 @@ const annonces = ref([
     border-radius: 10px;
     padding: 1rem;
     width: 100%;
+    transition: 0.3s ease-in-out;
+}
+
+.annonce:hover {
+    background-color: #996633;
 }
 
 .annonce h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 2rem;
+    font-weight: normal;
+    text-decoration: 2px underline;
 }
 
 .annonce p {
     margin: 0.5rem 0;
     font-size: 1.2rem;
+    font-weight: normal;
 }
 
 .bas p {
     margin: 0;
     font-size: 0.8rem;
+    font-weight: normal;
 }
 
 .bas {
@@ -79,34 +89,35 @@ const annonces = ref([
 }
 
 .pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 1rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
 }
 
-.page-num, .nav-btn {
-  background: white;
-  border: 1px solid #D4B291;
-  color: #D4B291;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
+.page-num,
+.nav-btn {
+    background: white;
+    border: 1px solid #D4B291;
+    color: #D4B291;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
 .page-num.active {
-  background-color: #D4B291;
-  color: white;
-  font-weight: bold;
+    background-color: #D4B291;
+    color: white;
+    font-weight: bold;
 }
 
 .page-num:hover:not(.active) {
-  background-color: #f5f5f5;
+    background-color: #f5f5f5;
 }
 
 .dots {
-  color: #D4B291;
+    color: #D4B291;
 }
 
 h1 {
@@ -145,7 +156,8 @@ h1 {
         gap: 0.3rem;
     }
 
-    .page-num, .nav-btn {
+    .page-num,
+    .nav-btn {
         padding: 6px 10px;
         font-size: 0.9rem;
     }
@@ -156,5 +168,4 @@ h1 {
         }
     }
 }
-
 </style>

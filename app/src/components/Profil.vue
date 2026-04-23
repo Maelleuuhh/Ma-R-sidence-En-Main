@@ -1,7 +1,9 @@
 <script setup>
-import { ref, inject } from 'vue';
+import { ref, inject, onMounted } from 'vue';
+import { etat, recupererProfil, seDeconnecter } from '../store.js';
+import { useRouter } from 'vue-router';
 
-import { etat, seDeconnecter } from '../store.js';
+const router = useRouter();
 
 const deconnexion = () => {
     seDeconnecter();
@@ -17,30 +19,20 @@ const conversionDate = (dateBDD) => {
     }
 };
 
-const profil = ref({
-    nom: "Griezmann",
-    prenom: "Antoine",
-    email: "antoine.griezmann@champion.fr",
-    telephone: "07 21 03 19 91",
-    date_de_naissance: "1991-03-21",
 
-    // pour tester avec diff role
-    // role: proprio,resident
-    partager_contact: true,
-    // role: entreprise
-    entreprise: "Atletico de Madrid",
-    activite1: "Jardinage",
-    activite2: "Nettoyage",
+const profil = ref(null);
+onMounted(async () => {
+    profil.value = await recupererProfil();
 });
-
-// const modeEdition = ref(false);
-
 </script>
 
 <template>
     <div class="bloc-profil">
         <h1 class="marronf font-seasons centre">Mon Profil</h1>
-        <div class="carre-profil">
+        <div v-if="!profil" class="carre-profil">
+            <h2 class="font-seasons blanc">Chargement de vos informations...</h2>
+        </div>
+        <div v-else class="carre-profil">
             <h2 class="font-seasons blanc"><strong>Nom :</strong> {{ profil.nom }}</h2>
             <h2 class="font-seasons blanc"><strong>Prenom :</strong> {{ profil.prenom }}</h2>
             <div class="infos-commune blanc">

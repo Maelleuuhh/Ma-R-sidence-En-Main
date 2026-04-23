@@ -35,7 +35,6 @@ h1 {
 .aligner {
     display: flex;
     flex-direction: row; 
-    flex-wrap: wrap;
     gap: 1rem;
     align-items: flex-start;
     justify-content: center;
@@ -44,6 +43,7 @@ h1 {
 @media (max-width: 768px) {
     .aligner {
         flex-direction: column;
+        flex-wrap: wrap;
         align-items: center;
     }
 }

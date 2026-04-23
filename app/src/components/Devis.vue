@@ -1,131 +1,41 @@
 <script setup>
-import { ref, inject } from 'vue';
+import { ref, inject, onMounted } from 'vue';
+import { etat, recupererDevis } from '../store.js'
+console.log(etat.value.role)
 
-import { etat } from '../store.js'
-console.log(etat.value.role) // 'proprio'
+const appelsDOffres = ref([]);
+onMounted(async () => {
+    appelsDOffres.value = await recupererDevis();
+});
 
-//role: syndic, proprio
-// const role = ref('proprio');
-// const role = inject('role');
-
-const appelsDOffres = ref([
-    {
-        id: 1,
-        titre: "Peinture dans le hall d'entrée",
-        date_mise_en_ligne: "2026-04-01 10:00:00",
-        date_expiration: "2026-05-15 23:59:59",
-        choixProprio: 103,
-        devis: [
-            {
-                id: 101,
-                titre_devis: "Devis Peinture",
-                nom: "De Vinci",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 2
-            },
-            {
-                id: 102,
-                titre_devis: "Devis peinture hall",
-                nom: "Van Gogh",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 37
-            },
-            {
-                id: 103,
-                titre_devis: "Devis peinture et décoration du hall",
-                nom: "Michel-Ange",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 16
-            }
-        ]
-    },
-    {
-        id: 2,
-        titre: "Entretien annuel des espaces verts",
-        date_mise_en_ligne: "2026-04-10 09:30:00",
-        date_expiration: "2026-06-20 18:00:00",
-        choixProprio: null,
-        devis: [
-            {
-                id: 201,
-                titre_devis: "Devis entretien des espaces verts",
-                nom: "Edward Jardin d'argent",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 20
-            },
-            {
-                id: 202,
-                titre_devis: "Devis entretien et elagage des espaces verts",
-                nom: "Hulk Jardin",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 20
-            }
-        ]
-    },
-    {
-        id: 3,
-        titre: "Réparation de l'ascenseur",
-        date_mise_en_ligne: "2026-04-12 14:15:00",
-        date_expiration: "2026-08-30 23:59:59",
-        choixProprio: null,
-        devis: [
-            {
-                id: 301,
-                titre_devis: "devis réparation express",
-                nom: "AscenSoeurs",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 5
-            },
-            {
-                id: 302,
-                titre_devis: "devis intervention rapide",
-                nom: "KONE Ascenseurs",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 32
-            },
-            {
-                id: 303,
-                titre_devis: "devis réparation ascenseur",
-                nom: "Claude François Elec",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 0
-            }
-        ]
-    },
-    {
-        id: 4,
-        titre: "Deratisation du local poubelles",
-        date_mise_en_ligne: "2026-03-11 11:11:11",
-        date_expiration: "2026-11-11 11:11:11",
-        choixProprio: null,
-        devis: [
-            {
-                id: 401,
-                titre_devis: "Devis deratisation local poubelles",
-                nom: "Ratatouille Services",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 18
-            },
-            {
-                id: 402,
-                titre_devis: "Devis deratisation et désinfection local poubelles",
-                nom: "Maitre Splinters",
-                fichier: "../assets/images/devis/cdc.pdf",
-                votes: 25
-            }
-        ]
+const conversionDate = (dateBDD) => {
+    if (!dateBDD) {
+        return "";
+    } else {
+        const date = new Date(dateBDD);
+        return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
     }
-]);
+};
 
 const classerDevis = (listeDevis) => {
     return [...listeDevis].sort((a, b) => b.votes - a.votes);
+};
+
+const gererVote = (idAppelOffre) => {
+    console.log("Le proprietaire a voté !")
+    // après faudra faire le lien avec l'api
 };
 
 </script>
 
 <template>
     <h1 class="marronf font-seasons">Liste des devis :</h1>
-    <div class="liste-appel-d-offres">
+
+    <div v-if="appelsDOffres.length === 0" class="marronf font-serif chargement">
+        <p>Chargement des devis en cours...</p>
+    </div>
+
+    <div v-else class="liste-appel-d-offres">
         <div v-for="appel in appelsDOffres" :key="appel.id" class="appel-d-offres blanc">
             <div class="haut">
                 <h2 class="font-seasons">{{ appel.titre }}</h2>
@@ -186,6 +96,10 @@ const classerDevis = (listeDevis) => {
 </template>
 
 <style scoped>
+.chargement {
+    font-size: 1.5rem;
+}
+
 h1 {
     font-weight: normal;
     font-size: 2rem;
@@ -329,7 +243,8 @@ form {
     /* padding: 0.5rem 0; */
 }
 
-.classement-devis:last-child, .liste-appel-d-offres:last-child {
+.classement-devis:last-child,
+.liste-appel-d-offres:last-child {
     border-bottom: #996633 1px solid;
 }
 
@@ -383,7 +298,8 @@ form {
 
 @media (max-width: 768px) {
 
-    .carre-marronc, .appel-d-offres .haut {
+    .carre-marronc,
+    .appel-d-offres .haut {
         max-width: 85%;
         margin-left: auto;
         margin-right: auto;
@@ -425,7 +341,7 @@ form {
     }
 
     .nb-vote {
-        align-self: flex-end; 
+        align-self: flex-end;
     }
 
     .pagination {
@@ -433,7 +349,8 @@ form {
         gap: 0.3rem;
     }
 
-    .page-num, .nav-btn {
+    .page-num,
+    .nav-btn {
         padding: 6px 10px;
         font-size: 0.9rem;
     }

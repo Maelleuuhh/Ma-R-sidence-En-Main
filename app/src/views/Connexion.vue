@@ -10,7 +10,7 @@ const route = useRoute();
 const gererConnexion = async () => {
   // router.push('/dashboard')
 
-  const connexionReussi = seConnecter(adresse_mail.value, mot_de_passe.value);
+  const connexionReussi = await seConnecter(adresse_mail.value, mot_de_passe.value);
 
   if (connexionReussi){
     const redirection = route.query.redirect || '/dashboard';

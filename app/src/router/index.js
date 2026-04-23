@@ -72,11 +72,49 @@ const routes = [
         meta: { rolesAutorises: ["resident", "syndic", "proprio"] },
       },
       {
+        path: "ajout-incidents",
+        name: "AjoutIncident",
+        component: () => import("../views/AjoutIncident.vue"),
+        meta: { rolesAutorises: ["resident", "syndic", "proprio"] },
+      },
+      {
         path: "profil",
         name: "Profil",
         component: () => import("../components/Profil.vue"),
         meta: {
           rolesAutorises: ["resident", "entreprise", "syndic", "proprio"],
+        },
+      },
+      {
+        path: "ajout-utilisateur",
+        name: "AjoutUtilisateur",
+        component: () => import("../components/InscriptionProprietaireResident.vue"),
+        meta: {
+          rolesAutorises: ["syndic"],
+        },
+      },
+      // {
+      //   path: "ajout-annonce",
+      //   name: "AjoutAnnonce",
+      //   component: () => import("../views/AjoutAnnonce.vue"),
+      //   meta: {
+      //     rolesAutorises: ["syndic"],
+      //   },
+      // },
+      {
+        path: "ajout-copro",
+        name: "AjoutCopro",
+        component: () => import("../views/AjoutCopro.vue"),
+        meta: {
+          rolesAutorises: ["syndic"],
+        },
+      },
+      {
+        path: "ajout-devis",
+        name: "AjoutDevis",
+        component: () => import("../views/AjoutDevis.vue"),
+        meta: {
+          rolesAutorises: ["entreprise"],
         },
       },
     ],
@@ -98,7 +136,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
-  const estConnecte = etat.value.autorise;
+  const estConnecte = etat.value.estConnecte;
   const roleUtilisateur = etat.value.role;
 
   // verif de l'authentification
@@ -116,8 +154,8 @@ router.beforeEach((to, from, next) => {
     to.meta.rolesAutorises &&
     !to.meta.rolesAutorises.includes(roleUtilisateur)
   ) {
-    alert("Vous n'avez pas la permission d'accéder à cette page.");
-    return next(false); // Reste sur la page actuelle
+    alert("Vous n'avez pas la permission d'accéder à cette page."); // à retirer après
+    return next({ name:"Dashboard"});
   }
 
   next();

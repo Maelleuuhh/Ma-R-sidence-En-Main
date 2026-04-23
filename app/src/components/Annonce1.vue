@@ -1,4 +1,9 @@
 <script setup>
+import { useRouter } from 'vue-router';
+const router = useRouter();
+const allerVersAnnonces = ()=>{
+    router.push('/dashboard/annonces')
+};
 </script>
 
 <template>
@@ -8,7 +13,7 @@
         <h2 class="font-serif centre titre-fin blanc">Réunion</h2>
         <h3 class="centre font-serif chiffre-gras blanc">blablablablala llalallalallalall alallalala lal ala lla lalal</h3>
     </div>
-    <button class="marronf font-serif">Voir toutes les annonces</button>    
+    <button class="marronf font-serif" @click="allerVersAnnonces">Voir toutes les annonces</button>    
     </div>
 </template>
 

@@ -1,13 +1,12 @@
 <script setup>
-import { ref} from 'vue';
+import { ref, onMounted } from 'vue';
+import { recupererVoisins } from '../store.js';
 
-const voisins = ref([
-    { id: 4, prenom: 'Maxime', nom: 'Santarelli', appartement: 'F23', telephone: '05 02 23 20 05', email: 'maxime.santarelli@etu.unice.fr' },
-    { id: 1, prenom: 'Louis', nom: 'Ciebiera', appartement: 'J13', telephone: '04 13 07 20 04', email: 'louis.ciebiera@etu.unice.fr' },
-    { id: 3, prenom: 'Maëlle', nom: 'Robert', appartement: 'D17', telephone: '07 17 12 20 05', email: 'maelle.robert@etu.unice.fr' },
-    { id: 2, prenom: 'Reese', nom: 'Dode', appartement: 'M28', telephone: '06 28 03 20 05', email: 'reese.dode@etu.unice.fr' },
-    { id: 7, prenom: 'Antoine', nom: 'Griezmann', appartement: 'M21', telephone: '07 15 07 20 18', email: 'antoine.griezmann@champion.fr' },
-]);
+const voisins = ref([]);
+
+onMounted(async () => {
+    voisins.value = await recupererVoisins();
+});
 
 </script>
 
@@ -45,11 +44,13 @@ const voisins = ref([
 <style scoped>
 .en-tete h1 {
     font-size: 3rem;
+    font-weight: normal;
 }
 
 .en-tete p {
     font-size: 1.2rem;
     margin-bottom: 2rem;
+    font-weight: normal;
 }
 
 .liste-voisins {
@@ -109,6 +110,7 @@ const voisins = ref([
     margin: 0;
     font-size: 0.85rem;
 }
+
 .email {
     font-size: 0.8rem;
 }

@@ -1,17 +1,14 @@
 import { ref } from "vue";
 
-// Pour les tests
-//role ici mais plus tard dans le backend
-// export const role = ref('proprio');
-// export const autorise = ref(true);
+import * as fausseBDD from "./mock.js";
 
 // etat glabal
 export const etat = ref({
-  role: "proprio", // après ça sera ''
+  role: "syndic", // après ça sera ''
   autorise: true, // après ça sera false
   user: null,
   token: null,
-  estConnecte: false,
+  estConnecte: true,
   messageErreur: "",
   chargement: false,
 });
@@ -20,7 +17,7 @@ export const etat = ref({
 export const seConnecter = async (email, password) => {
   try {
     etat.value.chargement = true;
-    const url = "http://localhost/MRM/api/core/routes/login.php"; // url pour le login
+    const url = "http://localhost/MRM/api/blabla"; // url pour le login
     const reponse = await fetch(url, {
       // methode utilisee
       method: "POST",
@@ -55,11 +52,101 @@ export const seConnecter = async (email, password) => {
   }
 };
 
+// deconnexion
 export const seDeconnecter = () => {
   etat.value.role = "";
   etat.value.autorise = false;
   etat.value.user = null;
   etat.value.token = null;
   etat.value.estConnecte = false;
-  etat.value.messageErreur ="";
+  etat.value.messageErreur = "";
+};
+
+//inscription
+export const sInscrire = async (donneesInscription) => {
+  try {
+    etat.value.chargement = true;
+    const url = "http://localhost/MRM/api/blabla"; // url pour le login
+    const reponse = await fetch(url, {
+      // methode utilisee
+      method: "POST",
+      // type de contenu
+      headers: { "Content-Type": "application/json" },
+      // corps de la requete
+      body: JSON.stringify(donneesInscription),
+    });
+
+    // verif de la reponse
+    const data = await reponse.json();
+
+    if (data.success === true) {
+      etat.value.messageErreur = "";
+      // à finir
+      return true;
+    } else {
+      etat.value.messageErreur = data.message || "Erreur lors de l'inscription";
+      return false;
+    }
+  } catch (error) {
+    console.error("Erreur lors de l'inscription", error);
+    etat.value.messageErreur = "Impossible de se connecter au serveur";
+    return false;
+  } finally {
+    etat.value.chargement = false;
+  }
+};
+
+// profil
+export const recupererProfil = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockProfil;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation du profil", error);
+    return {prenom:'Prenom',nom:'Nom'};
+  }
+};
+
+// liste des devis
+export const recupererDevis = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockDevis;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des devis", error);
+    return [];
+  }
+};
+
+// liste des annonces
+export const recupererAnnonces = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockAnnonces;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des annonces", error);
+    return [];
+  }
+};
+
+// voisins
+export const recupererVoisins = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockVoisins;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des voisins", error);
+    return [];
+  }
+};
+
+// liste des incidents
+export const recupererIncidents = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockIncidents;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des incidents", error);
+    return [];
+  }
 };

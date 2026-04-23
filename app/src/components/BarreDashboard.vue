@@ -1,13 +1,18 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue';
+import { etat, recupererProfil } from '../store.js'
+
+const profil = ref([]);
+onMounted(async () => {
+    profil.value = await recupererProfil();
+});
+
 // menu burger
 const montrerMenu = ref(false);
 const basculerMenuMobile = () => {
     montrerMenu.value = !montrerMenu.value
 };
 
-//role: resident, entreprise, syndic, proprio
-import { etat } from '../store.js';
 
 // modules: Accueil, Incidents, Annonces, Appels d'offres, Devis, Votes, Voisins
 const module = [{
@@ -73,8 +78,8 @@ const modulesDispo = computed(() => {
                 </svg>
             </router-link>
             <div class="noms">
-                <h2 class="font-serif">Antoine</h2>
-                <h2 class="font-serif">Griezmann</h2>
+                <h2 class="font-serif">{{ profil.prenom }}</h2>
+                <h2 class="font-serif">{{ profil.nom }}</h2>
             </div>
         </div>
         <div class="dashboard">
