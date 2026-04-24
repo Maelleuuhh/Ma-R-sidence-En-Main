@@ -1,36 +1,85 @@
 <script setup>
-    import etat from './EtatsIncidentEnCours.vue'
-    import test1 from '../components/BoutonMettreEnAppelOffre.vue';
+import { ref, onMounted } from 'vue';
+import imageParDefaut from '../assets/landing_page/resident.png';
+import { etat, recupererIncidentPrioritaire, recupererIncidents } from '../store.js';
+// Bouton role
+import BoutonMettreEnAppelOffre from '../components/BoutonMettreEnAppelOffre.vue';
+import BoutonPrioriserIncident from '../components/BoutonPrioriserIncident.vue';
+// etats incidents
+import EtatsIncidentEnCours from '../components/EtatsIncidentEnCours.vue'
+import EtatsIncidentNonTraite from '../components/EtatsIncidentNonTraite.vue';
+import EtatsIncidentAnnule from '../components/EtatsIncidentAnnule.vue';
+import EtatsIncidentResolu from '../components/EtatsIncidentResolu.vue';
+
+const incidents = ref([]);
+const idIncidentPrioritaire = ref(null);
+onMounted(async () => {
+  incidents.value = await recupererIncidents();
+  idIncidentPrioritaire.value = await recupererIncidentPrioritaire(etat.value.id);
+});
+
+const gererPriorite = (incidentId) => {
+  if (idIncidentPrioritaire.value !== incidentId) {
+    idIncidentPrioritaire.value = incidentId;
+  } else {
+    // idIncidentPrioritaire.value = null;
+  }
+  console.log("Nouvel incident prioritaire : ", idIncidentPrioritaire.value);
+};
+
+const conversionDate = (dateBDD) => {
+    if (!dateBDD) {
+        return "";
+    } else {
+        const date = new Date(dateBDD);
+        return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+};
 
 </script>
 
 <template>
+  <div v-for="incident in incidents" :key="incident.id" class="liste-incidents">
     <div class="carre-marronc">
-        <div class="bloc-image">
-          <img src="../assets/landing_page/resident.png" alt="Illustration" class="img-illustration" />
+      <div class="bloc-image">
+        <img :src="incident.url_photo !== '' ? incident.url_photo : imageParDefaut" alt="Photo incident"
+          class="img-illustration" />
+      </div>
+      <div class="contenu-texte blanc">
+        <div class="etat">
+          <!-- etat -->
+          <EtatsIncidentEnCours v-if="incident.statut === 'en cours'" />
+          <EtatsIncidentAnnule v-if="incident.statut === 'annulé'" />
+          <EtatsIncidentNonTraite v-if="incident.statut === 'non traité'" />
+          <EtatsIncidentResolu v-if="incident.statut === 'résolu'" />
+
+          <!-- role -->
+          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic'" />
+          <BoutonPrioriserIncident v-if="etat.role === 'proprio'" @click="gererPriorite(incident.id)"
+            :estPrioritaire="idIncidentPrioritaire === incident.id" />
         </div>
-        <div class="contenu-texte blanc">
-        <div class="etat"> <etat/> <test1/> </div>
-        <h1 class="font-seasons">Titre de l'incident</h1>
-        <h2 class=" font-serif">gros texte de description de l'incident gros texte de description de l'incident gros texte de description de l'incident gros texte de description de l'incident gros texte de description de l'incident</h2>
+        <h1 class="font-seasons">{{ incident.titre }}</h1>
+        <h2 class=" font-serif">{{ incident.description }}</h2>
         <div class="font-serif">
-        <h3>Signalé le [date]</h3>
-        <h3>par</h3>
+          <h3>Signalé le {{ conversionDate(incident.date_signalement) }}</h3>
+          <h3>par {{ incident.signale_par }}</h3>
         </div>
-        </div>
+      </div>
     </div>
+  </div>
+
 </template>
 
 <style scoped>
-
 .carre-marronc {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  width: 58rem;
-  height: 16rem;
-  background-color: #D4B291; 
+  flex-shrink: 1;
+  width: 100%;
+  height: auto;
+  background-color: #D4B291;
   border-radius: 30px;
   margin: 4% 0% 0% 0%;
   padding: 1rem;
@@ -58,30 +107,30 @@
 }
 
 h1 {
-    font-weight: normal;
-    font-size: 1.9rem;
-    margin: 0;
+  font-weight: normal;
+  font-size: 1.9rem;
+  margin: 0;
 }
 
 h2 {
-    font-weight: normal;
-    font-size: 1rem;
-    margin: 0.5rem 0 1rem 0;
+  font-weight: normal;
+  font-size: 1rem;
+  margin: 0.5rem 0 1rem 0;
 }
 
 h3 {
-    font-weight: normal;
-    font-size: 0.8rem;
-    margin: 0 0 0 0;
-    text-align: right;
-    width: 100%;
+  font-weight: normal;
+  font-size: 0.8rem;
+  margin: 0 0 0 0;
+  text-align: right;
+  width: 100%;
 }
 
 .etat {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    gap: 4%;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  gap: 4%;
 }
 
 @media (max-width: 1024px) {
@@ -107,18 +156,16 @@ h3 {
     height: 12rem;
   }
 
-.etat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 1rem;
-}
+  .etat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
 
   h3 {
     text-align: center;
   }
 }
-
-
 </style>

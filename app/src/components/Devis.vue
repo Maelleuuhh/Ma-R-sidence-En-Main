@@ -81,17 +81,6 @@ const gererVote = (idAppelOffre) => {
                 </div>
             </div>
         </div>
-        <div class="pagination">
-            <button class="nav-btn">&lt;</button>
-
-            <button class="page-num active">1</button>
-            <button class="page-num">2</button>
-            <button class="page-num">3</button>
-            <span class="dots">...</span>
-            <button class="page-num">12</button>
-
-            <button class="nav-btn">&gt;</button>
-        </div>
     </div>
 </template>
 

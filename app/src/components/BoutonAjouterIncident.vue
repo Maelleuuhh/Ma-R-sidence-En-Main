@@ -8,12 +8,11 @@ const allerAjoutIncident = () => {
 
 <template>
   <div class="container-action">
-        <button class="font-serif btn-ajouter" @click="allerAjoutIncident">Ajouter un incident</button>
-    </div>
+    <button class="font-serif btn-ajouter" @click="allerAjoutIncident">Ajouter un incident</button>
+  </div>
 </template>
 
 <style scoped>
-
 .container-action {
   display: flex;
   justify-content: flex-end;
@@ -32,24 +31,22 @@ const allerAjoutIncident = () => {
 }
 
 .btn-ajouter:hover {
-    background-color: #D4B291;
-    text-decoration: underline;
+  background-color: #D4B291;
+  text-decoration: underline;
 }
 
 @media (max-width: 1024px) {
- .btn-ajouter {
-  margin-bottom: 1.8rem;
-  padding: 1.5%;
-}
+  .btn-ajouter {
+    margin-bottom: 1.8rem;
+    padding: 1.5%;
+  }
 
-.container-action {
-  display: flex;
-  flex-direction: column; 
-  align-items: center;
-  text-align: center;
-  box-sizing: border-box;
+  .container-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+  }
 }
-}
-
-
 </style>

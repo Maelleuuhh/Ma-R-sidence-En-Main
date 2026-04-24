@@ -41,11 +41,6 @@ const module = [{
     roles: ['proprio', 'syndic']
 },
 {
-    titre: 'Votes',
-    path: '/dashboard/votes',
-    roles: ['syndic']
-},
-{
     titre: 'Voisins',
     path: '/dashboard/voisins',
     roles: ['resident', 'syndic', 'proprio']

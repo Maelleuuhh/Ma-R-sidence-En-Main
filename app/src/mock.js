@@ -202,4 +202,90 @@ export const mockDevis = [
   },
 ];
 
-// fausse données pour .vue 
+// fausse données pour Incidents.vue
+export const mockIncidents = [
+  {
+    id: 1,
+    titre: "Fuite d'eau au parking",
+    description:
+      "Il y a une flaque d'eau qui s'agrandit au niveau de la place numéro 12 au 1er sous-sol. L'eau semble couler du plafond.",
+    date_signalement: "2026-04-20",
+    signale_par: "Maxime Santarelli",
+    statut: "en cours",
+    url_photo: "",
+  },
+  {
+    id: 2,
+    titre: "Panne de l'ascenseur B",
+    description:
+      "L'ascenseur du bâtiment B est bloqué au 3ème étage, les portes ne s'ouvrent plus depuis ce matin.",
+    date_signalement: "2026-04-23",
+    signale_par: "Maëlle Robert",
+    statut: "non traité",
+    url_photo: "",
+  },
+  {
+    id: 3,
+    titre: "Ampoule grillée hall d'entrée",
+    description:
+      "L'ampoule au-dessus des boîtes aux lettres du bâtiment A est morte, il fait très sombre le soir.",
+    date_signalement: "2026-04-15",
+    signale_par: "Antoine Griezmann",
+    statut: "résolu",
+    url_photo: "",
+  },
+  {
+    id: 4,
+    titre: "Porte du local poubelle cassée",
+    description:
+      "La poignée du local poubelle est arrachée, on ne peut plus fermer la porte correctement.",
+    date_signalement: "2026-04-24",
+    signale_par: "Louis Ciebiera",
+    statut: "annulé",
+    url_photo: "",
+  },
+];
+
+// export const mockIncidents = [
+//   {
+//     id: 1,
+//     titre: "Fuite d'eau cave",
+//     description: "Une fuite importante a été détectée dans la cave numéro 5. L'eau commence à stagner.",
+//     url_photo: "../assets/images/incidents/fuite.jpg",
+//     statut: "non traité",
+//     id_copro: 10,
+//     id_resident: 7
+//   },
+//   {
+//     id: 2,
+//     titre: "Ampoule grillée ascenseur",
+//     description: "L'ampoule principale de l'ascenseur B est grillée depuis hier soir.",
+//     url_photo: null,
+//     statut: "non traité",
+//     id_copro: 10,
+//     id_resident: 4
+//   },
+//   {
+//     id: 3,
+//     titre: "Interphone cassé",
+//     description: "Le combiné de l'entrée principale ne répond plus.",
+//     url_photo: "../assets/images/incidents/interphone.png",
+//     statut: "en cours",
+//     id_copro: 10,
+//     id_resident: 1
+//   }
+// ];
+
+export const mockVotesDevis = [
+  { id_devis: 101, id_proprio: 4 },
+  { id_devis: 103, id_proprio: 1 },
+  { id_devis: 201, id_proprio: 4 },
+  { id_devis: 101, id_proprio: 7 },
+];
+
+export const mockVotesIncidents = [
+  { id_incident: 1, id_proprio: 4 },
+  { id_incident: 1, id_proprio: 1 },
+  { id_incident: 2, id_proprio: 4 },
+  { id_incident: 3, id_proprio: 7 },
+];

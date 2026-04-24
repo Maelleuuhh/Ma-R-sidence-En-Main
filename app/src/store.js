@@ -4,7 +4,7 @@ import * as fausseBDD from "./mock.js";
 
 // etat glabal
 export const etat = ref({
-  role: "syndic", // après ça sera ''
+  role: "proprio", // après ça sera ''
   autorise: true, // après ça sera false
   user: null,
   token: null,
@@ -33,6 +33,7 @@ export const seConnecter = async (email, password) => {
     if (data.success === true) {
       etat.value.role = data.role;
       etat.value.autorise = true;
+      etat.value.id = data.id;
       etat.value.user = data.user;
       etat.value.token = data.token;
       etat.value.estConnecte = true;
@@ -56,6 +57,7 @@ export const seConnecter = async (email, password) => {
 export const seDeconnecter = () => {
   etat.value.role = "";
   etat.value.autorise = false;
+  etat.value.id = null;
   etat.value.user = null;
   etat.value.token = null;
   etat.value.estConnecte = false;
@@ -145,6 +147,18 @@ export const recupererIncidents = async () => {
   try {
     // plus tard: connexion api
     return fausseBDD.mockIncidents;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des incidents", error);
+    return [];
+  }
+};
+
+
+// incident prioritaire pour l'user
+export const recupererIncidentPrioritaire = async (idProprio) => {
+  try {
+    // plus tard: connexion api
+    return 2; // c'est l'id de l'incident prioritaire
   } catch (error) {
     console.error("Erreur lors de la recuperation des incidents", error);
     return [];
