@@ -86,6 +86,14 @@ const routes = [
         },
       },
       {
+        path: "archives",
+        name: "Archives",
+        component: () => import("../components/Archives.vue"),
+        meta: {
+          rolesAutorises: ["syndic","proprio","resident"],
+        },
+      },
+      {
         path: "ajout-utilisateur",
         name: "AjoutUtilisateur",
         component: () => import("../components/InscriptionProprietaireResident.vue"),
@@ -115,6 +123,22 @@ const routes = [
         component: () => import("../views/AjoutDevis.vue"),
         meta: {
           rolesAutorises: ["entreprise"],
+        },
+      },
+      {
+        path: "ajout-archives",
+        name: "AjoutArchives",
+        component: () => import("../views/AjoutArchive.vue"),
+        meta: {
+          rolesAutorises: ["syndic"],
+        },
+      },
+      {
+        path: "ajout-appel-offre",
+        name: "AjoutAppelOffre",
+        component: () => import("../views/AjoutAppelOffre.vue"),
+        meta: {
+          rolesAutorises: ["syndic"],
         },
       },
     ],

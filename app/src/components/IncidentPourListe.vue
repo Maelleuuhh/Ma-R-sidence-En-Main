@@ -22,18 +22,18 @@ const gererPriorite = (incidentId) => {
   if (idIncidentPrioritaire.value !== incidentId) {
     idIncidentPrioritaire.value = incidentId;
   } else {
-    // idIncidentPrioritaire.value = null;
+    idIncidentPrioritaire.value = null;
   }
   console.log("Nouvel incident prioritaire : ", idIncidentPrioritaire.value);
 };
 
 const conversionDate = (dateBDD) => {
-    if (!dateBDD) {
-        return "";
-    } else {
-        const date = new Date(dateBDD);
-        return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
+  if (!dateBDD) {
+    return "";
+  } else {
+    const date = new Date(dateBDD);
+    return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
 };
 
 </script>
@@ -54,15 +54,23 @@ const conversionDate = (dateBDD) => {
           <EtatsIncidentResolu v-if="incident.statut === 'résolu'" />
 
           <!-- role -->
-          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic'" />
-          <BoutonPrioriserIncident v-if="etat.role === 'proprio'" @click="gererPriorite(incident.id)"
-            :estPrioritaire="idIncidentPrioritaire === incident.id" />
+          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic'"  :idIncident="incident.id"/>
+          <BoutonPrioriserIncident
+            v-if="(etat.role === 'proprio') && (incident.statut === 'non traité' || incident.statut === 'en cours')"
+            @click="gererPriorite(incident.id)" :estPrioritaire="idIncidentPrioritaire === incident.id" />
         </div>
         <h1 class="font-seasons">{{ incident.titre }}</h1>
         <h2 class=" font-serif">{{ incident.description }}</h2>
-        <div class="font-serif">
-          <h3>Signalé le {{ conversionDate(incident.date_signalement) }}</h3>
-          <h3>par {{ incident.signale_par }}</h3>
+        <div class="bas">
+          <div class="font-serif">
+            <h3>Signalé le {{ conversionDate(incident.date_signalement) }}</h3>
+            <h3>par {{ incident.signale_par }}</h3>
+          </div>
+          <!-- nb vote -->
+          <div v-if="incident.nb_votes > 0" class="compteur-votes font-serif">
+            {{ incident.nb_votes }}
+            {{ incident.nb_votes > 1 ? 'priorités' : 'priorité' }}
+          </div>
         </div>
       </div>
     </div>
@@ -122,7 +130,7 @@ h3 {
   font-weight: normal;
   font-size: 0.8rem;
   margin: 0 0 0 0;
-  text-align: right;
+  /* text-align: right; */
   width: 100%;
 }
 
@@ -131,6 +139,21 @@ h3 {
   justify-content: flex-end;
   width: 100%;
   gap: 4%;
+}
+
+.bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.compteur-votes {
+  background-color: #996633;
+  /* color: #996633; */
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 1024px) {
@@ -166,6 +189,12 @@ h3 {
 
   h3 {
     text-align: center;
+  }
+
+  .bas {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
   }
 }
 </style>

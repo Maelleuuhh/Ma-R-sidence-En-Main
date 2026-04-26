@@ -41,10 +41,15 @@ const module = [{
     roles: ['proprio', 'syndic']
 },
 {
+    titre: 'Archives',
+    path: '/dashboard/archives',
+    roles: ['syndic', 'proprio']
+},
+{
     titre: 'Voisins',
     path: '/dashboard/voisins',
     roles: ['resident', 'syndic', 'proprio']
-}
+},
 ];
 const modulesDispo = computed(() => {
     return module.filter(m => m.roles.includes(etat.value.role));

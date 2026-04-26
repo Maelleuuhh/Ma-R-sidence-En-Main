@@ -213,16 +213,18 @@ export const mockIncidents = [
     signale_par: "Maxime Santarelli",
     statut: "en cours",
     url_photo: "",
+    nb_votes: 2,
   },
   {
     id: 2,
     titre: "Panne de l'ascenseur B",
     description:
-      "L'ascenseur du bâtiment B est bloqué au 3ème étage, les portes ne s'ouvrent plus depuis ce matin.",
+      "L'ascenseur du bâtiment B est bloqué au 6ème étage, les portes ne s'ouvrent plus depuis ce matin.",
     date_signalement: "2026-04-23",
     signale_par: "Maëlle Robert",
     statut: "non traité",
     url_photo: "",
+    nb_votes: 7,
   },
   {
     id: 3,
@@ -233,6 +235,7 @@ export const mockIncidents = [
     signale_par: "Antoine Griezmann",
     statut: "résolu",
     url_photo: "",
+    nb_votes: 0,
   },
   {
     id: 4,
@@ -243,6 +246,7 @@ export const mockIncidents = [
     signale_par: "Louis Ciebiera",
     statut: "annulé",
     url_photo: "",
+    nb_votes: 1,
   },
 ];
 
@@ -288,4 +292,33 @@ export const mockVotesIncidents = [
   { id_incident: 1, id_proprio: 1 },
   { id_incident: 2, id_proprio: 4 },
   { id_incident: 3, id_proprio: 7 },
+];
+
+//fausse données pour Archives.vue
+export const mockArchives = [
+    {
+        id_archive: 1,
+        titre_archive: "Compte-rendu AG 2025",
+        date: "2025-03-15",
+        url_fichier: "/uploads/ag_2025.pdf"
+    },
+    {
+        id_archive: 2,
+        titre_archive: "Budget Prévisionnel 2026",
+        date: "2026-01-10",
+        url_fichier: "/uploads/budget.pdf"
+    }
+];
+
+// fausse données pour AjoutAppelOffre.vue, ...
+export const mockSecteursActivite = [
+  { id_secteur_activite: 1, nom_du_secteur: "Plomberie" },
+  { id_secteur_activite: 2, nom_du_secteur: "Electricité" },
+  { id_secteur_activite: 3, nom_du_secteur: "Serrurerie" },
+  { id_secteur_activite: 4, nom_du_secteur: "Peinture" },
+  { id_secteur_activite: 5, nom_du_secteur: "Maçonnerie" },
+  { id_secteur_activite: 6, nom_du_secteur: "Nettoyage" },
+  { id_secteur_activite: 7, nom_du_secteur: "Ascenseur" },
+  { id_secteur_activite: 8, nom_du_secteur: "Jardinage" },
+  { id_secteur_activite: 9, nom_du_secteur: "Autre" }
 ];

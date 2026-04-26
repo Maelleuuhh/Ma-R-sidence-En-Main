@@ -9,7 +9,7 @@ defineProps({
 <template>
   <div class="container-action">
     <button class="font-serif btn-ajouter" :class="{ 'actif': estPrioritaire }">
-      {{ estPrioritaire ? 'Priorité !' : 'Prioriser cet incident' }}
+      {{ estPrioritaire ? 'Prioritaire' : 'Prioriser cet incident' }}
     </button>
   </div>
 </template>
@@ -36,6 +36,7 @@ defineProps({
 }
 
 .actif {
-  background-color: #ff1111 !important;
+  background-color: #0984e3 !important;
+  transform: scale(1.05);
 }
 </style>

@@ -4,7 +4,7 @@ import * as fausseBDD from "./mock.js";
 
 // etat glabal
 export const etat = ref({
-  role: "proprio", // après ça sera ''
+  role: "syndic", // après ça sera ''
   autorise: true, // après ça sera false
   user: null,
   token: null,
@@ -105,7 +105,7 @@ export const recupererProfil = async () => {
     return fausseBDD.mockProfil;
   } catch (error) {
     console.error("Erreur lors de la recuperation du profil", error);
-    return {prenom:'Prenom',nom:'Nom'};
+    return { prenom: "Prenom", nom: "Nom" };
   }
 };
 
@@ -142,6 +142,7 @@ export const recupererVoisins = async () => {
   }
 };
 
+// ------------------------------- incidents -------------------------------
 // liste des incidents
 export const recupererIncidents = async () => {
   try {
@@ -153,7 +154,6 @@ export const recupererIncidents = async () => {
   }
 };
 
-
 // incident prioritaire pour l'user
 export const recupererIncidentPrioritaire = async (idProprio) => {
   try {
@@ -161,6 +161,43 @@ export const recupererIncidentPrioritaire = async (idProprio) => {
     return 2; // c'est l'id de l'incident prioritaire
   } catch (error) {
     console.error("Erreur lors de la recuperation des incidents", error);
+    return null;
+  }
+};
+
+// envoyer vote priorite incident
+export const VotePrioriteIncident = async (idProprio, idIncident) => {
+  try {
+    // plus tard: connexion api
+    console.log(`Proprio ${idProprio} a voté pour l'incident ${idIncident}`);
+    return true;
+  } catch (error) {
+    console.error(
+      "Erreur lors de l'envoi du vote pour la priorité de l'incident",
+      error,
+    );
+    return false;
+  }
+};
+
+// recuper Archives
+export const recupererArchives = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockArchives;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des archives", error);
+    return [];
+  }
+};
+
+// secteurs d'activite
+export const recupererSecteursActivite = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockSecteursActivite;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des secteurs d'activite", error);
     return [];
   }
 };

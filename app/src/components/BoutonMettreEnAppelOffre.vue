@@ -1,12 +1,24 @@
+<script setup>
+defineProps({
+  idIncident: {
+    type: [Number, String],
+    required: true
+  }
+});
+</script>
+
 <template>
   <div class="container-action">
-    <button class="font-serif btn-ajouter">Mettre en appel d'offre</button>
+    <!-- <button class="font-serif btn-ajouter">Mettre en appel d'offre</button> -->
+    <router-link :to="{ name: 'AjoutAppelOffre', query: { incident: idIncident } }" class="font-serif btn-ajouter">
+      Mettre en appel d'offre
+    </router-link>
   </div>
 </template>
 
 <style scoped>
 .container-action {
-  display: flex; 
+  display: flex;
   justify-content: flex-end;
 }
 
@@ -19,6 +31,8 @@
   font-size: 0.9rem;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .btn-ajouter:hover {
