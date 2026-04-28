@@ -16,6 +16,12 @@ const routes = [
     meta: { requiresAuth: false },
   },
   {
+    path: "/premiere-copro",
+    name: "PremiereCopro",
+    component: () => import("../views/AjoutCopro.vue"),
+    meta: { requiresAuth: true, rolesAutorises: ["syndic"] },
+  },
+  {
     path: "/inscription",
     name: "Inscription",
     component: () => import("../views/Inscription.vue"),
@@ -101,14 +107,14 @@ const routes = [
           rolesAutorises: ["syndic"],
         },
       },
-      // {
-      //   path: "ajout-annonce",
-      //   name: "AjoutAnnonce",
-      //   component: () => import("../views/AjoutAnnonce.vue"),
-      //   meta: {
-      //     rolesAutorises: ["syndic"],
-      //   },
-      // },
+      {
+        path: "ajout-annonce",
+        name: "AjoutAnnonce",
+        component: () => import("../views/AjoutAnnonce.vue"),
+        meta: {
+          rolesAutorises: ["syndic"],
+        },
+      },
       {
         path: "ajout-copro",
         name: "AjoutCopro",
@@ -118,7 +124,7 @@ const routes = [
         },
       },
       {
-        path: "ajout-devis",
+        path: "ajout-devis/:id",
         name: "AjoutDevis",
         component: () => import("../views/AjoutDevis.vue"),
         meta: {
@@ -170,7 +176,7 @@ router.beforeEach((to, from, next) => {
 
   //empecher un connecté de se connecter ou s'incrire renvoie vers dashbaord
   if (estConnecte && (to.name === "Connexion" || to.name === "Inscription")) {
-    return next({ name: "Dashboard" });
+    return next({ name: "Accueil" });
   }
 
   // verif du role
@@ -179,7 +185,7 @@ router.beforeEach((to, from, next) => {
     !to.meta.rolesAutorises.includes(roleUtilisateur)
   ) {
     alert("Vous n'avez pas la permission d'accéder à cette page."); // à retirer après
-    return next({ name:"Dashboard"});
+    return next({ name:"Accueil"});
   }
 
   next();

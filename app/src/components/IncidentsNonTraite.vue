@@ -1,10 +1,21 @@
 <script setup>
+import { ref, onMounted } from 'vue';
+import { recupererNombreIncidentsParStatut } from '../store.js'; // import fonction
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const nombreNonTraites = ref(0); // variable reactive
+
+onMounted(async () => {
+    nombreNonTraites.value = await recupererNombreIncidentsParStatut('non traité');
+});
 </script>
 
 <template>
-    <div class="carre-marronc">
+    <div class="carre-marronc" @click="router.push('/dashboard/incidents')" style="cursor: pointer;">
         <h1 class="font-serif centre titre-fin blanc">Incidents non traités</h1>
-        <h2 class="centre font-serif chiffre-gras blanc">23</h2>
+        <h2 class="centre font-serif chiffre-gras blanc">{{ nombreNonTraites }}</h2>
     </div>
 </template>
 
@@ -23,6 +34,11 @@
   margin: 1rem auto;
   padding: 1rem;
   box-sizing: border-box;
+}
+
+.carre-marronc:hover {
+    background-color : #963; 
+    transition: 0.3s ease-in-out;
 }
 
 h1 {

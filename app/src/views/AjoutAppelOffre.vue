@@ -9,6 +9,7 @@ const route = useRoute();
 const titre_appel_offre = ref("");
 const description = ref("");
 const secteur_activite = ref("");
+const date_expiration = ref("");
 const secteurs = ref([]);
 
 onMounted(async () => {
@@ -19,18 +20,19 @@ onMounted(async () => {
     const incidents = await recupererIncidents();
     const incidentRecherche = incidents.find((i) => i.id == incidentId);
 
-      if (incidentRecherche) {
-        titre_appel_offre.value = `Appel d'offre : ${incidentRecherche.titre}`;
-        description.value = `Description de l'incident : ${incidentRecherche.description}`;
-      }
+    if (incidentRecherche) {
+      titre_appel_offre.value = `Appel d'offre : ${incidentRecherche.titre}`;
+      description.value = `Description de l'incident : ${incidentRecherche.description}`;
     }
+  }
 });
 
 const ajouterAppelOffre = () => {
   console.log("Appel d'offre créé :", {
     titre: titre_appel_offre.value,
     description: description.value,
-    id_secteur: secteur_activite.value
+    id_secteur: secteur_activite.value,
+    date_expiration: date_expiration.value,
   });
   router.push('/dashboard/appels-offres');
 };
@@ -67,6 +69,11 @@ const annuler = () => {
               {{ secteur.nom_du_secteur }}
             </option>
           </select>
+        </div>
+
+        <div class="input-group">
+          <label>Date d'expiration</label>
+          <input v-model="date_expiration" type="date" required />
         </div>
 
         <button type="submit" class="font-seasons">Publier l'appel d'offre</button>
@@ -185,7 +192,6 @@ select:focus {
 
 form {
   width: 100%;
-  max-width: 90%;
 }
 
 @media (max-width: 768px) {

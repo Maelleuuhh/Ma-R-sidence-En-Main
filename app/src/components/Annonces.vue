@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { etat, recupererAnnonces } from '../store.js';
+import BoutonAjouterAnnonce from './BoutonAjouterAnnonce.vue';
 
 const annonces = ref([]);
 onMounted(async () => {
@@ -29,6 +30,7 @@ const conversionDate = (dateBDD) => {
                 <p class="font-serif blanc">Expiration : {{ conversionDate(annonce.date_expiration) }}</p>
             </div>
         </div>
+        <BoutonAjouterAnnonce v-if="etat.role === 'syndic'" class="centre" />
     </div>
 </template>
 

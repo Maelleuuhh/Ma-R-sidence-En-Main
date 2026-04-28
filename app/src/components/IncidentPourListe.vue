@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import imageParDefaut from '../assets/landing_page/resident.png';
-import { etat, recupererIncidentPrioritaire, recupererIncidents } from '../store.js';
+import { etat, recupererIncidentPrioritaire, recupererIncidents, VotePrioriteIncident } from '../store.js';
 // Bouton role
 import BoutonMettreEnAppelOffre from '../components/BoutonMettreEnAppelOffre.vue';
 import BoutonPrioriserIncident from '../components/BoutonPrioriserIncident.vue';
@@ -15,16 +15,24 @@ const incidents = ref([]);
 const idIncidentPrioritaire = ref(null);
 onMounted(async () => {
   incidents.value = await recupererIncidents();
-  idIncidentPrioritaire.value = await recupererIncidentPrioritaire(etat.value.id);
+  idIncidentPrioritaire.value = await recupererIncidentPrioritaire(etat.value.user.id);
 });
 
-const gererPriorite = (incidentId) => {
+const gererPriorite = async (incidentId) => {
+  const ancienVote = idIncidentPrioritaire.value;
   if (idIncidentPrioritaire.value !== incidentId) {
     idIncidentPrioritaire.value = incidentId;
   } else {
     idIncidentPrioritaire.value = null;
   }
-  console.log("Nouvel incident prioritaire : ", idIncidentPrioritaire.value);
+  const res = await VotePrioriteIncident(etat.value.user.id,incidentId);
+  
+  if (!res){
+    idIncidentPrioritaire.value = ancienVote; // Rétablir l'ancien vote en cas d'erreur
+    alert("Impossible d'enregistrer votre vote pour le moment. Veuillez réessayer.");
+  } else {
+    console.log("Nouvel incident prioritaire : ", idIncidentPrioritaire.value);
+  }
 };
 
 const conversionDate = (dateBDD) => {
@@ -54,7 +62,7 @@ const conversionDate = (dateBDD) => {
           <EtatsIncidentResolu v-if="incident.statut === 'résolu'" />
 
           <!-- role -->
-          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic'"  :idIncident="incident.id"/>
+          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic' && (incident.statut === 'non traité')"  :idIncident="incident.id"/>
           <BoutonPrioriserIncident
             v-if="(etat.role === 'proprio') && (incident.statut === 'non traité' || incident.statut === 'en cours')"
             @click="gererPriorite(incident.id)" :estPrioritaire="idIncidentPrioritaire === incident.id" />

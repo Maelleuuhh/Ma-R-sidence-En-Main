@@ -1,20 +1,32 @@
 <script setup>
 import { useRouter } from 'vue-router';
+import { defineProps } from 'vue';
+const props = defineProps({
+  idAppel: {
+    type: Number,
+    required: true
+  }
+});
 const router = useRouter();
+
 const allerAjoutDevis = () => {
-  router.push('/dashboard/ajout-devis');
+  router.push({
+    name: 'AjoutDevis',
+    params: { id: props.idAppel }
+  });
 };
 </script>
 
 <template>
   <div class="container-action">
-    <button class="font-serif btn-ajouter" @click="allerAjoutDevis">Ajouter un devis en lien avec cet appel d'offre</button>
+    <button class="font-serif btn-ajouter" @click="allerAjoutDevis">Ajouter un devis en lien avec cet appel
+      d'offre</button>
   </div>
 </template>
 
 <style scoped>
 .container-action {
-  display: flex; 
+  display: flex;
   justify-content: flex-end;
 }
 

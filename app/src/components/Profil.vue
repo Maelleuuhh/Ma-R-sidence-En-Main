@@ -57,6 +57,12 @@ onMounted(async () => {
                         {{ profil.partager_contact ? 'Oui' : 'Non' }}
                     </p>
                 </div>
+                <div v-if="etat.role==='syndic'" class="detail-role">
+                    <p class="font-serif"><strong>Nom du Syndic :</strong> {{ profil.nom_syndic }}</p>
+                    <!-- <p class="font-serif"><strong>Adresse :</strong> {{ profil.num_rue }} {{ profil.nom_rue }}</p> -->
+                    <p class="font-serif"><strong>Ville :</strong> {{ profil.ville }}</p>
+                    <p class="font-serif"><strong>Code Postal :</strong> {{ profil.code_postal }}</p>
+                </div>
             </div>
         </div>
         <button @click="deconnexion" class="btn-deconnexion font-seasons">

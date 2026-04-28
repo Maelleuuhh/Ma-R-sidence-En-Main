@@ -1,20 +1,50 @@
 <script setup>
-    import test1 from '../components/AppelOffrePourListe.vue';
-    import { etat } from '../store.js';
+import { ref, onMounted } from 'vue';
+import test1 from '../components/AppelOffrePourListe.vue';
+import { recupererAppelsOffresParSecteurEtDepartement } from '../store.js';
+
+// Référence réactive pour stocker les appels d'offres
+const listeAppels = ref([]);
+
+// Récupération des données au montage du composant
+onMounted(async () => {
+    listeAppels.value = await recupererAppelsOffresParSecteurEtDepartement();
+});
 </script>
 
 <template>
-    <h1 class="marronf font-seasons">Liste des appels d'offre</h1>
-    <div>
-        <test1/>
-        <test1/>
-    </div>
-    <!-- <test2/> -->
+    <h1 class="marronf font-seasons">Liste des appels d'offre :</h1>
+    <div class="page-container">
+        
+        <div class="liste-container">
+            <test1 
+                v-for="appel in listeAppels" 
+                :key="appel.ID_appel_offre" 
+                :appel="appel" 
+            />
 
-    
+            <p v-if="listeAppels.length === 0" class="marronf font-serif centre">
+                Aucun appel d'offre ne correspond à votre profil pour le moment.
+            </p>
+        </div>
+    </div>
 </template>
 
 <style scoped>
+.page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.liste-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
 .pagination {
   display: flex;
   justify-content: center;
@@ -24,7 +54,7 @@
 }
 
 .page-num, .nav-btn {
-  background: white;
+  background: #f5f5f5;
   border: 1px solid #D4B291;
   color: #D4B291;
   padding: 8px 14px;
@@ -34,7 +64,7 @@
 
 .page-num.active {
   background-color: #D4B291;
-  color: white;
+  color: #f5f5f5;
   font-weight: bold;
 }
 
@@ -49,7 +79,11 @@
 h1 {
     font-weight: normal;
     font-size: 2rem;
-    margin: 0.1rem 0 0 0;
+    margin-top: 2rem;
 }
 
+.centre {
+    text-align: center;
+    margin-top: 2rem;
+}
 </style>

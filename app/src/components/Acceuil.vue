@@ -1,27 +1,64 @@
 <script setup>
-    import test1 from '../components/IncidentsEnCours.vue';
-    import test2 from '../components/IncidentsNonTraite.vue';
-    import test3 from '../components/DevisVoter.vue';
+import { etat } from '../store.js';
 
-    import test4 from './Annonce1.vue';
-    import test5 from './IncidentsPrioritaires.vue';
+import IncidentsEnCours from '../components/IncidentsEnCours.vue';
+import IncidentsNonTraite from '../components/IncidentsNonTraite.vue';
+import IncidentsPrioritaires from './IncidentsPrioritaires.vue';
+import DevisVoter from '../components/DevisVoter.vue';
+import Annonce1 from './Annonce1.vue';
+import Annonces3 from './Annonces3.vue';
+import AppelOffreEnCours from './AppelOffreEnCours.vue';
+import AppelOffreArtisan from './AppelOffreArtisan.vue';
 
-    import test6 from './Annonces3.vue';
-    
-
-
+const nomUtilisateur = etat.value?.user?.nom || '';
+const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </script>
 
 <template>
-    <h1 class="marronf font-seasons">Bonjour !</h1>
-    <div class="aligner">
-        <test1/>
-        <test2/>
-        <test3/>
-    </div>
-    <div class="aligner">
-        <test4/>
-        <test5/>
+    <div>
+        <h1 class="marronf font-seasons">Bonjour {{ prenomUtilisateur }} !</h1>
+
+        <div>
+            <template v-if="etat.role === 'resident'">
+                <div class="aligner">
+                    <IncidentsEnCours/>
+                    <IncidentsNonTraite />
+                </div>
+                <Annonces3 />
+            </template>
+
+            <template v-else-if="etat.role === 'proprio'">
+                <div class="aligner">
+                    <IncidentsEnCours />
+                    <IncidentsNonTraite />
+                    <DevisVoter />
+                </div>
+                <Annonces3/>
+            </template>
+
+            <template v-else-if="etat.role === 'syndic'">
+                <div class="aligner">
+                    <IncidentsEnCours />
+                    <IncidentsNonTraite />
+                    
+                </div>
+                <div class="aligner">
+                <Annonce1 />
+                <IncidentsPrioritaires />
+                </div>
+            </template>
+
+            <template v-else-if="etat.role === 'entreprise'">
+                <div class="aligner">
+                    <AppelOffreEnCours/>
+                </div>
+                <AppelOffreArtisan />
+            </template>
+            
+            <div v-else class="marronf">
+                Chargement du profil... (Rôle actuel : {{ etat.role }})
+            </div>
+        </div>
     </div>
 </template>
 
@@ -29,15 +66,16 @@
 h1 {
     font-weight: normal;
     font-size: 2rem;
-    margin-bottom: 1rem; 
+    margin-bottom: 2rem; 
 }
 
 .aligner {
     display: flex;
-    flex-direction: row; 
-    gap: 1rem;
-    align-items: flex-start;
+    /* flex-wrap: wrap; */
+    gap: 1.5rem;
     justify-content: center;
+    width: 100%;
+    margin-left: auto;
 }
 
 @media (max-width: 768px) {

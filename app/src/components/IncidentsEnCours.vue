@@ -1,10 +1,20 @@
 <script setup>
+import { ref, onMounted } from 'vue';
+import { recupererNombreIncidentsParStatut } from '../store.js';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const totalEnCours = ref(0);
+onMounted(async () => {
+    totalEnCours.value = await recupererNombreIncidentsParStatut('en cours');
+});
 </script>
 
 <template>
-    <div class="carre-marronc">
+    <div class="carre-marronc" @click="router.push('/dashboard/incidents')" style="cursor: pointer;">
         <h1 class="font-serif centre titre-fin blanc">Incidents en cours</h1>
-        <h2 class="centre font-serif chiffre-gras blanc">32</h2>
+        <h2 class="centre font-serif chiffre-gras blanc">{{ totalEnCours }}</h2>
     </div>
 </template>
 
@@ -23,6 +33,11 @@
   margin: 1rem auto;
   padding: 1rem;
   box-sizing: border-box;
+}
+
+.carre-marronc:hover {
+    background-color : #963; 
+    transition: 0.3s ease-in-out;
 }
 
 h1 {

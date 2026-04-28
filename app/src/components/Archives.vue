@@ -47,7 +47,7 @@ const ouvrirDocument = (url) => {
                         <p class="doc-nom font-seasons">{{ doc.titre_archive }}</p>
                         <p class="doc-details font-serif">Archive du {{ conversionDate(doc.date) }}</p>
                     </div>
-                    <button @click="ouvrirDocument(doc.url_fichier)" class="bouton-voir blanc">Voir le document</button>
+                    <button @click="ouvrirDocument(doc.url_fichier)" class="bouton-voir blanc font-serif">Voir le document</button>
                 </div>
             </div>
         </div>

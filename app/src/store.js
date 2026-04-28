@@ -3,11 +3,19 @@ import { ref } from "vue";
 import * as fausseBDD from "./mock.js";
 
 // etat glabal
+const tokenSauvegarde = localStorage.getItem("badgeEntree");
 export const etat = ref({
+  // role: localStorage.getItem("monRole") || "",
   role: "syndic", // après ça sera ''
   autorise: true, // après ça sera false
-  user: null,
+  user: {
+    ...fausseBDD.mockProfil,
+    session : null,
+    date_session : null,
+  },
+  // token: tokenSauvegarde || null,
   token: null,
+  // estConnecte: tokenSauvegarde ? true : false,
   estConnecte: true,
   messageErreur: "",
   chargement: false,
@@ -22,7 +30,10 @@ export const seConnecter = async (email, password) => {
       // methode utilisee
       method: "POST",
       // type de contenu
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        // Authorization: `Bearer ${etat.value.token}`,
+      },
       // corps de la requete
       body: JSON.stringify({ email: email, password: password }),
     });
@@ -30,14 +41,17 @@ export const seConnecter = async (email, password) => {
     // verif de la reponse
     const data = await reponse.json();
 
-    if (data.success === true) {
+    if (data.succes === true) {
       etat.value.role = data.role;
       etat.value.autorise = true;
-      etat.value.id = data.id;
       etat.value.user = data.user;
       etat.value.token = data.token;
       etat.value.estConnecte = true;
       etat.value.messageErreur = "";
+
+      localStorage.setItem("monRole", data.role);
+      localStorage.setItem("badgeEntree", data.token);
+
       return true;
     } else {
       etat.value.messageErreur =
@@ -57,11 +71,13 @@ export const seConnecter = async (email, password) => {
 export const seDeconnecter = () => {
   etat.value.role = "";
   etat.value.autorise = false;
-  etat.value.id = null;
   etat.value.user = null;
   etat.value.token = null;
   etat.value.estConnecte = false;
   etat.value.messageErreur = "";
+
+  localStorage.removeItem("monRole");
+  localStorage.removeItem("badgeEntree");
 };
 
 //inscription
@@ -81,7 +97,7 @@ export const sInscrire = async (donneesInscription) => {
     // verif de la reponse
     const data = await reponse.json();
 
-    if (data.success === true) {
+    if (data.succes === true) {
       etat.value.messageErreur = "";
       // à finir
       return true;
@@ -197,7 +213,201 @@ export const recupererSecteursActivite = async () => {
     // plus tard: connexion api
     return fausseBDD.mockSecteursActivite;
   } catch (error) {
-    console.error("Erreur lors de la recuperation des secteurs d'activite", error);
+    console.error(
+      "Erreur lors de la recuperation des secteurs d'activite",
+      error,
+    );
     return [];
   }
+};
+
+// creer copro
+export const creerCopro = async (donneesCopro) => {
+  try {
+    etat.value.chargement = true;
+    // plus tard: avec l'api
+    const url = "";
+
+    const reponse = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        // "Authorization": `Bearer ${etat.value.token}`
+      },
+      body: JSON.stringify(donneesCopro),
+    });
+
+    const data = await reponse.json();
+    if (data.succes) {
+      console.log("Copropriété créée avec succès !");
+      return { succes: true };
+    } else {
+      return {
+        succes: false,
+        message: data.message || "Erreur lors de la création",
+      };
+    }
+  } catch (error) {
+    console.error("Erreur API :", error);
+    return { succes: false, message: "Impossible de joindre le serveur" };
+  } finally {
+    etat.value.chargement = false;
+  }
+};
+
+
+// Maëlle 
+// liste des votes
+export const recupererVote = async () => {
+  try {
+    // plus tard: connexion api
+    return fausseBDD.mockVote;
+  } catch (error) {
+    console.error("Erreur lors de la recuperation des votes", error);
+    return [];
+  }
+};
+
+// recup le nombre d'incidents avec un statut
+export const recupererNombreIncidentsParStatut = async (statut) => {
+  try {
+    const incidents = await recupererIncidents();
+    // filtre les incidents selon le statut
+    const incidentsFiltres = incidents.filter(i => i.statut === statut);
+    return incidentsFiltres.length;
+  } catch (error) {
+    console.error("Erreur lors du comptage des incidents", error);
+    return -1;
+  }
+};
+
+export const compterDevisNonVotes = async () => {
+  try {
+    // recup tous les devis
+    const tousLesDevis = await recupererDevis();
+    if (!tousLesDevis) return 0;
+    //filtre ou le choix de l'utilisateur est nul (null) donc pas vote en gros
+    const devisSansVote = tousLesDevis.filter(devis => devis.choixProprio === null);
+    //longueur du tableau filtré
+    return devisSansVote.length;
+  } catch (error) {
+    console.error("Erreur lors du comptage des devis non votés", error);
+    return 0;
+  }
+};
+
+
+export const recupererNombreDevisNonVotes = async () => {
+  try {
+    const tousLesAppels = await recupererDevis();
+    const tousLesVotes = fausseBDD.mockVotesDevis;
+    const userId = etat.value.user?.id;
+    if (!userId) return 0;
+    const appelsAQuoiVoter = tousLesAppels.filter(appel => {
+      if (!appel.devis || appel.devis.length === 0) return false;
+      const aDejaVote = appel.devis.some(devis => 
+        tousLesVotes.some(vote => vote.id_devis === devis.id && vote.id_proprio === userId)
+      );
+      return !aDejaVote;
+    });
+    return appelsAQuoiVoter.length;
+  } catch (error) {
+    console.error("Erreur calcul devis non votés", error);
+    return 0;
+  }
+};
+
+export const recupererIncidentsPrioritaires = async () => {
+  try {
+    const tousLesIncidents = await recupererIncidents();
+    const tousLesVotes = fausseBDD.mockVotesIncidents;
+    const incidentsAvecVotes = tousLesIncidents.map(incident => {
+      const nbVotes = tousLesVotes.filter(v => v.id_incident === incident.id).length;
+      return { ...incident, totalVotes: nbVotes };
+    });
+    return incidentsAvecVotes
+      .sort((a, b) => b.totalVotes - a.totalVotes)
+      .slice(0, 3);
+  } catch (error) {
+    console.error("Erreur incidents prioritaires", error);
+    return [];
+  }
+};
+
+export const recupererAnnoncesRecentes = async (limite = null) => {
+  try {
+    const annonces = await recupererAnnonces(); 
+    if (!annonces) return [];
+    const triees = [...annonces].sort((a, b) => {
+      return new Date(b.date_mise_en_ligne) - new Date(a.date_mise_en_ligne);
+    });
+    return limite ? triees.slice(0, limite) : triees;
+  } catch (error) {
+    console.error("Erreur lors du tri des annonces :", error);
+    return [];
+  }
+};
+
+export const recupererAppelsOffres = async () => {
+  try {
+    return fausseBDD.mockAppelsOffres;
+  } catch (error) {
+    console.error("Erreur récupération appels d'offres", error);
+    return [];
+  }
+};
+
+export const recupererNombreAppelsOffresParSecteurEtDepartement = async () => {
+  try {
+    const appelsOffres = await recupererAppelsOffres();
+    const profil = fausseBDD.mockProfil;
+    if (!appelsOffres || !profil || !profil.code_postal) return 0;
+    // extraire le département de l'utilisateur
+    const departementUser = profil.code_postal.substring(0, 2);
+    // preparer les secteurs de l'utilisateur
+    const secteursUser = [
+      profil.activite1?.toLowerCase(),
+      profil.activite2?.toLowerCase()
+    ].filter(Boolean);
+    // filtrer par Statut + Secteur + Département
+    const correspondances = appelsOffres.filter(appel => {
+      const secteurAppel = appel.secteur_activité_recherche?.toLowerCase();
+      // On extrait aussi le département de l'appel d'offre
+      const departementAppel = appel.code_postal?.substring(0, 2);
+      return (
+        appel.statut === "en cours" &&
+        secteursUser.includes(secteurAppel) &&
+        departementAppel === departementUser
+      );
+    });
+    return correspondances.length;
+  } catch (error) {
+    console.error("Erreur filtrage par département", error);
+    return 0;
+  }
+};
+
+export const recupererAppelsOffresParSecteurEtDepartement = async () => {
+    const tousLesAppels = fausseBDD.mockAppelsOffres;
+    const profil = fausseBDD.mockProfil;
+
+    const cpArtisan = String(profil.code_postal || "");
+    const departementArtisan = cpArtisan.substring(0, 2);
+
+    const secteursUser = [
+      profil.activite1?.toLowerCase().trim(),
+      profil.activite2?.toLowerCase().trim()
+    ].filter(Boolean);
+
+    return tousLesAppels.filter(appel => {
+      const secteurAppel = appel.secteur_activité_recherche?.toLowerCase().trim();
+      const cpAppel = String(appel.code_postal || "");
+      const departementAppel = cpAppel.substring(0, 2);
+
+      return (
+        appel.statut === "en cours" &&
+        departementAppel === departementArtisan &&
+        secteursUser.includes(secteurAppel)
+      );
+    }).sort((a, b) => new Date(b.Date_mise_en_ligne) - new Date(a.Date_mise_en_ligne));
 };

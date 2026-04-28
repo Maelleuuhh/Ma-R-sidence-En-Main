@@ -1,10 +1,21 @@
 <script setup>
+import { ref, onMounted } from 'vue';
+import { etat, recupererNombreDevisNonVotes } from '../store.js';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const nombreAQuoiVoter = ref(0);
+onMounted(async () => {
+    const userId = etat.value.user?.id; 
+    nombreAQuoiVoter.value = await recupererNombreDevisNonVotes();
+});
 </script>
 
 <template>
-    <div class="carre-marronc">
+    <div class="carre-marronc" @click="router.push('/dashboard/devis')" style="cursor: pointer;">
         <h1 class="font-serif centre titre-fin blanc">Devis à voter</h1>
-        <h2 class="centre font-serif chiffre-gras blanc">4</h2>
+        <h2 class="centre font-serif chiffre-gras blanc">{{ nombreAQuoiVoter }}</h2>
     </div>
 </template>
 
@@ -17,12 +28,16 @@
   width: 90%;
   max-width: 17rem;
   min-height: 9rem;
-  
   background-color: #D4B291; 
   border-radius: 30px;
   margin: 1rem auto;
   padding: 1rem;
   box-sizing: border-box;
+}
+
+.carre-marronc:hover {
+    background-color : #963; 
+    transition: 0.3s ease-in-out;
 }
 
 h1 {

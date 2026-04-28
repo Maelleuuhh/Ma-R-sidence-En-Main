@@ -1,14 +1,22 @@
 // fausse donnée pour Profil.vue
 export const mockProfil = {
+  id : 7,
   nom: "Griezmann",
   prenom: "Antoine",
   email: "antoine.griezmann@champion.fr",
   telephone: "07 21 03 19 91",
   date_de_naissance: "1991-03-21",
   partager_contact: true,
+  //entreprise
   entreprise: "Atletico de Madrid",
-  activite1: "Jardinage",
+  activite1: "Plomberie",
   activite2: "Nettoyage",
+  // syndic
+  nom_syndic: "Syndic du soleil",
+  code_postal: "06000",
+  ville: "Nice",
+  // num_rue: "19",
+  // nom_rue: "Boulevard Jean Luciano",
 };
 
 //fausse données pour Voisins.vue
@@ -296,18 +304,18 @@ export const mockVotesIncidents = [
 
 //fausse données pour Archives.vue
 export const mockArchives = [
-    {
-        id_archive: 1,
-        titre_archive: "Compte-rendu AG 2025",
-        date: "2025-03-15",
-        url_fichier: "/uploads/ag_2025.pdf"
-    },
-    {
-        id_archive: 2,
-        titre_archive: "Budget Prévisionnel 2026",
-        date: "2026-01-10",
-        url_fichier: "/uploads/budget.pdf"
-    }
+  {
+    id_archive: 1,
+    titre_archive: "Compte-rendu AG 2025",
+    date: "2025-03-15",
+    url_fichier: "/uploads/ag_2025.pdf",
+  },
+  {
+    id_archive: 2,
+    titre_archive: "Budget Prévisionnel 2026",
+    date: "2026-01-10",
+    url_fichier: "/uploads/budget.pdf",
+  },
 ];
 
 // fausse données pour AjoutAppelOffre.vue, ...
@@ -320,5 +328,65 @@ export const mockSecteursActivite = [
   { id_secteur_activite: 6, nom_du_secteur: "Nettoyage" },
   { id_secteur_activite: 7, nom_du_secteur: "Ascenseur" },
   { id_secteur_activite: 8, nom_du_secteur: "Jardinage" },
-  { id_secteur_activite: 9, nom_du_secteur: "Autre" }
+  { id_secteur_activite: 9, nom_du_secteur: "Autre" },
+];
+
+//Maëlle
+export const mockAppelsOffres = [
+  {
+    ID_appel_offre: 1,
+    Titre_appel_offre: "Réparation fuite d'eau cave",
+    Description: "Recherche d'artisan pour colmater une fuite sur canalisation en fonte dans la cave 5. Intervention urgente demandée.",
+    Date_mise_en_ligne: "2026-04-20 10:00:00",
+    Date_expiration: "2026-05-20 23:59:59",
+    id_devis_choisi: null,
+    secteur_activité_recherche: "Plomberie",
+    code_postal: "06000",
+    url_photo: "../assets/images/incidents/fuite.jpg",
+    ID_copropriété: 10,
+    Num_incident: 1,
+    statut: "en cours",
+  },
+  {
+    ID_appel_offre: 2,
+    Titre_appel_offre: "Nettoyage façades tags",
+    Description: "Nettoyage haute pression pour enlever des graffitis sur une surface de 20m2 en centre-ville.",
+    Date_mise_en_ligne: "2026-04-22 09:30:00",
+    Date_expiration: "2026-06-01 18:00:00",
+    id_devis_choisi: null,
+    secteur_activité_recherche: "Nettoyage",
+    code_postal: "06100",
+    url_photo: "../assets/images/incidents/tag.jpg",
+    ID_copropriété: 12,
+    Num_incident: 45,
+    statut: "en cours",
+  },
+  {
+    ID_appel_offre: 3,
+    Titre_appel_offre: "Remplacement colonne humide",
+    Description: "Changement complet d'une section de colonne d'évacuation suite à corrosion généralisée.",
+    Date_mise_en_ligne: "2026-04-25 14:00:00",
+    Date_expiration: "2026-05-15 12:00:00",
+    id_devis_choisi: null,
+    secteur_activité_recherche: "Plomberie",
+    code_postal: "06200",
+    url_photo: null, // Utilisera l'image par défaut
+    ID_copropriété: 5,
+    Num_incident: 12,
+    statut: "en cours",
+  },
+  {
+    ID_appel_offre: 4,
+    Titre_appel_offre: "Entretien VMC annuelle",
+    Description: "Contrat d'entretien pour 15 blocs VMC en toiture terrasse d'un immeuble de 5 étages.",
+    Date_mise_en_ligne: "2026-04-26 08:00:00",
+    Date_expiration: "2026-07-26 23:59:00",
+    id_devis_choisi: null,
+    secteur_activité_recherche: "Plomberie",
+    code_postal: "06300",
+    url_photo: "../assets/images/incidents/vmc.jpg",
+    ID_copropriété: 8,
+    Num_incident: 88,
+    statut: "en cours",
+  }
 ];

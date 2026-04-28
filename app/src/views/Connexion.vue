@@ -10,7 +10,13 @@ const route = useRoute();
 const gererConnexion = async () => {
   // router.push('/dashboard')
 
-  const connexionReussi = await seConnecter(adresse_mail.value, mot_de_passe.value);
+  //a decommenter après
+  // const connexionReussi = await seConnecter(adresse_mail.value, mot_de_passe.value);
+
+  // test
+  const connexionReussi = true;
+  etat.value.estConnecte = true;
+  etat.value.role = 'syndic';
 
   if (connexionReussi){
     const redirection = route.query.redirect || '/dashboard';
@@ -50,7 +56,7 @@ const mot_de_passe = ref('');
         <label>Adresse mail </label>
         <input 
           v-model="adresse_mail" 
-          type="text" 
+          type="text"  required
         />
       </div>
 
@@ -58,9 +64,12 @@ const mot_de_passe = ref('');
         <label>Mot de passe </label>
         <input 
           v-model="mot_de_passe" 
-          type="password" 
+          type="password"  required
         />
       </div>
+      <div v-if="etat.messageErreur" class="alerte-erreur font-serif">
+          {{ etat.messageErreur }}
+        </div>
       <button type="submit" class="font-seasons">
         <span v-if="etat.chargement">Connexion en cours...</span>
         <span v-else>Se connecter</span>
@@ -68,9 +77,6 @@ const mot_de_passe = ref('');
       <!-- <button type="submit" class="font-seasons" >Créer un nouveau compte</button> -->
       <button type="button" class="font-seasons" @click="allerVersInscription">Créer un nouveau compte</button>
     </form>
-    <p v-if="etat.messageErreur !==''" class="erreur font-serif">
-      erreur : {{ etat.messageErreur }}
-    </p>
 </div>
 <div class="custom-shape-divider-bottom-1773599053">
   <svg data-name="Layer 1" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -93,6 +99,18 @@ button {
   cursor: pointer;
   width: 100%;
   margin-top: 6%;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.alerte-erreur {
+  background-color: #ffdddd;
+  color: #cc0000;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  border: 1px solid #ffaaaa;
+  text-align: left;
 }
 
 .input-group {
@@ -178,6 +196,16 @@ input {
   box-sizing: border-box;
   color: #996633;
   padding-left: 10px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #996633;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: #9966338a;
 }
 
 .erreur {

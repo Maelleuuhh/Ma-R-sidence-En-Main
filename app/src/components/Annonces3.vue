@@ -1,35 +1,49 @@
 <script setup>
+import { ref, onMounted } from 'vue';
+import { recupererAnnonces, recupererAnnoncesRecentes } from '../store.js';
+import { useRouter } from 'vue-router';
+
+const listeAnnonces = ref([]);
+onMounted(async () => {
+  listeAnnonces.value = await recupererAnnoncesRecentes(3);
+});
+
+const router = useRouter();
+const allerAuxAnnonces = () => {
+  router.push('/dashboard/annonces');
+};
 </script>
 
 <template>
-    <div class="page-container">
-        <h1 class="marronf font-seasons">Dernières annonces :</h1>
+  <div class="page-container">
+    <h1 class="marronf font-seasons">Dernières annonces :</h1>
+
     <div class="aligner">
-    <div class="carre-marronc">
-        <h2 class="font-serif centre titre-fin blanc">Réunion</h2>
-        <h3 class="centre font-serif chiffre-gras blanc">blablablablala llalallalallalall alallalala lal ala lla lalal</h3>
+      <div v-for="annonce in listeAnnonces" :key="annonce.id" class="carre-marronc">
+        <h2 class="font-serif centre titre-fin blanc">{{ annonce.titre }}</h2>
+        <h3 class="centre font-serif message-annonce blanc">
+          {{ annonce.message }}
+        </h3>
+      </div>
+
+      <div v-if="listeAnnonces.length === 0" class="marronf font-serif">
+        Chargement des annonces...
+      </div>
     </div>
-    <div class="carre-marronc">
-        <h2 class="font-serif centre titre-fin blanc">Soirée</h2>
-        <h3 class="centre font-serif chiffre-gras blanc">blablab lablalallalallalallal allalallalala lalalall alalal</h3>
-    </div>
-    <div class="carre-marronc">
-        <h2 class="font-serif centre titre-fin blanc">Attention</h2>
-        <h3 class="centre font-serif chiffre-gras blanc">blab lab la bla la ll alall alall ala llalal lala lal alala lla lalal blab lab la bla la ll alall alall ala llalal lala lal alala lla lalal blab lab la bla la ll alall alall ala llalal lala lal alala lla lalal</h3>
-    </div>
-    </div>
+
     <div class="aligner">
-    <button class="marronf font-serif">Voir toutes les annonces</button>    
+      <button class="marronf font-serif" @click="allerAuxAnnonces">
+        Voir toutes les annonces
+      </button>
     </div>
-    </div>
+  </div>
 </template>
 
 <style scoped>
-/* Conteneur principal */
 .page-container {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Centre tout le contenu de la page */
+  align-items: center;
   padding: 1rem;
 }
 
@@ -41,13 +55,12 @@ h1 {
   text-align: center;
 }
 
-/* La zone qui contient tes carrés */
 .aligner {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;       /* PERMET DE PASSER À LA LIGNE SUR MOBILE */
+  /* flex-wrap: wrap; */
   gap: 2rem;
-  align-items: stretch;  /* Aligne les carrés à la même hauteur si possible */
+  align-items: stretch;
   justify-content: center;
   width: 100%;
 }
@@ -57,23 +70,33 @@ h1 {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  
-  /* ADAPTATIF */
-  width: 100%;           /* Prend toute la largeur sur mobile */
-  max-width: 17rem;      /* Garde ta taille d'origine sur PC */
-  min-height: 9rem;      /* Hauteur minimum (au lieu de height fixe) */
-  height: auto;          /* S'agrandit si le texte est très long */
-  
-  background-color: #D4B291; 
+  width: 100%;
+  max-width: 17rem;
+  min-height: 11rem;
+  height: auto;
+  background-color: #D4B291;
   border-radius: 30px;
   padding: 1.5rem;
-  box-sizing: border-box; /* Évite que le padding ne fasse déborder le carré */
+  box-sizing: border-box;
+}
+
+.message-annonce {
+  font-weight: normal;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 h2 {
   font-weight: normal;
-  font-size: 1.7rem;
-  margin: 0;
+  font-size: 1.4rem;
+  text-align: center;
 }
 
 h3 {
@@ -104,12 +127,13 @@ button:hover {
 
 @media (max-width: 768px) {
   .aligner {
-    flex-direction: column; /* Force l'empilement vertical */
+    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
   }
-  
+
   .carre-marronc {
-    max-width: 90%; /* Prend plus de place sur smartphone */
+    max-width: 90%;
   }
 }
 </style>
