@@ -25,7 +25,7 @@ const allerAuxIncidents = () => {
         <div class="carre-marronc">
             <div v-for="(incident, index) in prioritaires" :key="incident.id" class="item-incident">
                 <h2 class="font-serif blanc">{{ obtenirRang(index) }} incident :</h2>
-                <h3 class="font-serif blanc">{{ incident.titre }} ({{ incident.totalVotes }} vote(s))</h3>
+                <h3 class="font-serif blanc">{{ incident.titre }} ({{ incident.totalVotes }} vote<span v-if="incident.totalVotes > 1">s</span>)</h3>
             </div>
 
             <p v-if="prioritaires.length === 0" class="blanc centre">Aucun incident prioritaire.</p>

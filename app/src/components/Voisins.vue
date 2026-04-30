@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { recupererVoisins } from '../store.js';
+import BoutonInscriptionProprietaireResident from './BoutonInscriptionProprietaireResident.vue';
 
 const voisins = ref([]);
 
@@ -37,6 +38,7 @@ onMounted(async () => {
 
             </div>
         </div>
+        <BoutonInscriptionProprietaireResident />
     </div>
 
 </template>

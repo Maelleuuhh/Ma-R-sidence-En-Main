@@ -1,6 +1,30 @@
 import { ref } from "vue";
-
 import * as fausseBDD from "./mock.js";
+
+const API_BASE_URL = "http://localhost/MRM/api"; // à adapter selon l'api finale
+
+const requeteAPI = async (endpoint, options) => {
+  const url = `${API_BASE_URL}/${endpoint}`;
+
+  const headers = {
+    "Content-Type": "application/json",
+    // à decommenter plus tard
+    // Authorization: `Bearer ${etat.value.token}`,
+    // ...options.headers,
+  };
+
+  // Si on a un token, on l'ajoute aux headers
+  if (etat.value.token) {
+    headers["Authorization"] = `Bearer ${etat.value.token}`;
+  }
+
+  const reponse = await fetch(url, { ...options, headers });
+  if (!reponse.ok) {
+    throw new Error(`Erreur API: ${reponse.status}`);
+  }
+
+  return await reponse.json();
+};
 
 // etat glabal
 const tokenSauvegarde = localStorage.getItem("badgeEntree");
@@ -10,8 +34,8 @@ export const etat = ref({
   autorise: true, // après ça sera false
   user: {
     ...fausseBDD.mockProfil,
-    session : null,
-    date_session : null,
+    session: null,
+    date_session: null,
   },
   // token: tokenSauvegarde || null,
   token: null,
@@ -19,27 +43,21 @@ export const etat = ref({
   estConnecte: true,
   messageErreur: "",
   chargement: false,
+
+  // multi-copro test
+  mesCopros: fausseBDD.mockMesCopros,
+  coproActive: fausseBDD.mockMesCopros[0],
 });
 
-// connxion
+// connexion
 export const seConnecter = async (email, password) => {
   try {
     etat.value.chargement = true;
-    const url = "http://localhost/MRM/api/blabla"; // url pour le login
-    const reponse = await fetch(url, {
-      // methode utilisee
+    // modifier le /login par la route de l'api finale
+    const data = await requeteAPI("/login", {
       method: "POST",
-      // type de contenu
-      headers: {
-        "Content-Type": "application/json",
-        // Authorization: `Bearer ${etat.value.token}`,
-      },
-      // corps de la requete
       body: JSON.stringify({ email: email, password: password }),
     });
-
-    // verif de la reponse
-    const data = await reponse.json();
 
     if (data.succes === true) {
       etat.value.role = data.role;
@@ -84,18 +102,11 @@ export const seDeconnecter = () => {
 export const sInscrire = async (donneesInscription) => {
   try {
     etat.value.chargement = true;
-    const url = "http://localhost/MRM/api/blabla"; // url pour le login
-    const reponse = await fetch(url, {
-      // methode utilisee
+    // modifier le /signin par la route de l'api finale
+    const data = await requeteAPI("/signin", {
       method: "POST",
-      // type de contenu
-      headers: { "Content-Type": "application/json" },
-      // corps de la requete
       body: JSON.stringify(donneesInscription),
     });
-
-    // verif de la reponse
-    const data = await reponse.json();
 
     if (data.succes === true) {
       etat.value.messageErreur = "";
@@ -118,6 +129,12 @@ export const sInscrire = async (donneesInscription) => {
 export const recupererProfil = async () => {
   try {
     // plus tard: connexion api
+    /*const data = await requeteAPI('/profil.php'); // adapter la route api 
+    
+    if (data.succes) {
+      return data.user;
+    }
+    return null;*/
     return fausseBDD.mockProfil;
   } catch (error) {
     console.error("Erreur lors de la recuperation du profil", error);
@@ -129,6 +146,15 @@ export const recupererProfil = async () => {
 export const recupererDevis = async () => {
   try {
     // plus tard: connexion api
+    /* à decommenter quand on a api :
+    const idCopro = etat.value.coproActive?.id;
+    const data = await requeteAPI(`/devis.php?id_copropriete=${idCopro}`);
+    
+    if (data.succes) {
+      return data.devis;
+    }
+    return [];
+    */
     return fausseBDD.mockDevis;
   } catch (error) {
     console.error("Erreur lors de la recuperation des devis", error);
@@ -139,8 +165,17 @@ export const recupererDevis = async () => {
 // liste des annonces
 export const recupererAnnonces = async () => {
   try {
-    // plus tard: connexion api
     return fausseBDD.mockAnnonces;
+    // plus tard: connexion api
+    /* à decommenter quand on a api
+    const idCopro = etat.value.coproActive?.id;
+    const data = await requeteAPI(`/annonces.php?id_copropriete=${idCopro}`); // route à changer
+    
+    if (data.succes) {
+      return data.annonces;
+    }
+    return [];
+    */
   } catch (error) {
     console.error("Erreur lors de la recuperation des annonces", error);
     return [];
@@ -151,6 +186,11 @@ export const recupererAnnonces = async () => {
 export const recupererVoisins = async () => {
   try {
     // plus tard: connexion api
+    /* à decommenter quand on a api :
+    const idCopro = etat.value.coproActive?.id;
+    const data = await requeteAPI(`/voisins.php?id_copropriete=${idCopro}`);
+    return data.succes ? data.voisins : [];
+    */
     return fausseBDD.mockVoisins;
   } catch (error) {
     console.error("Erreur lors de la recuperation des voisins", error);
@@ -162,8 +202,18 @@ export const recupererVoisins = async () => {
 // liste des incidents
 export const recupererIncidents = async () => {
   try {
-    // plus tard: connexion api
     return fausseBDD.mockIncidents;
+    // plus tard: connexion api
+    /* à decommenter quand on a api :
+    const idCopro = etat.value.coproActive?.id; 
+    
+    const data = await requeteAPI(`/incidents.php?id_copropriete=${idCopro}`);
+    
+    if (data.succes) {
+      return data.incidents;
+    }
+    return [];
+    */
   } catch (error) {
     console.error("Erreur lors de la recuperation des incidents", error);
     return [];
@@ -226,18 +276,10 @@ export const creerCopro = async (donneesCopro) => {
   try {
     etat.value.chargement = true;
     // plus tard: avec l'api
-    const url = "";
-
-    const reponse = await fetch(url, {
+    const data = await requeteAPI("/creer-copro.php", { // route à changer
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        // "Authorization": `Bearer ${etat.value.token}`
-      },
       body: JSON.stringify(donneesCopro),
     });
-
-    const data = await reponse.json();
     if (data.succes) {
       console.log("Copropriété créée avec succès !");
       return { succes: true };
@@ -255,8 +297,6 @@ export const creerCopro = async (donneesCopro) => {
   }
 };
 
-
-// Maëlle 
 // liste des votes
 export const recupererVote = async () => {
   try {
@@ -273,7 +313,7 @@ export const recupererNombreIncidentsParStatut = async (statut) => {
   try {
     const incidents = await recupererIncidents();
     // filtre les incidents selon le statut
-    const incidentsFiltres = incidents.filter(i => i.statut === statut);
+    const incidentsFiltres = incidents.filter((i) => i.statut === statut);
     return incidentsFiltres.length;
   } catch (error) {
     console.error("Erreur lors du comptage des incidents", error);
@@ -287,7 +327,9 @@ export const compterDevisNonVotes = async () => {
     const tousLesDevis = await recupererDevis();
     if (!tousLesDevis) return 0;
     //filtre ou le choix de l'utilisateur est nul (null) donc pas vote en gros
-    const devisSansVote = tousLesDevis.filter(devis => devis.choixProprio === null);
+    const devisSansVote = tousLesDevis.filter(
+      (devis) => devis.choixProprio === null,
+    );
     //longueur du tableau filtré
     return devisSansVote.length;
   } catch (error) {
@@ -296,17 +338,18 @@ export const compterDevisNonVotes = async () => {
   }
 };
 
-
 export const recupererNombreDevisNonVotes = async () => {
   try {
     const tousLesAppels = await recupererDevis();
     const tousLesVotes = fausseBDD.mockVotesDevis;
     const userId = etat.value.user?.id;
     if (!userId) return 0;
-    const appelsAQuoiVoter = tousLesAppels.filter(appel => {
+    const appelsAQuoiVoter = tousLesAppels.filter((appel) => {
       if (!appel.devis || appel.devis.length === 0) return false;
-      const aDejaVote = appel.devis.some(devis => 
-        tousLesVotes.some(vote => vote.id_devis === devis.id && vote.id_proprio === userId)
+      const aDejaVote = appel.devis.some((devis) =>
+        tousLesVotes.some(
+          (vote) => vote.id_devis === devis.id && vote.id_proprio === userId,
+        ),
       );
       return !aDejaVote;
     });
@@ -321,8 +364,10 @@ export const recupererIncidentsPrioritaires = async () => {
   try {
     const tousLesIncidents = await recupererIncidents();
     const tousLesVotes = fausseBDD.mockVotesIncidents;
-    const incidentsAvecVotes = tousLesIncidents.map(incident => {
-      const nbVotes = tousLesVotes.filter(v => v.id_incident === incident.id).length;
+    const incidentsAvecVotes = tousLesIncidents.map((incident) => {
+      const nbVotes = tousLesVotes.filter(
+        (v) => v.id_incident === incident.id,
+      ).length;
       return { ...incident, totalVotes: nbVotes };
     });
     return incidentsAvecVotes
@@ -336,7 +381,7 @@ export const recupererIncidentsPrioritaires = async () => {
 
 export const recupererAnnoncesRecentes = async (limite = null) => {
   try {
-    const annonces = await recupererAnnonces(); 
+    const annonces = await recupererAnnonces();
     if (!annonces) return [];
     const triees = [...annonces].sort((a, b) => {
       return new Date(b.date_mise_en_ligne) - new Date(a.date_mise_en_ligne);
@@ -367,10 +412,10 @@ export const recupererNombreAppelsOffresParSecteurEtDepartement = async () => {
     // preparer les secteurs de l'utilisateur
     const secteursUser = [
       profil.activite1?.toLowerCase(),
-      profil.activite2?.toLowerCase()
+      profil.activite2?.toLowerCase(),
     ].filter(Boolean);
     // filtrer par Statut + Secteur + Département
-    const correspondances = appelsOffres.filter(appel => {
+    const correspondances = appelsOffres.filter((appel) => {
       const secteurAppel = appel.secteur_activité_recherche?.toLowerCase();
       // On extrait aussi le département de l'appel d'offre
       const departementAppel = appel.code_postal?.substring(0, 2);
@@ -388,19 +433,22 @@ export const recupererNombreAppelsOffresParSecteurEtDepartement = async () => {
 };
 
 export const recupererAppelsOffresParSecteurEtDepartement = async () => {
-    const tousLesAppels = fausseBDD.mockAppelsOffres;
-    const profil = fausseBDD.mockProfil;
+  const tousLesAppels = fausseBDD.mockAppelsOffres;
+  const profil = fausseBDD.mockProfil;
 
-    const cpArtisan = String(profil.code_postal || "");
-    const departementArtisan = cpArtisan.substring(0, 2);
+  const cpArtisan = String(profil.code_postal || "");
+  const departementArtisan = cpArtisan.substring(0, 2);
 
-    const secteursUser = [
-      profil.activite1?.toLowerCase().trim(),
-      profil.activite2?.toLowerCase().trim()
-    ].filter(Boolean);
+  const secteursUser = [
+    profil.activite1?.toLowerCase().trim(),
+    profil.activite2?.toLowerCase().trim(),
+  ].filter(Boolean);
 
-    return tousLesAppels.filter(appel => {
-      const secteurAppel = appel.secteur_activité_recherche?.toLowerCase().trim();
+  return tousLesAppels
+    .filter((appel) => {
+      const secteurAppel = appel.secteur_activité_recherche
+        ?.toLowerCase()
+        .trim();
       const cpAppel = String(appel.code_postal || "");
       const departementAppel = cpAppel.substring(0, 2);
 
@@ -409,5 +457,14 @@ export const recupererAppelsOffresParSecteurEtDepartement = async () => {
         departementAppel === departementArtisan &&
         secteursUser.includes(secteurAppel)
       );
-    }).sort((a, b) => new Date(b.Date_mise_en_ligne) - new Date(a.Date_mise_en_ligne));
+    })
+    .sort(
+      (a, b) => new Date(b.Date_mise_en_ligne) - new Date(a.Date_mise_en_ligne),
+    );
+};
+
+export const changerCoproActive = (nouvelleCopro) => {
+  etat.value.coproActive = nouvelleCopro;
+  console.log("Copropriété active changée :", nouvelleCopro.nom);
+  // plus tard : avec l'api
 };

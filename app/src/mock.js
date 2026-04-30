@@ -1,6 +1,6 @@
 // fausse donnée pour Profil.vue
 export const mockProfil = {
-  id : 7,
+  id: 7,
   nom: "Griezmann",
   prenom: "Antoine",
   email: "antoine.griezmann@champion.fr",
@@ -211,6 +211,7 @@ export const mockDevis = [
 ];
 
 // fausse données pour Incidents.vue
+// si erreur possible remplacer id par num_incident
 export const mockIncidents = [
   {
     id: 1,
@@ -336,7 +337,8 @@ export const mockAppelsOffres = [
   {
     ID_appel_offre: 1,
     Titre_appel_offre: "Réparation fuite d'eau cave",
-    Description: "Recherche d'artisan pour colmater une fuite sur canalisation en fonte dans la cave 5. Intervention urgente demandée.",
+    Description:
+      "Recherche d'artisan pour colmater une fuite sur canalisation en fonte dans la cave 5. Intervention urgente demandée.",
     Date_mise_en_ligne: "2026-04-20 10:00:00",
     Date_expiration: "2026-05-20 23:59:59",
     id_devis_choisi: null,
@@ -350,7 +352,8 @@ export const mockAppelsOffres = [
   {
     ID_appel_offre: 2,
     Titre_appel_offre: "Nettoyage façades tags",
-    Description: "Nettoyage haute pression pour enlever des graffitis sur une surface de 20m2 en centre-ville.",
+    Description:
+      "Nettoyage haute pression pour enlever des graffitis sur une surface de 20m2 en centre-ville.",
     Date_mise_en_ligne: "2026-04-22 09:30:00",
     Date_expiration: "2026-06-01 18:00:00",
     id_devis_choisi: null,
@@ -364,7 +367,8 @@ export const mockAppelsOffres = [
   {
     ID_appel_offre: 3,
     Titre_appel_offre: "Remplacement colonne humide",
-    Description: "Changement complet d'une section de colonne d'évacuation suite à corrosion généralisée.",
+    Description:
+      "Changement complet d'une section de colonne d'évacuation suite à corrosion généralisée.",
     Date_mise_en_ligne: "2026-04-25 14:00:00",
     Date_expiration: "2026-05-15 12:00:00",
     id_devis_choisi: null,
@@ -378,7 +382,8 @@ export const mockAppelsOffres = [
   {
     ID_appel_offre: 4,
     Titre_appel_offre: "Entretien VMC annuelle",
-    Description: "Contrat d'entretien pour 15 blocs VMC en toiture terrasse d'un immeuble de 5 étages.",
+    Description:
+      "Contrat d'entretien pour 15 blocs VMC en toiture terrasse d'un immeuble de 5 étages.",
     Date_mise_en_ligne: "2026-04-26 08:00:00",
     Date_expiration: "2026-07-26 23:59:00",
     id_devis_choisi: null,
@@ -388,5 +393,12 @@ export const mockAppelsOffres = [
     ID_copropriété: 8,
     Num_incident: 88,
     statut: "en cours",
-  }
+  },
+];
+
+// fausse données pour la multi-copro
+export const mockMesCopros = [
+  { id: 1, nom: "Résidence des aiglons" },
+  { id: 2, nom: "Les Jardins de l'Empereur" },
+  { id: 3, nom: "Campus Valrose" },
 ];

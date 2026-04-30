@@ -72,8 +72,9 @@ const voirTout = () => {
 
 .carre-marronc {
     display: flex;
-    width: 40%;
+    width: 100%;
     min-height: 15rem;
+    height: auto;
     background-color: #D4B291;
     border-radius: 30px;
     padding: 1.5rem;
@@ -126,6 +127,7 @@ h2 {
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 5;
+    line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -148,8 +150,8 @@ h2 {
     color: #fffbf3;
     cursor: pointer;
     font-size: 1.2rem;
-    margin-top: 4rem;
-    background-color: #963;
+    margin-top: 2rem;
+    background-color: #996633;
     border-radius: 15px;
     padding: 0.5rem 1rem;
 }

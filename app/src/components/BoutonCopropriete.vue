@@ -1,66 +1,56 @@
 <script setup>
 import { ref } from 'vue';
+import { etat, changerCoproActive } from '../store.js';
 
 const menuOuvert = ref(false);
 
 // La liste copropriétés
-const coproprietes = ref([
-  { id: 1, nom: 'Copropriété 1' },
-  { id: 2, nom: 'Copropriété 2' },
-  { id: 3, nom: 'Copropriété 3' },
-  { id: 4, nom: 'Copropriété 4' },
-]);
-
-const coproSelectionnee = ref(coproprietes.value[0]);
+const coproprietes = ref(etat.value.mesCopros);
 
 const changerCopro = (copro) => {
-  coproSelectionnee.value = copro;
+  changerCoproActive(copro);
   menuOuvert.value = false;
 };
 </script>
 
 <template>
   <div class="selection-copro">
-    <button @click="menuOuvert = !menuOuvert" class="btn-principal font-seasons">
-      {{ coproSelectionnee.nom }}
+    <button @click="menuOuvert = !menuOuvert" class="btn-principal font-seasons blanc">
+      {{ etat.coproActive.nom }}
       <span :class="['fleche', { 'ouvert': menuOuvert }]">▼</span>
     </button>
 
     <transition name="slide-fade">
       <div v-if="menuOuvert" class="dropdown-menu">
-        <button 
-          v-for="copro in coproprietes.filter(c => c.id !== coproSelectionnee.id)" 
-          :key="copro.id"
-          @click="changerCopro(copro)"
-          class="btn-secondaire font-serif"
-        >
+        <button v-for="copro in coproprietes.filter(c => c.id !== etat.coproActive.id)" :key="copro.id"
+          @click="changerCopro(copro)" class="btn-secondaire font-serif">
           {{ copro.nom }}
         </button>
       </div>
     </transition>
   </div>
 
-  </template>
+</template>
 
 <style scoped>
 .selection-copro {
   position: relative;
+  width: 85%;
   display: inline-block;
-  margin-bottom: 2rem;
-  z-index: 100;
+  /* margin-bottom: 2rem; */
+  z-index: 200;
 }
 
 .btn-principal {
-  background-color: #996633;
-  color: white;
+  background-color: #D4B291;
   padding: 0.8rem 1.5rem;
   border-radius: 15px;
-  border: none;
+  border: 1px solid #fffbf3;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 200px;
+  width: 100%;
   justify-content: space-between;
 }
 
@@ -82,7 +72,7 @@ const changerCopro = (copro) => {
   border: 1px solid #D4B291;
   border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .btn-secondaire {
@@ -103,12 +93,14 @@ const changerCopro = (copro) => {
 .slide-fade-enter-active {
   transition: all 0.3s ease-out;
 }
+
 .slide-fade-leave-active {
   transition: all 0.2s cubic-bezier(1, 0.5, 0.8, 1);
 }
-.slide-fade-enter-from, .slide-fade-leave-to {
+
+.slide-fade-enter-from,
+.slide-fade-leave-to {
   transform: translateY(-10px);
   opacity: 0;
 }
-
 </style>

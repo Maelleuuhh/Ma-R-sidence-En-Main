@@ -1,13 +1,20 @@
 <script setup>
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 const route = useRoute();
+const router = useRouter();
 const idAppelConcerne = route.params.appel;
+
+const annuler = () => {
+  router.back();
+};
+
+// à ecrire envoieDevis
 </script>
 
 <template>
   <div class="page-formulaire">
     <div class="bloc-connexion font-seasons marronf">
-      <form @submit.prevent="gererConnexion">
+      <form @submit.prevent="envoieDevis">
         <h1>
           Ajouter un devis
         </h1>
@@ -29,7 +36,7 @@ const idAppelConcerne = route.params.appel;
         </div>
 
         <button type="submit" class="font-seasons">Valider</button>
-        <button type="submit" class="font-seasons">Annuler</button>
+        <button type="button" @click="annuler" class="font-seasons">Annuler</button>
       </form>
     </div>
   </div>
@@ -140,7 +147,8 @@ button:hover {
   fill: #D4B291;
 }
 
-input, textarea {
+input,
+textarea {
   width: 100%;
   padding: 1%;
   border-radius: 10px;
@@ -152,7 +160,8 @@ textarea {
   resize: vertical;
 }
 
-input:focus, textarea:focus {
+input:focus,
+textarea:focus {
   outline: none;
   border-color: 5px solid #996633;
 }

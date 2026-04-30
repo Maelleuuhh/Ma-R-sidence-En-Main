@@ -1,76 +1,132 @@
 <script setup>
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { etat } from '../store.js';
+
+const router = useRouter();
+
+const nom = ref("");
+const prenom = ref("");
+const adresse_mail = ref("");
+const telephone = ref("");
+const date_de_naissance = ref("");
+const appartement = ref("");
+const copro = ref("");
+const mot_de_passe = ref("");
+const profilSelectionne = ref("resident");
+const messageErreur = ref("");
+
+const ajoutProprietaireResident = async () => {
+  messageErreur.value = "";
+
+  const donneesNouveauUser = {
+    nom: nom.value.trim(),
+    prenom: prenom.value.trim(),
+    email: adresse_mail.value.trim(),
+    telephone: telephone.value.trim(),
+    date_de_naissance: date_de_naissance.value,
+    num_logement: appartement.value.trim(),
+    id_copropriete: copro.value,
+    mot_de_passe: mot_de_passe.value,
+    role: profilSelectionne.value
+  };
+
+  // On appelle la fonction du store à créer
+  const succes = await ajouterUtilisateur(donneesNouveauUser);
+
+  if (succes) {
+    router.push('/dashboard');
+  } else {
+    messageErreur.value = etat.value.messageErreur || "Erreur lors de l'ajout de l'utilisateur.";
+  }
+};
 </script>
 
 <template>
 
-<div class="bloc-connexion bloc-droite font-seasons marronf">
-    <form @submit.prevent="gererConnexion">
-      <h2>
-        Ajouter un résident ou un propriétaire
-      </h2>
-      <div class="input-group">
-        <label>Nom</label>
-        <input 
-          v-model="nom" 
-          type="text" 
-        />
-      </div>
-      <div class="input-group">
-        <label>Prénom</label>
-        <input 
-          v-model="prenom" 
-          type="text" 
-        />
-      </div>
-      <div class="input-group">
-        <label>Adresse mail </label>
-        <input 
-          v-model="adresse_mail" 
-          type="text" 
-        />
-      </div>
-
-      <div class="input-group">
-        <label>Copropriété rattachée</label>
-        <input 
-          v-model="copro" 
-          type="text" 
-        />
-      </div>
-
-      <div class="input-group">
-        <label>Mot de passe </label>
-        <input 
-          v-model="mot_de_passe" 
-          type="text" 
-        />
-      </div>
-
-
-      <div>
-        <div>
-          <div class="radio-group"> <label class="radio-item">
-            <input type="radio" v-model="profilSelectionne" value="syndic" name="role">
-            <span class="custom-circle"></span>
-            Résident
-          </label>
-
-          <label class="radio-item">
-            <input type="radio" v-model="profilSelectionne" value="artisan" name="role">
-            <span class="custom-circle"></span>
-            Propriétaire
-          </label>
+  <div class="page-formulaire">
+    <div class="bloc-connexion bloc-droite font-seasons marronf">
+      <form @submit.prevent="ajoutProprietaireResident">
+        <h2 class="centre">
+          Ajouter un résident ou un propriétaire
+        </h2>
+        <div class="input-row">
+          <div class="input-group demi-champ">
+            <label>Nom</label>
+            <input v-model="nom" type="text" placeholder="Nom" required />
+          </div>
+          <div class="input-group demi-champ">
+            <label>Prénom</label>
+            <input v-model="prenom" type="text" placeholder="Prénom" required />
           </div>
         </div>
-      </div>
-      
-      <button type="submit" class="font-seasons">Ajouter</button>
-    </form>
-</div>
+
+        <div class="input-row">
+          <div class="input-group demi-champ">
+            <label>Adresse mail</label>
+            <input v-model="adresse_mail" type="email" placeholder="votre@email.com" required />
+          </div>
+          <div class="input-group demi-champ">
+            <label>Téléphone</label>
+            <input v-model="telephone" type="tel" placeholder="06 12 34 56 78" required />
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group demi-champ">
+            <label>Date de naissance</label>
+            <input v-model="date_de_naissance" type="date" required />
+          </div>
+          <div class="input-group demi-champ">
+            <label>N° Appartement</label>
+            <input v-model.number="appartement" type="number" placeholder="Ex: 404" required />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Copropriété rattachée</label>
+          <select v-model="copro" required>
+            <option value="" disabled>Sélectionner une copropriété...</option>
+            <option v-for="c in etat.mesCopros" :key="c.id" :value="c.id">
+              {{ c.nom }}
+            </option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Mot de passe provisoire</label>
+          <input v-model="mot_de_passe" type="text" placeholder="Ex: Accueil06!" required />
+          <span class="texte-aide font-serif marronf centre">Communiquez ce mot de passe au résident. Il pourra le
+            modifier plus tard.</span>
+        </div>
+
+        <div>
+          <div>
+            <div class="radio-group"> <label class="radio-item">
+                <input type="radio" v-model="profilSelectionne" value="resident" name="role">
+                <span class="custom-circle"></span>
+                Résident
+              </label>
+
+              <label class="radio-item">
+                <input type="radio" v-model="profilSelectionne" value="proprio" name="role">
+                <span class="custom-circle"></span>
+                Propriétaire
+              </label>
+            </div>
+          </div>
+        </div>
+        <div v-if="messageErreur" class="alerte-erreur font-serif">
+          {{ messageErreur }}
+        </div>
+        <button type="submit" class="font-seasons">Ajouter</button>
+        <button type="button" class="font-seasons" @click="router.back()">Annuler</button>
+      </form>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-
 button {
   background-color: #D4B291;
   color: #fffbf3;
@@ -82,11 +138,35 @@ button {
   margin-top: 6%;
 }
 
+.alerte-erreur {
+  background-color: #ffdddd;
+  color: #cc0000;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  border: 1px solid #ffaaaa;
+  text-align: left;
+}
+
+.texte-aide {
+  font-size: 0.8rem;
+  margin-top: 5px;
+}
+
 .input-group {
   display: flex;
   flex-direction: column;
   margin-bottom: 5%;
   text-align: left;
+}
+
+.page-formulaire {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  width: 100%;
 }
 
 
@@ -116,19 +196,44 @@ h3 {
 
 .bloc-connexion {
   width: 100%;
-  max-width: 400px;
-  margin-top: 7%; 
+  max-width: 450px;
+  margin-top: 7%;
 }
 
 button:hover {
-    background-color: #996633;
+  background-color: #996633;
 }
 
-input {
+
+.input-row {
+  display: flex;
+  gap: 1rem;
   width: 100%;
-  padding: 1%;
+}
+
+.demi-champ {
+  flex: 1;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.28rem;
   border-radius: 10px;
   border: 1px solid #D4B291;
+  box-sizing: border-box;
+  color: #996633;
+  font-weight: normal;
+  font-family: inherit;
+}
+
+select option {
+  background-color: #fffbf3;
+  color: #996633;
+}
+
+input::placeholder {
+  color: #9966338a;
 }
 
 form {
@@ -164,5 +269,4 @@ form {
     font-size: 1.8rem;
   }
 }
-
 </style>

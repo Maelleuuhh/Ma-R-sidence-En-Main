@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { etat, recupererProfil } from '../store.js'
+import { etat, recupererProfil } from '../store.js';
+import BoutonCopropriete from './BoutonCopropriete.vue';
 
 const profil = ref([]);
 onMounted(async () => {
@@ -82,12 +83,15 @@ const modulesDispo = computed(() => {
                 <h2 class="font-serif">{{ profil.nom }}</h2>
             </div>
         </div>
+        <div v-if="etat.role === 'syndic'" class="conteneur-selecteur blanc font-serif">
+            <BoutonCopropriete />
+        </div>
         <div class="dashboard">
             <router-link v-for="m in modulesDispo" :key="m.titre" :to="m.path" class="blanc"
-                @click="montrerMenu = false">
-                {{ m.titre }}
-            </router-link>
-        </div>
+            @click="montrerMenu = false">
+            {{ m.titre }}
+        </router-link>
+    </div>
     </aside>
 </template>
 
@@ -156,8 +160,16 @@ aside {
     margin: 0;
 }
 
+.conteneur-selecteur {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 50;
+    /* background-color: pink;*/
+}
+
 .dashboard {
-    padding-top: 0.5rem;
+    /* padding-top: 0.5rem; */
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -167,7 +179,7 @@ aside {
 
 a {
     width: 100%;
-    padding: 1rem 2rem;
+    padding: 0.8rem 2rem;
     text-decoration: none;
     text-align: left;
     font-size: 1.5rem;

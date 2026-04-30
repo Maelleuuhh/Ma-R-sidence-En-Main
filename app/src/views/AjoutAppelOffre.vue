@@ -178,7 +178,6 @@ textarea {
 }
 
 select option {
-  font-family: DM serif display, serif;
   background-color: #fffbf3;
   color: #996633;
 }
