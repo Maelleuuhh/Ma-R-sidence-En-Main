@@ -1,7 +1,7 @@
 import { ref } from "vue";
 import * as fausseBDD from "./mock.js";
 
-const API_BASE_URL = "http://localhost/MRM/api"; // à adapter selon l'api finale
+const API_BASE_URL = "/api"; // à adapter selon l'api finale
 
 const requeteAPI = async (endpoint, options) => {
   const url = `${API_BASE_URL}/${endpoint}`;
@@ -10,15 +10,15 @@ const requeteAPI = async (endpoint, options) => {
     "Content-Type": "application/json",
     // à decommenter plus tard
     // Authorization: `Bearer ${etat.value.token}`,
-    // ...options.headers,
+    ...options.headers,
   };
 
   // Si on a un token, on l'ajoute aux headers
-  if (etat.value.token) {
-    headers["Authorization"] = `Bearer ${etat.value.token}`;
-  }
+  // if (etat.value.token) {
+  //   headers["Authorization"] = `Bearer ${etat.value.token}`;
+  // }
 
-  const reponse = await fetch(url, { ...options, headers });
+  const reponse = await fetch(url, { ...options, headers, credentials: "include" });
   if (!reponse.ok) {
     throw new Error(`Erreur API: ${reponse.status}`);
   }
@@ -27,20 +27,22 @@ const requeteAPI = async (endpoint, options) => {
 };
 
 // etat glabal
-const tokenSauvegarde = localStorage.getItem("badgeEntree");
+// const tokenSauvegarde = localStorage.getItem("badgeEntree");
+const userSauvegarde = localStorage.getItem("Moi") ? JSON.parse(localStorage.getItem("Moi")) : null;
 export const etat = ref({
-  // role: localStorage.getItem("monRole") || "",
-  role: "syndic", // après ça sera ''
-  autorise: true, // après ça sera false
-  user: {
-    ...fausseBDD.mockProfil,
-    session: null,
-    date_session: null,
-  },
+  role: localStorage.getItem("monRole") || "",
+  //role: "syndic", // après ça sera ''
+  autorise: false, // après ça sera false
+  // user: {
+  //   ...fausseBDD.mockProfil,
+  //   session: null,
+  //   date_session: null,
+  // },
+  user: userSauvegarde ? userSauvegarde : null,
   // token: tokenSauvegarde || null,
-  token: null,
-  // estConnecte: tokenSauvegarde ? true : false,
-  estConnecte: true,
+  token: null, 
+  estConnecte: localStorage.getItem("Moi") ? true : false,
+  // estConnecte: true,
   messageErreur: "",
   chargement: false,
 
@@ -52,9 +54,12 @@ export const etat = ref({
 // connexion
 export const seConnecter = async (email, password) => {
   try {
+    // localStorage.removeItem("badgeEntree");
+    localStorage.removeItem("monRole");
+    localStorage.removeItem("Moi");
     etat.value.chargement = true;
     // modifier le /login par la route de l'api finale
-    const data = await requeteAPI("/login", {
+    const data = await requeteAPI("login", {
       method: "POST",
       body: JSON.stringify({ email: email, password: password }),
     });
@@ -63,17 +68,18 @@ export const seConnecter = async (email, password) => {
       etat.value.role = data.role;
       etat.value.autorise = true;
       etat.value.user = data.user;
-      etat.value.token = data.token;
+      // etat.value.token = data.token;
       etat.value.estConnecte = true;
       etat.value.messageErreur = "";
 
       localStorage.setItem("monRole", data.role);
-      localStorage.setItem("badgeEntree", data.token);
+      localStorage.setItem("Moi", JSON.stringify(data.user));
+      // localStorage.setItem("badgeEntree", data.token);
 
       return true;
     } else {
       etat.value.messageErreur =
-        data.message || "Adresse Mail ou Mot de passe incorrect";
+        data.messageErreur || "Adresse Mail ou Mot de passe incorrect";
       return false;
     }
   } catch (error) {
@@ -186,12 +192,19 @@ export const recupererAnnonces = async () => {
 export const recupererVoisins = async () => {
   try {
     // plus tard: connexion api
-    /* à decommenter quand on a api :
-    const idCopro = etat.value.coproActive?.id;
-    const data = await requeteAPI(`/voisins.php?id_copropriete=${idCopro}`);
-    return data.succes ? data.voisins : [];
-    */
-    return fausseBDD.mockVoisins;
+    // à decommenter quand on a api :
+    // const idCopro = etat.value.coproActive?.id;
+    const data = await requeteAPI(`dashboard/voisins`, {
+      method: "GET",
+      // WithCredentials: true,
+    });
+    if (data.succes === true){
+      return data.voisins;
+    } else {
+      return [];
+    }
+    
+    // return fausseBDD.mockVoisins;
   } catch (error) {
     console.error("Erreur lors de la recuperation des voisins", error);
     return [];
@@ -276,7 +289,8 @@ export const creerCopro = async (donneesCopro) => {
   try {
     etat.value.chargement = true;
     // plus tard: avec l'api
-    const data = await requeteAPI("/creer-copro.php", { // route à changer
+    const data = await requeteAPI("/creer-copro.php", {
+      // route à changer
       method: "POST",
       body: JSON.stringify(donneesCopro),
     });

@@ -1,6 +1,6 @@
 <?php
 
-namespace api\core\database;
+namespace core\database;
 
 /*
 Exemple d'utilisation:
@@ -84,5 +84,3 @@ class QueryBuilder
         return $this->params;
     }
 }
-
-?>

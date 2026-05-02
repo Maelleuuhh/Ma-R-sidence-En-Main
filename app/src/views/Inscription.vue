@@ -58,6 +58,7 @@ const gererInscription = async () => {
       mot_de_passe: mot_de_passe.value,
       telephone: telephone.value,
       date_de_naissance: date_de_naissance.value,
+      role : profilSelectionne.value
     }
   };
 

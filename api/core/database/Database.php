@@ -1,9 +1,16 @@
 <?php
 
-namespace api\core\database;
+namespace core\database;
 
 use PDO;
 use PDOException;
+
+/**
+ * Classe Database — Gestion de la connexion et des requêtes PDO.
+ *
+ * Initialise la connexion à la base de données MySQL.
+ * Fournit les méthodes de lecture (fetch, fetchAll) et d'écriture (send).
+ */
 
 class Database
 {
@@ -49,8 +56,14 @@ class Database
             $state = 0;
         } catch (PDOException $dbError) {
             $state = 1;
-        }
+            // debug
+            die(json_encode([
+                'success' => false,
+                'error'   => 'Connexion BDD échouée : ' . $dbError->getMessage()
+            ]));
+            //
 
+        }
         return $state;
     }
 
@@ -84,6 +97,18 @@ class Database
             die("Error: SQL request failed (All): " . $e->getMessage());
         }
     }
-}
+    // public static function exec(string $sql, array $params = []): bool {
+    //     return self::prepare($sql, $params)->rowCount() > 0;
+    // }
+    public function send(string $requete, array $params = []): bool
+    {
+        try {
+            $stmt = $this->db->prepare($requete);
+            $stmt->execute($params);
 
-?>
+            return $stmt->rowCount() > 0;
+        } catch (PDOException $e) {
+            die("Error: SQL request failed (send): " . $e->getMessage());
+        }
+    }
+}
