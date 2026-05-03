@@ -17,7 +17,6 @@
 
 ## Contact
 
----
 
 - [reese.dode@etu.univ-cotedazur.fr](mailto:reese.dode@etu.univ-cotedazur.fr)
 
