@@ -36,5 +36,3 @@ Github : [github.com/Xk04](https://github.com/Xk04)
 - [louis.ciebiera@etu.univ-cotedazur.fr](mailto:louis.ciebiera@etu.univ-cotedazur.fr)
 
 Github : [github.com/Louiscieb](https://github.com/Louiscieb) (ceci n'est surtout pas une pub)
-
----
