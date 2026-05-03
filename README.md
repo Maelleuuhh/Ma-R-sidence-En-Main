@@ -20,13 +20,13 @@
 
 - [reese.dode@etu.univ-cotedazur.fr](mailto:reese.dode@etu.univ-cotedazur.fr)
 
-    \> [github.com/Reese06](https://github.com/Reese06)
+    \> Github : [github.com/Reese06](https://github.com/Reese06)
 
 ---
 
 - [maelle.robert@etu.univ-cotedazur.fr](mailto:maelle.robert@etu.univ-cotedazur.fr)
 
-    \> [github.com/Maelleuuhh](https://github.com/Maelleuuhh)
+    \> Github : [github.com/Maelleuuhh](https://github.com/Maelleuuhh)
 
 ---
 
