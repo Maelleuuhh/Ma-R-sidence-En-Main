@@ -68,7 +68,15 @@ class Database
     }
 
     // Methods
-    public function fetch($requete, array $params = [])
+    /**
+     * Fetch classique dans la base de données.
+     * 
+     * @param string $requete - requête sql à appliquer.
+     * @param array $params - Sépare les paramètres de la requête (pas d'injection ici)
+     * 
+     * @return - un unique résultat (ou pas)
+     */
+    public function fetch(string $requete, array $params = [])
     {
         try {
             if (empty($params)) {
@@ -83,6 +91,14 @@ class Database
         }
     }
 
+    /**
+     * Fetch à réponses multiples dans la base de données.
+     * 
+     * @param string $requete - requête sql à appliquer.
+     * @param array $params - Sépare les paramètres de la requête (pas d'injection ici)
+     * 
+     * @return - plusieurs résultats (ou pas)
+     */
     public function fetchAll($requete, array $params = [])
     {
         try {
@@ -97,9 +113,22 @@ class Database
             die("Error: SQL request failed (All): " . $e->getMessage());
         }
     }
+
+
     // public static function exec(string $sql, array $params = []): bool {
     //     return self::prepare($sql, $params)->rowCount() > 0;
     // }
+
+    /**
+     * Méthode de modification de table (ou données). 
+     * Ici on ne cherche pas à obtenir un résultat, exemple:
+     * INSERT, UPDATE, ...
+     * 
+     * @param string $requete - requête sql à appliquer.
+     * @param array $params - Sépare les paramètres de la requête (pas d'injection ici).
+     * 
+     * @return bool - si modification il y a eu.
+     */
     public function send(string $requete, array $params = []): bool
     {
         try {

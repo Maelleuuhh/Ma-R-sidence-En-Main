@@ -86,14 +86,6 @@ class Auth
      * @param string $password  Mot de passe en clair.
      * @return User  User hydraté si succès.
      */
-    /**
-     * Authentifie un utilisateur avec email et mot de passe.
-     * Crée un cookie de session et sauvegarde le token en BDD.
-     *
-     * @param string $email     Email de l'utilisateur.
-     * @param string $password  Mot de passe en clair.
-     * @return User  User hydraté si succès.
-     */
     public function login(string $email, string $password): User
     {
         $email    = Security::sanitize($email, "email");
@@ -157,13 +149,13 @@ class Auth
         if (mb_strlen($password) < self::PASSWORD_LENGTH_LIMIT) {
             Error::reject(422, "Mot de passe trop court");
         }
-        if (!empty($this->db->getUserByEmail($email)))              Error::reject(409, "Email déjà utilisé");
+        if (!empty($this->db->getUserByEmail($email)))             Error::reject(409, "Email déjà utilisé");
 
         if ($role === 'syndic') {
             if (empty($syndic['nom_syndic']))                      Error::reject(422, "Nom du syndic manquant");
         }
         if ($role === 'entreprise') {
-            if (empty($entreprise['nom_entreprise']))                  Error::reject(422, "Nom de l'entreprise manquant");
+            if (empty($entreprise['nom_entreprise']))              Error::reject(422, "Nom de l'entreprise manquant");
         }
 
 
