@@ -13,3 +13,14 @@
 
 - [Documentation du Frontend](./app/README.md)
 - [Documentation du Backend](./api/README.md)
+
+
+## Contact
+
+- [reese.dode@etu.univ-cotedzur.fr](mailto:reese.dode@etu.univ-cotedzur.fr)
+
+- [maelle.robert@etu.univ-cotedzur.fr](mailto:maelle.robert@etu.univ-cotedzur.fr)
+
+- [maxime.santarelli@etu.univ-cotedzur.fr](mailto:maxime.santarelli@etu.univ-cotedzur.fr)
+
+- [louis.ciebiera@etu.univ-cotedzur.fr](mailto:louis.ciebiera@etu.univ-cotedzur.fr)
