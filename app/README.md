@@ -1,16 +1,8 @@
-# ` Frontend - Ma Résidence en Main `
-
-[![Vue Version](https://img.shields.io/badge/Vue.js-3.x-4FC08D.svg)](https://vuejs.org/)
-[![Node Version](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org/)
-
-[Retour](../README.md)
-
-
 Cette documentation explique comment on a organisé le code pour l'application avec Vue 3 et Vite.
 
 ## Les fichiers importants
 
-- **`store.js`** : Il gère l'état global(etat), c'est à dire qui est connecté, quel est son role, quelle propriété est active, etc... C'est ici que se trouve toutes les fonctions qui parlent avec l'API
+- **`store.js`** : Il gère l'état global(etat), c'est à dire qui est connecté, quel est son role, etc... C'est ici que se trouve toutes les fonctions qui parlent avec l'API
 - **`mock.js`** : C'est notre "fausse" base de données, il contient les données pour les tests. Cela permet de travailler sur le frontend sans avoir besoin de la connexion à l'API, pour ne pas être bloqué
 - **`main.js`** : Point d'entrée de l'application, où Vue est initialisé et le routage est configuré
 - **`App.vue`** : Composant racine de l'application, qui sert de conteneur pour les autres composants et les vues
@@ -140,7 +132,7 @@ L'affichage est découpé en 4 niveaux de dossiers :
 ## Flux de données typiques
 
 **1. Connexion utilisateur**
-`LandingPage` → `Connexion.vue` → `seConnecter()` (store) → API → mise à jour de `etat.user`, `etat.role`, `etat.coproActive` → `Dashboard.vue` → `Acceuil.vue`
+`LandingPage` → `Connexion.vue` → `seConnecter()` (store) → API → mise à jour de `etat.user`, `etat.role` → `Dashboard.vue` → `Acceuil.vue`
 
 **2. Signalement d'un incident**
 `Incidents.vue` → `BoutonAjouterIncident` → `AjoutIncident.vue` → `ajouterIncident()` (store) → API → redirection vers `/dashboard/incidents`
@@ -165,8 +157,7 @@ L'affichage est découpé en 4 niveaux de dossiers :
 **Couleurs :**
 - Marron foncé (`#996633`) : utilisé pour les textes (classe `.marronf`), le menu latéral et les survols
 - Marron clair (`#D4B291`) : utilisé pour les fonds des cartes et les boutons principaux (classe `.marronc` ou `.carre-marronc`)
-- Blanc cassé (`#fffbf3`) : fond général de l'application
-- Blanc (`#ffffff`) : texte sur fond marron (classe `.blanc`)
+- Blanc cassé (`#fffbf3`) : fond général de l'application (classe `.blanc`)
 
 **Polices :**
 - `.font-seasons` : police "Seasons" utilisée pour les titres
