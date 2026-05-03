@@ -17,10 +17,25 @@
 
 ## Contact
 
+---
+
 - [reese.dode@etu.univ-cotedazur.fr](mailto:reese.dode@etu.univ-cotedazur.fr)
+
+---
 
 - [maelle.robert@etu.univ-cotedazur.fr](mailto:maelle.robert@etu.univ-cotedazur.fr)
 
+---
+
 - [maxime.santarelli@etu.univ-cotedazur.fr](mailto:maxime.santarelli@etu.univ-cotedazur.fr)
 
+Site personnel : [sntrl.dev](https://sntrl.dev) (ceci n'est surtout pas une pub)
+Github : [github.com/Xk04](https://github.com/Xk04)
+
+---
+
 - [louis.ciebiera@etu.univ-cotedazur.fr](mailto:louis.ciebiera@etu.univ-cotedazur.fr)
+
+Github : [github.com/Louiscieb](https://github.com/Louiscieb) (ceci n'est surtout pas une pub)
+
+---
