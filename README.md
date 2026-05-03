@@ -20,20 +20,27 @@
 
 - [reese.dode@etu.univ-cotedazur.fr](mailto:reese.dode@etu.univ-cotedazur.fr)
 
+    \> [github.com/Reese06](https://github.com/Reese06)
+
 ---
 
 - [maelle.robert@etu.univ-cotedazur.fr](mailto:maelle.robert@etu.univ-cotedazur.fr)
+
+    \> [github.com/Maelleuuhh](https://github.com/Maelleuuhh)
 
 ---
 
 - [maxime.santarelli@etu.univ-cotedazur.fr](mailto:maxime.santarelli@etu.univ-cotedazur.fr)
 
-Site personnel : [sntrl.dev](https://sntrl.dev) (ceci n'est surtout pas une pub)
+    \> Site personnel : [sntrl.dev](https://sntrl.dev) 
 
-Github : [github.com/Xk04](https://github.com/Xk04)
+    \> Github : [github.com/Xk04](https://github.com/Xk04)
 
 ---
 
 - [louis.ciebiera@etu.univ-cotedazur.fr](mailto:louis.ciebiera@etu.univ-cotedazur.fr)
 
-Github : [github.com/Louiscieb](https://github.com/Louiscieb) (ceci n'est surtout pas une pub)
+    \> Github : [github.com/Louiscieb](https://github.com/Louiscieb)
+
+
+(ceci n'est surtout pas une pub)
