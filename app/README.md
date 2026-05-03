@@ -1,3 +1,8 @@
+# ` Frontend - Ma Résidence en Main `
+
+[![Vue Version](https://img.shields.io/badge/Vue.js-3.x-4FC08D.svg)](https://vuejs.org/)
+[![Node Version](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org/)
+
 Cette documentation explique comment on a organisé le code pour l'application avec Vue 3 et Vite.
 
 ## Les fichiers importants
