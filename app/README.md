@@ -194,8 +194,7 @@ Le store contient `etat.role` qui détermine ce que l'utilisateur peut voir.
 
 **Exemple d'utilisation dans un template :**
 
-```js
-
+```html
 <div v-if="etat.role === 'syndic'">
   <!-- Contenu réservé aux syndics -->
 </div>
