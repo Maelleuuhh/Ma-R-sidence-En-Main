@@ -6,8 +6,6 @@
 [Retour](../README.md)
 
 
-# Documentation frontend - Ma Résidence en Main
-
 Cette documentation explique comment on a organisé le code pour l'application avec Vue 3 et Vite.
 
 ## Les fichiers importants
