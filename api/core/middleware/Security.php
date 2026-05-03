@@ -3,6 +3,7 @@
 namespace core\middleware;
 
 use core\middleware\Error;
+use DateTime;
 
 class Security
 {
@@ -24,6 +25,9 @@ class Security
 
             case "password":
                 return $value;
+
+            case "telephone":
+                return preg_replace("/[^0-9]/", "", $value);
 
             default:
                 return htmlspecialchars(
@@ -55,5 +59,11 @@ class Security
     public static function generateToken(int $bytes): string
     {
         return bin2hex(random_bytes($bytes));
+    }
+    public static function isValidDate(string $date, string $format = 'Y-m-d'): bool
+    {
+        $d = DateTime::createFromFormat($format, $date);
+
+        return $d && $d->format($format) === $date;
     }
 }

@@ -16,7 +16,7 @@ const changerCopro = (copro) => {
 <template>
   <div class="selection-copro">
     <button @click="menuOuvert = !menuOuvert" class="btn-principal font-seasons blanc">
-      {{ etat.coproActive.nom }}
+      {{ etat.coproActive?.nom }}
       <span :class="['fleche', { 'ouvert': menuOuvert }]">▼</span>
     </button>
 
@@ -24,7 +24,7 @@ const changerCopro = (copro) => {
       <div v-if="menuOuvert" class="dropdown-menu">
         <button v-for="copro in coproprietes.filter(c => c.id !== etat.coproActive.id)" :key="copro.id"
           @click="changerCopro(copro)" class="btn-secondaire font-serif">
-          {{ copro.nom }}
+          {{ copro?.nom }}
         </button>
       </div>
     </transition>

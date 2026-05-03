@@ -32,6 +32,7 @@ const ville_syndic = ref('');
 const code_postal_syndic = ref('');
 
 const messageErreur = ref('');
+const num_erreur = ref('');
 const secteursListe = ref([]);
 
 onMounted(async () => {
@@ -51,7 +52,7 @@ const gererInscription = async () => {
   }
 
   const donnees = {
-    utilisateur: {
+    user: {
       nom: nom.value.trim(),
       prenom: prenom.value.trim(),
       email: adresse_mail.value.trim(),
@@ -87,7 +88,8 @@ const gererInscription = async () => {
       router.push('/connexion');
     }
   } else {
-    messageErreur.value = etat.value.messageErreur || "Une erreur est survenue lors de l'inscription.";
+    num_erreur.value = etat.value.num_erreur;
+    messageErreur.value = etat.value.messageErreur;
   }
 };
 </script>
@@ -135,7 +137,7 @@ const gererInscription = async () => {
 
         <div class="input-group">
           <label>Mot de passe</label>
-          <input v-model="mot_de_passe" type="password" placeholder="********" required />
+          <input v-model="mot_de_passe" type="password" placeholder="8 caractères minimum" required />
         </div>
 
         <div>
@@ -208,7 +210,7 @@ const gererInscription = async () => {
         </div>
 
         <div v-if="messageErreur" class="alerte-erreur font-serif">
-          {{ messageErreur }}
+          <p><span v-if="num_erreur"> {{ num_erreur }} :</span> {{ messageErreur }}</p>
         </div>
 
         <button type="submit" class="font-seasons">S'inscrire</button>

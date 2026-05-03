@@ -15,8 +15,6 @@ export const mockProfil = {
   nom_syndic: "Syndic du soleil",
   code_postal: "06000",
   ville: "Nice",
-  // num_rue: "19",
-  // nom_rue: "Boulevard Jean Luciano",
 };
 
 //fausse données pour Voisins.vue

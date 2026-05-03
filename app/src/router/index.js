@@ -184,7 +184,9 @@ router.beforeEach((to, from, next) => {
     to.meta.rolesAutorises &&
     !to.meta.rolesAutorises.includes(roleUtilisateur)
   ) {
-    // alert("Vous n'avez pas la permission d'accéder à cette page.");
+    if (to.name === "Accueil") {
+      return next({ name: "LandingPage" }); 
+    }
     return next({ name:"Accueil"});
   }
 

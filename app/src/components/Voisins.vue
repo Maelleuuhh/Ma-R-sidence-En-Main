@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import { recupererVoisins } from '../store.js';
+import { etat, recupererVoisins } from '../store.js';
 import BoutonInscriptionProprietaireResident from './BoutonInscriptionProprietaireResident.vue';
 
 const voisins = ref([]);
@@ -15,7 +15,7 @@ onMounted(async () => {
     <div class="centre">
         <div class="en-tete">
             <h1 class="font-seasons marronf">Annuaire de la résidence</h1>
-            <p class="font-serif marronf">Retrouvez ici les contacts des résidents ayant accepté de partager leurs
+            <p class="font-serif marronf">Retrouvez ici les contacts des voisins ayant accepté de partager leurs
                 contacts
             </p>
         </div>
@@ -28,17 +28,25 @@ onMounted(async () => {
                     </div>
                 </div>
                 <div class="contenu-texte blanc">
-                    <h2 class="font-seasons">{{ voisin.prenom }} {{ voisin.nom }}</h2>
+                    <h2 class="font-seasons nom-voisin">{{ voisin.prenom }} {{ voisin.nom }}</h2>
+                    <div class="bloc-badge">
+                        <span class="badge font-serif"
+                            :class="voisin.statut === 'Propriétaire' ? 'badge-proprio' : 'badge-resident'">
+                            {{ voisin.statut || 'Résident' }}
+                        </span>
+                    </div>
                     <div class="infos-detaille">
-                        <p class="font-serif">Appartement : {{ voisin.appartement }}</p>
-                        <p class="font-serif">Téléphone : {{ voisin.telephone }}</p>
-                        <p class="font-serif email">Email : {{ voisin.email }}</p>
+                        <p class="font-serif">Appartement : {{ voisin.num_logement }}</p>
+                        <p class="font-serif" v-if="voisin.telephone">Téléphone : {{ voisin.telephone }}</p>
+                        <p class="font-serif" v-else>Téléphone : Non partagé</p>
+                        <p class="font-serif email" v-if="voisin.email">Email : {{ voisin.email }}</p>
+                        <p class="font-serif email" v-else>Email : Non partagé</p>
                     </div>
                 </div>
 
             </div>
         </div>
-        <BoutonInscriptionProprietaireResident />
+        <BoutonInscriptionProprietaireResident v-if="etat.role === 'syndic'" />
     </div>
 
 </template>
@@ -100,6 +108,41 @@ onMounted(async () => {
     margin-left: 1.5rem;
     width: 100%;
     height: 100%;
+}
+
+.nom-voisin {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.bloc-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.badge-proprio {
+    background-color: #996633;
+    /* Un marron très foncé pour les proprios */
+    color: #fffbf3;
+}
+
+.badge-resident {
+    background-color: #fffbf3;
+    color: #996633;
 }
 
 .infos-detaille {

@@ -30,9 +30,9 @@ class Router
     {
         $id    = $this->user->getId();
         $role  = $this->user->getRole();
-        $copro = $this->user->getCopro();
+        $copro = $this->user->getCoproPrincipale();
 
-        if (!$id || !$role) {
+        if ((!$id || !$role) && $context !== ["login", "getSecteurs"]) { // seul requete GET possible sans être identifié
             Error::reject(401, "Utilisateur non identifié");
         }
 
@@ -109,7 +109,15 @@ class Router
 
             return $this->db->GetIncidentByCopro($copro);
         }
-
+        if ($context === ["login", "getSecteurs"]) {
+            return  ["succes" => true, "secteurs" => $this->db->GetAllSecteurActivite()];
+        }
+        if ($context === ["dashboard", "logout"]) {
+            $this->db->clearUserSession($id);
+            $this->user->getCookie()->destroySession();
+            $this->user->reset();
+            return ["succes" => true];
+        }
         Error::reject(404, "Requète non trouvée");
     }
 
@@ -118,15 +126,38 @@ class Router
      * ========================================= */
     public function post(array $context, array $body)
     {
+        $id    = $this->user->getId();
+        $role  = $this->user->getRole();
+        $copro = $this->user->getCoproPrincipale();
+
+        if ((!$id || !$role) && ($context !== ["login"] && $context !== ["signup"])) {
+            Error::reject(401, "Utilisateur non identifié");
+        }
         if ($context === ["login"]) {
             $user = $this->auth->login($body['email'] ?? "", $body['password'] ?? "");
+            if (empty($user)) Error::reject(500, "Impossible de se connecter");
             $result = $this->db->getProfilUser($user->getId(), $user->getRole());
+            if (empty($result)) Error::reject(500, "Impossible de récupérer le profil");
             return ["succes" => true, "role" => $user->getRole(), "user" => $result];
         }
 
         if ($context === ["signup"]) {
-            $user = $this->auth->signup($body['email'] ?? "", $body['password'] ?? "", $body['role'] ?? "");
-            return ["succes" => true, "role" => $user->getRole()];
+            $user = $body["user"];
+            $entreprise = $body["entreprise"] ?? [];
+            $syndic = $body["syndic"] ?? [];
+            $result = $this->auth->signup($user, $entreprise, $syndic);
+            if ($result !== 1) Error::reject(500, "Impossible de récupérer le profil");
+            return ["succes" => true];
+        }
+
+        if ($context === ["dashboard", "AjoutCopro"]) {
+            if ($role != "syndic")  Error::reject(404, "Not_Found");
+            $body += ["id_syndic" => $this->user->getSyndic()];
+            $reponse = $this->db->Create_Copro($body);
+            if (!$reponse) Error::reject(500, "Erreur lors de la création de la copropriété");
+            $this->user->setCoproPrincipale($reponse);
+            $this->user->setCopros(array_merge($this->user->getCopros() ?? [], [$reponse]));
+            return ["succes" => true];
         }
 
         if ($context === ["dashboard", "devis"]) {
@@ -195,8 +226,8 @@ class Router
         return match ($method) {
             "GET"   => $this->get($context),
             "POST"  => $this->post($context, $body),
-            // default => ["error" => "Méthode HTTP non supportée"]
-            default => ["error" => "Issa Nissa"]
+            default => ["error" => "Méthode HTTP non supportée"]
+            // default => ["error" => "Issa Nissa"]
         };
     }
 }

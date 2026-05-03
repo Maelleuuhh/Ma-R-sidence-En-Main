@@ -53,4 +53,18 @@ class Cookie
 
         return [$newToken, date("Y-m-d H:i:s", $expiration)];
     }
+
+    public function destroySession(): void
+    {
+        // Supprime le cookie côté navigateur
+        setcookie("session", "", [
+            "expires"  => time() - 3600,
+            "path"     => "/",
+            "httponly" => true,
+            "samesite" => "Lax",
+            "secure"   => false,
+        ]);
+
+        $this->session = "";
+    }
 }

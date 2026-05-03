@@ -79,10 +79,8 @@ const modulesDispo = computed(() => {
                 </svg>
             </router-link>
             <div class="noms">
-                <!-- <h2 class="font-serif">{{ profil.prenom }}</h2> -->
-                <!-- <h2 class="font-serif">{{ profil.nom }}</h2> -->
-                <h2 class="font-serif">{{ etat.user.prenom }}</h2>
-                <h2 class="font-serif">{{ etat.user.nom }}</h2>
+                <h2 class="font-serif">{{ etat.user?.prenom }}</h2>
+                <h2 class="font-serif">{{ etat.user?.nom }}</h2>
             </div>
         </div>
         <div v-if="etat.role === 'syndic'" class="conteneur-selecteur blanc font-serif">

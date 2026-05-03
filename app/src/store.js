@@ -18,7 +18,11 @@ const requeteAPI = async (endpoint, options) => {
   //   headers["Authorization"] = `Bearer ${etat.value.token}`;
   // }
 
-  const reponse = await fetch(url, { ...options, headers, credentials: "include" });
+  const reponse = await fetch(url, {
+    ...options,
+    headers,
+    credentials: "include",
+  });
   if (!reponse.ok) {
     throw new Error(`Erreur API: ${reponse.status}`);
   }
@@ -28,7 +32,9 @@ const requeteAPI = async (endpoint, options) => {
 
 // etat glabal
 // const tokenSauvegarde = localStorage.getItem("badgeEntree");
-const userSauvegarde = localStorage.getItem("Moi") ? JSON.parse(localStorage.getItem("Moi")) : null;
+const userSauvegarde = localStorage.getItem("Moi")
+  ? JSON.parse(localStorage.getItem("Moi"))
+  : null;
 export const etat = ref({
   role: localStorage.getItem("monRole") || "",
   //role: "syndic", // après ça sera ''
@@ -40,7 +46,7 @@ export const etat = ref({
   // },
   user: userSauvegarde ? userSauvegarde : null,
   // token: tokenSauvegarde || null,
-  token: null, 
+  token: null,
   estConnecte: localStorage.getItem("Moi") ? true : false,
   // estConnecte: true,
   messageErreur: "",
@@ -92,39 +98,49 @@ export const seConnecter = async (email, password) => {
 };
 
 // deconnexion
-export const seDeconnecter = () => {
-  etat.value.role = "";
-  etat.value.autorise = false;
-  etat.value.user = null;
-  etat.value.token = null;
-  etat.value.estConnecte = false;
-  etat.value.messageErreur = "";
+export const seDeconnecter = async () => {
+  try {
+    await requeteAPI("dashboard/logout", {
+      method: "GET",
+    });
+  } catch (error) {
+    console.error("Erreur API lors de la déconnexion :", error);
+  } finally {
+    etat.value.role = "";
+    etat.value.autorise = false;
+    etat.value.user = null;
+    etat.value.token = null;
+    etat.value.estConnecte = false;
+    etat.value.messageErreur = "";
+    etat.value.coproActive = null;
 
-  localStorage.removeItem("monRole");
-  localStorage.removeItem("badgeEntree");
+    localStorage.removeItem("monRole");
+    localStorage.removeItem("badgeEntree");
+    localStorage.removeItem("Moi");
+  }
 };
 
 //inscription
 export const sInscrire = async (donneesInscription) => {
   try {
     etat.value.chargement = true;
-    // modifier le /signin par la route de l'api finale
-    const data = await requeteAPI("/signin", {
+    const data = await requeteAPI("signup", {
       method: "POST",
       body: JSON.stringify(donneesInscription),
     });
 
     if (data.succes === true) {
       etat.value.messageErreur = "";
-      // à finir
       return true;
     } else {
-      etat.value.messageErreur = data.message || "Erreur lors de l'inscription";
+      etat.value.messageErreur = data.message;
+      etat.value.num_erreur = data.num_erreur || "";
       return false;
     }
   } catch (error) {
     console.error("Erreur lors de l'inscription", error);
     etat.value.messageErreur = "Impossible de se connecter au serveur";
+    etat.value.num_erreur = "500";
     return false;
   } finally {
     etat.value.chargement = false;
@@ -135,13 +151,14 @@ export const sInscrire = async (donneesInscription) => {
 export const recupererProfil = async () => {
   try {
     // plus tard: connexion api
-    /*const data = await requeteAPI('/profil.php'); // adapter la route api 
-    
+    const data = await requeteAPI("profil", {
+      method: "GET",
+    });
     if (data.succes) {
       return data.user;
     }
-    return null;*/
-    return fausseBDD.mockProfil;
+    return null;
+    // return fausseBDD.mockProfil;
   } catch (error) {
     console.error("Erreur lors de la recuperation du profil", error);
     return { prenom: "Prenom", nom: "Nom" };
@@ -198,12 +215,12 @@ export const recupererVoisins = async () => {
       method: "GET",
       // WithCredentials: true,
     });
-    if (data.succes === true){
+    if (data.succes === true) {
       return data.voisins;
     } else {
       return [];
     }
-    
+
     // return fausseBDD.mockVoisins;
   } catch (error) {
     console.error("Erreur lors de la recuperation des voisins", error);
@@ -274,7 +291,15 @@ export const recupererArchives = async () => {
 export const recupererSecteursActivite = async () => {
   try {
     // plus tard: connexion api
-    return fausseBDD.mockSecteursActivite;
+    const data = await requeteAPI("login/getSecteurs", {
+      method: "GET",
+    });
+    if (data.succes === true) {
+      return data.secteurs;
+    } else {
+      return [];
+    }
+    // return fausseBDD.mockSecteursActivite;
   } catch (error) {
     console.error(
       "Erreur lors de la recuperation des secteurs d'activite",
@@ -289,11 +314,11 @@ export const creerCopro = async (donneesCopro) => {
   try {
     etat.value.chargement = true;
     // plus tard: avec l'api
-    const data = await requeteAPI("/creer-copro.php", {
-      // route à changer
+    const data = await requeteAPI("dashboard/AjoutCopro", {
       method: "POST",
       body: JSON.stringify(donneesCopro),
     });
+
     if (data.succes) {
       console.log("Copropriété créée avec succès !");
       return { succes: true };

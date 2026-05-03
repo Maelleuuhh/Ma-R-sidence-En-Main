@@ -1,4 +1,15 @@
 <script setup>
+import { ref, computed } from 'vue';
+import { useRouter, useRoute } from 'vue-router';
+import { etat, creerCopro } from '../store';
+
+const router = useRouter();
+const route = useRoute();
+
+const annuler = () => {
+    router.back();
+};
+
 </script>
 
 <template>
@@ -32,7 +43,7 @@
     </div>
 
       <button type="submit" class="font-seasons">Valider</button>
-      <button type="submit" class="font-seasons">Annuler</button>
+      <button type="button" class="font-seasons" @click="annuler">Annuler</button>
     </form>
 </div>
 </div>
