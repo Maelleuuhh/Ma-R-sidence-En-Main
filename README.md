@@ -29,6 +29,7 @@
 - [maxime.santarelli@etu.univ-cotedazur.fr](mailto:maxime.santarelli@etu.univ-cotedazur.fr)
 
 Site personnel : [sntrl.dev](https://sntrl.dev) (ceci n'est surtout pas une pub)
+
 Github : [github.com/Xk04](https://github.com/Xk04)
 
 ---
