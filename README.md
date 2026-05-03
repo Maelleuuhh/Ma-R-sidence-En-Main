@@ -17,10 +17,10 @@
 
 ## Contact
 
-- [reese.dode@etu.univ-cotedzur.fr](mailto:reese.dode@etu.univ-cotedzur.fr)
+- [reese.dode@etu.univ-cotedazur.fr](mailto:reese.dode@etu.univ-cotedazur.fr)
 
-- [maelle.robert@etu.univ-cotedzur.fr](mailto:maelle.robert@etu.univ-cotedzur.fr)
+- [maelle.robert@etu.univ-cotedazur.fr](mailto:maelle.robert@etu.univ-cotedazur.fr)
 
-- [maxime.santarelli@etu.univ-cotedzur.fr](mailto:maxime.santarelli@etu.univ-cotedzur.fr)
+- [maxime.santarelli@etu.univ-cotedazur.fr](mailto:maxime.santarelli@etu.univ-cotedazur.fr)
 
-- [louis.ciebiera@etu.univ-cotedzur.fr](mailto:louis.ciebiera@etu.univ-cotedzur.fr)
+- [louis.ciebiera@etu.univ-cotedazur.fr](mailto:louis.ciebiera@etu.univ-cotedazur.fr)
