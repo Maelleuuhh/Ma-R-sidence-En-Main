@@ -13,6 +13,10 @@ const requeteAPI = async (endpoint, options) => {
     ...options.headers,
   };
 
+  if (!(options.body instanceof FormData)) {
+    headers["Content-Type"] = "application/json";
+  }
+
   // Si on a un token, on l'ajoute aux headers
   // if (etat.value.token) {
   //   headers["Authorization"] = `Bearer ${etat.value.token}`;
@@ -506,4 +510,24 @@ export const changerCoproActive = (nouvelleCopro) => {
   etat.value.coproActive = nouvelleCopro;
   console.log("Copropriété active changée :", nouvelleCopro.nom);
   // plus tard : avec l'api
+};
+
+// Créer une Archive avec formData (pour le fichier)
+export const creerArchive = async (donneesFormData) => {
+  try {
+    etat.value.chargement = true;
+    
+    const data = await requeteAPI("dashboard/AjoutArchive", { 
+      method: "POST",
+      body: donneesFormData,
+    });
+
+    if (data.succes) return { succes: true };
+    return { succes: false, message: data.messageErreur || "Erreur lors de l'ajout de l'archive." };
+  } catch (error) {
+    console.error("Erreur API creerArchive :", error);
+    return { succes: false, message: "Impossible de joindre le serveur." };
+  } finally {
+    etat.value.chargement = false;
+  }
 };
