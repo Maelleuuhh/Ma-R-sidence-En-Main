@@ -20,8 +20,8 @@ const allerAAjout = () => {
   padding: 0.4rem;
   background-color:#48559b;
   border-radius: 15px;
-  border: 1px solid #fffbf3;
-  color:#fffbf3;
+  border: 1px solid #ffff;
+  color:#ffff;
   cursor: pointer;
   align-items: center;
   justify-content: center;

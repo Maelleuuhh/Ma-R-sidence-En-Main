@@ -131,7 +131,7 @@ aside {
 .avatar {
     width: 5rem;
     height: 5rem;
-    background-color: #fffbf3;
+    background-color: #ffff;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -193,9 +193,9 @@ a:hover {
 
 .router-link-exact-active:not(.avatar) {
     /* background-color: #d7ae85; */
-    color: #fffbf3;
+    color: #ffff;
     font-style: italic;
-    text-decoration: 0.13rem solid #fffbf3 underline;
+    text-decoration: 0.13rem solid #ffff underline;
 }
 
 /*======================== Responsive ========================*/

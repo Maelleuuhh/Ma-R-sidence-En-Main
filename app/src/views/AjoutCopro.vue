@@ -131,7 +131,7 @@ const annuler = () => {
 
 button {
   background-color: #6775d1;
-  color: #fffbf3;
+  color: #ffff;
   border: none;
   padding: 4% 4%;
   border-radius: 20px;
@@ -207,7 +207,7 @@ select {
 }
 
 select option {
-  background-color: #fffbf3;
+  background-color: #ffff;
   color: #002698;
 }
 

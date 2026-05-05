@@ -8,18 +8,18 @@ html, body {
 }
 
 body {
-    background-color: #fffbf3;
+    background-color: #ffff;
 }
 
 ::selection {
     background-color: #48559b;
-    color: #fffbf3;
+    color: #ffff;
 }
 
 
 * {
   /* scrollbar-width:thin; */
-  scrollbar-color: #48559b #fffbf3;
+  scrollbar-color: #48559b #ffff;
   accent-color: #48559b;
 }
 
@@ -28,7 +28,7 @@ body {
 }
 
 *::-webkit-scrollbar-track {
-  background: #fffbf3;
+  background:#ffff;
 }
 
 *::-webkit-scrollbar-thumb {

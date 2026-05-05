@@ -41,7 +41,7 @@ button {
   width: fit-content;
   background: none;
   border: none;
-  color:#fffbf3;
+  color:#ffff;
   cursor: pointer;
   font-size: 1.2rem;
   margin-top: auto;

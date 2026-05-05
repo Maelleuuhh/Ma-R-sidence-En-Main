@@ -137,11 +137,11 @@ onMounted(async () => {
 .badge-proprio {
     background-color: #002698;
     /* Un marron très foncé pour les proprios */
-    color: #fffbf3;
+    color: #ffff;
 }
 
 .badge-resident {
-    background-color: #fffbf3;
+    background-color: #ffff;
     color: #002698;
 }
 

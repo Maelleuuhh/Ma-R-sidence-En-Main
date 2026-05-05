@@ -147,7 +147,7 @@ h2 {
 .bouton-voir-tout {
     background: none;
     border: none;
-    color: #fffbf3;
+    color: #ffff;
     cursor: pointer;
     font-size: 1.2rem;
     margin-top: 2rem;
