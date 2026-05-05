@@ -74,7 +74,7 @@ h1 {
   max-width: 17rem;
   min-height: 11rem;
   height: auto;
-  background-color: #D4B291;
+  background-color: #6775d1;
   border-radius: 30px;
   padding: 1.5rem;
   box-sizing: border-box;
@@ -113,7 +113,7 @@ h3 {
 button {
   background: none;
   border: none;
-  color: #D4B291;
+  color: #6775d1;
   text-decoration: underline;
   cursor: pointer;
   font-size: 1.2rem;

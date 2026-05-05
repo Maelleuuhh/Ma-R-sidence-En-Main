@@ -15,13 +15,13 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </script>
 
 <template>
-    <div>
+    <div class="fond">
         <h1 class="marronf font-seasons">Bonjour {{ prenomUtilisateur }} !</h1>
 
         <div>
             <template v-if="etat.role === 'resident'">
                 <div class="aligner">
-                    <IncidentsEnCours/>
+                    <IncidentsEnCours />
                     <IncidentsNonTraite />
                 </div>
                 <Annonces3 />
@@ -33,28 +33,28 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
                     <IncidentsNonTraite />
                     <DevisVoter />
                 </div>
-                <Annonces3/>
+                <Annonces3 />
             </template>
 
             <template v-else-if="etat.role === 'syndic'">
                 <div class="aligner">
                     <IncidentsEnCours />
                     <IncidentsNonTraite />
-                    
+
                 </div>
                 <div class="aligner">
-                <Annonce1 />
-                <IncidentsPrioritaires />
+                    <Annonce1 />
+                    <IncidentsPrioritaires />
                 </div>
             </template>
 
             <template v-else-if="etat.role === 'entreprise'">
                 <div class="aligner">
-                    <AppelOffreEnCours/>
+                    <AppelOffreEnCours />
                 </div>
                 <AppelOffreArtisan />
             </template>
-            
+
             <div v-else class="marronf">
                 Chargement du profil... (Rôle actuel : {{ etat.role }})
             </div>
@@ -63,10 +63,19 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </template>
 
 <style scoped>
+.fond {
+    background-image: url("../assets/images/fond.jpg");
+    /* width: 100%; */
+    background-size: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    background-blend-mode: lighten;
+    /* opacity: 30%; */
+}
+
 h1 {
     font-weight: normal;
     font-size: 2rem;
-    margin-bottom: 2rem; 
+    margin-bottom: 2rem;
 }
 
 .aligner {

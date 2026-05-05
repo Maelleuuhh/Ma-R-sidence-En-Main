@@ -51,7 +51,7 @@ const conversionDate = (dateBDD) => {
 }
 
 .annonce:hover {
-    background-color: #002698;
+    background-color: #48559b;
 }
 
 .annonce h2 {

@@ -59,12 +59,12 @@ const modulesDispo = computed(() => {
 
 <template>
     <button class="burger-btn" @click="basculerMenuMobile">
-        <svg v-if="!montrerMenu" viewBox="0 0 24 24" fill="none" stroke="#002698" stroke-width="2">
+        <svg v-if="!montrerMenu" viewBox="0 0 24 24" fill="none" stroke="#48559b" stroke-width="2">
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <svg v-else viewBox="0 0 24 24" fill="none" stroke="#002698" stroke-width="2">
+        <svg v-else viewBox="0 0 24 24" fill="none" stroke="#48559b" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -72,7 +72,7 @@ const modulesDispo = computed(() => {
     <aside class="blanc" :class="{ 'ouvert': montrerMenu }">
         <div class="profil font-serif">
             <router-link to="/dashboard/profil" class="avatar" @click="montrerMenu = false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#002698" stroke-width="2" stroke-linecap="round"
+                <svg viewBox="0 0 24 24" fill="none" stroke="#48559b" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
@@ -97,7 +97,7 @@ const modulesDispo = computed(() => {
 
 <style scoped>
 aside {
-    background-color: #002698;
+    background-color: #48559b;
     width: 25%;
     min-width: 250px;
     /* max-width: 350px; */
@@ -116,7 +116,7 @@ aside {
 
 .profil {
     /* text-align: center; */
-    background-color: #97a7c2;
+    background-color: #6775d1;
     width: 100%;
     height: 25%;
     margin: 0;
@@ -136,7 +136,7 @@ aside {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: #002698 0.25rem solid;
+    border: #48559b 0.25rem solid;
     cursor: pointer;
 
     display: flex;

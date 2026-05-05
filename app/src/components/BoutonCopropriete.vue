@@ -95,7 +95,7 @@ const changerCopro = async (copro) => {
   padding: 0.8rem;
   background: none;
   border: none;
-  color: #002698;
+  color: #48559b;
   text-align: left;
   cursor: pointer;
   transition: background 0.2s;

@@ -12,15 +12,15 @@ body {
 }
 
 ::selection {
-    background-color: #002698;
+    background-color: #48559b;
     color: #fffbf3;
 }
 
 
 * {
   /* scrollbar-width:thin; */
-  scrollbar-color: #002698 #fffbf3;
-  accent-color: #002698;
+  scrollbar-color: #48559b #fffbf3;
+  accent-color: #48559b;
 }
 
 *::-webkit-scrollbar {
@@ -32,6 +32,6 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #002698;
+  background-color: #48559b;
   border-radius: 20px;
 }

@@ -18,7 +18,7 @@ const allerAAjout = () => {
 .btn-ajouter-copro {
   width: 100%;
   padding: 0.4rem;
-  background-color:#002698;
+  background-color:#48559b;
   border-radius: 15px;
   border: 1px solid #fffbf3;
   color:#fffbf3;

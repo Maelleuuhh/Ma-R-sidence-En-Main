@@ -163,7 +163,7 @@ h2 {
 
 .vide {
     font-style: italic;
-    color: #002698;
+    color: #48559b;
     padding: 1rem 0;
 }
 
@@ -179,7 +179,7 @@ h2 {
     justify-content: space-between;
     align-items: center;
     background-color: #D4B291;
-    /* border-left: 5px solid #002698; */
+    /* border-left: 5px solid #48559b; */
     padding: 1rem 1.5rem;
     border-radius: 20px;
 }
@@ -195,7 +195,7 @@ h2 {
 }
 
 .bouton-voir {
-    background-color: #002698;
+    background-color: #48559b;
     border: none;
     padding: 8px 15px;
     border-radius: 20px;

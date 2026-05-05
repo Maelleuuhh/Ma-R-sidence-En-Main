@@ -151,7 +151,7 @@ h2 {
     cursor: pointer;
     font-size: 1.2rem;
     margin-top: 2rem;
-    background-color: #002698;
+    background-color: #48559b;
     border-radius: 15px;
     padding: 0.5rem 1rem;
 }

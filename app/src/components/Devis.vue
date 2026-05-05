@@ -109,7 +109,7 @@ h2 {
 
 .appel-d-offres {
     padding: 1.5rem 0 2.5rem 0;
-    /* border-bottom: #002698 2px dashed; */
+    /* border-bottom: #48559b 2px dashed; */
 }
 
 .haut {
@@ -139,7 +139,7 @@ h2 {
 }
 
 .voir-devis a {
-    /* background-color: #002698; */
+    /* background-color: #48559b; */
     /* color: #fffbf3; */
     padding: 0.5rem;
     border-radius: 20px;
@@ -147,7 +147,7 @@ h2 {
 }
 
 .voir-devis a:hover {
-    background-color: #002698;
+    background-color: #48559b;
     color: #fffbf3;
 }
 
@@ -174,7 +174,7 @@ form {
 }
 
 .accepter-devis {
-    background-color: #002698;
+    background-color: #48559b;
     color: #fffbf3;
     border: none;
     padding: 0.5rem;
@@ -234,7 +234,7 @@ form {
 
 .classement-devis:last-child,
 .liste-appel-d-offres:last-child {
-    border-bottom: #002698 1px solid;
+    border-bottom: #48559b 1px solid;
 }
 
 .infos-devis {
@@ -254,7 +254,7 @@ form {
 
 .nb-vote {
     font-weight: bold;
-    background-color: #002698;
+    background-color: #48559b;
     padding: 0.3rem 0.6rem;
     border-radius: 20px;
 }
@@ -318,7 +318,7 @@ form {
     .voir-devis a {
         width: 100%;
         background-color: rgba(153, 102, 51, 0.1);
-        border: 1px solid #002698;
+        border: 1px solid #48559b;
         box-sizing: border-box;
     }
 
