@@ -14,6 +14,58 @@
 - [Documentation du Frontend](./app/README.md)
 - [Documentation du Backend](./api/README.md)
 
+<br>
+
+## Démarrage
+
+**> Via lignes de commande**
+
+Téléchargement du projet
+```shell
+git clone https://gitlab.sjeannin.com/2026/10/ma-residence-en-main/-/tree/main
+```
+
+Installation de la Base de donnée d'essaie
+```shell
+mysql -u root -p < maresidenceenmain.sql
+```
+
+Lancement du server php (à placer dans le dossier du projet)
+```shell
+php -S localhost:8000 -t public
+# Commande différente en fonction de l'OS.
+sudo systemctl start mysql 
+```
+
+Lancement du server Vue.js (Node js)
+Installer les dépendances : [tutoriel](https://cli.vuejs.org/guide/installation.html)
+```shell
+cd app
+npm run dev
+```
+
+
+**> En utilisant XAMPP**
+Téléchargement du projet
+```shell
+cd /XAMPP/htdocs
+# MacOS : cd /Application/XAMPP/htdocs
+git clone https://gitlab.sjeannin.com/2026/10/ma-residence-en-main.git
+cd ma-residence-en-main
+```
+
+Intaller la base de données `maresidenceenmain.sql` via PhpMyAdmin.
+
+Activer le server php et MySql depuis l'interface XAMPP
+
+Lancement du server Vue.js (Node js)
+Installer les dépendances : [tutoriel](https://cli.vuejs.org/guide/installation.html)
+```shell
+cd app
+npm run dev
+```
+
+<br>
 
 ## Contact
 

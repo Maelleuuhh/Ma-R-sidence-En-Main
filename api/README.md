@@ -29,13 +29,13 @@ En résumé le backend joue le rôle d'intermédiaire entre l'application web et
 
 ### 1. Cloner le repository
 
-```bash
-git clone https://gitlab.sjeannin.com/2026/10/ma-residence-en-main/-/tree/main
+```shell
+git clone https://gitlab.sjeannin.com/2026/10/ma-residence-en-main.git
 ```
 
 ### 2. Configuration de la base de données
 
-```bash
+```shell
 # Créer la base de données
 mysql -u root -p < database/schema.sql
 ```
