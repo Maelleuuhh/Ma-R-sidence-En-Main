@@ -22,7 +22,7 @@ defineProps({
 
 .btn-ajouter {
   background-color: #48559b;
-  color: #fffbf3;
+  color: #ffff;
   border: none;
   border-radius: 25px;
   padding: 4%;

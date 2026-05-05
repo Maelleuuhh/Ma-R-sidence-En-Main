@@ -77,7 +77,7 @@ const ajouterAnnonce = () => {
 
 button {
     background-color: #6775d1;
-    color: #fffbf3;
+    color: #ffff;
     border: none;
     padding: 4% 4%;
     border-radius: 20px;

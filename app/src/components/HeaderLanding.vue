@@ -73,7 +73,7 @@ nav a:hover {
 
 a.espace {
     background-color: #002698;
-    color: #fffbf3;
+    color: #ffff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -123,7 +123,7 @@ a.espace.ouvert {
 }
 
 .rect a {
-    color: #fffbf3;
+    color: #ffff;
     padding: 4% 1%;
     text-decoration: none;
     width: 80%;
@@ -135,15 +135,15 @@ a.espace.ouvert {
 }
 
 .rect a:hover {
-    text-decoration: underline 1.5px #fffbf3;
-    color: #fffbf3;
+    text-decoration: underline 1.5px #ffff;
+    color: #ffff;
     transition: all 0.2s ease;
 }
 
 .separateur {
     width: 67%;
     height: 1px;
-    background-color: #fffbf3;
+    background-color: #ffff;
     margin: 5px auto;
 }
 
@@ -213,7 +213,7 @@ a.espace.ouvert {
         top: 100%;
         left: 0;
         width: 100%;
-        background-color: #fffbf3;
+        background-color: #ffff;
         flex-direction: column;
         padding: 1.5rem 0;
         z-index: 99;
@@ -226,7 +226,7 @@ a.espace.ouvert {
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: #fffbf330;
+        background-color: #ffff30;
         backdrop-filter: blur(4px);
         flex-direction: column;
         padding: 1.5rem 0;

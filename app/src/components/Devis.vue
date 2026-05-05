@@ -139,8 +139,6 @@ h2 {
 }
 
 .voir-devis a {
-    /* background-color: #48559b; */
-    /* color: #fffbf3; */
     padding: 0.5rem;
     border-radius: 20px;
     text-decoration: none;
@@ -148,7 +146,7 @@ h2 {
 
 .voir-devis a:hover {
     background-color: #48559b;
-    color: #fffbf3;
+    color: #ffff;
 }
 
 .bas {
@@ -175,7 +173,7 @@ form {
 
 .accepter-devis {
     background-color: #48559b;
-    color: #fffbf3;
+    color: #ffff;
     border: none;
     padding: 0.5rem;
     border-radius: 20px;

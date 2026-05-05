@@ -108,7 +108,7 @@ const gererIncident = async () => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background-color: #fffbf3;
+  background-color: #ffff;
   transition: background ease;
   margin-top: 5px;
 }
@@ -136,7 +136,7 @@ input[type="file"] {
 
 button {
   background-color: #6775d1;
-  color: #fffbf3;
+  color: #ffff;
   border: none;
   padding: 4% 4%;
   border-radius: 20px;

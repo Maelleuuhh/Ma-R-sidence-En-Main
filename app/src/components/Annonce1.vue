@@ -41,7 +41,7 @@ onMounted(async () => {
 .message-annonce {
   font-weight: normal;
   font-size: 1rem;
-  color: #fffbf3;
+  color: #ffff;
   text-align: center;
   margin-top: 0.5rem;
   display: -webkit-box;
@@ -54,7 +54,7 @@ onMounted(async () => {
 button {
   background: none; 
   border: none;
-  color:#fffbf3;
+  color:#ffff;
   cursor: pointer;
   font-size: 1.2rem;
   margin-top: 8%;

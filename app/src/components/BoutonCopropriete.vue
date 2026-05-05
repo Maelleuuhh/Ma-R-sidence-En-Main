@@ -55,7 +55,7 @@ const changerCopro = async (copro) => {
   background-color: #6775d1;
   padding: 0.8rem 1.5rem;
   border-radius: 15px;
-  border: 1px solid #fffbf3;
+  border: 1px solid #ffff;
   cursor: pointer;
   display: flex;
   align-items: center;

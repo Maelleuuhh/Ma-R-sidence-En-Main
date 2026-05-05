@@ -33,7 +33,7 @@ p {
 
 .retour-dashboard {
     background-color: #6775d1;
-    color: #fffbf3;
+    color: #ffff;
     border: none;
     padding: 0.8rem 1.5rem;
     border-radius: 20px;
