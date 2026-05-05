@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mar. 05 mai 2026 à 20:44
+-- Généré le : mar. 05 mai 2026 à 23:28
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -72,7 +72,7 @@ CREATE TABLE `appels_offres` (
 --
 
 INSERT INTO `appels_offres` (`id_appel_offre`, `titre_appel_offre`, `description`, `date_mise_en_ligne`, `date_expiration`, `secteur_activité_recherche`, `id_copropriete`, `num_incident`, `id_devis_choisi`) VALUES
-(1, 'Remplacement néons parking', 'Recherche électricien pour remplacement de 8 néons industriels au niveau -1. Accès par badge syndic.', '2026-04-17 11:38:20', '2026-05-17 12:00:00', 2, 1, 6, 13),
+(1, 'Remplacement néons parking', 'Recherche électricien pour remplacement de 8 néons industriels au niveau -1. Accès par badge syndic.', '2026-04-17 11:38:20', '2026-05-17 12:00:00', 2, 1, 6, NULL),
 (2, 'Réparation blocage ventouse porte', 'La porte principale ne se verrouille plus. Diagnostic et réparation du système magnétique requis.', '2026-04-17 11:38:20', '2026-05-10 18:00:00', 5, 1, 7, NULL),
 (3, 'Recherche de fuite et reprise plafond', 'Suite infiltration toit terrasse, expertise nécessaire pour localiser la fuite et devis pour peinture plafond couloir.', '2026-04-17 11:38:20', '2026-06-01 09:00:00', 5, 2, 8, NULL);
 
@@ -178,7 +178,8 @@ INSERT INTO `devis` (`id_devis`, `titre_devis`, `message`, `url_devis`, `id_entr
 (6, 'Devis Serrurerie - Précision Argent', 'Je peux ajuster la ventouse magnétique avec une précision chirurgicale. Pas besoin d\'outils.', 'devis/cdc.pdf', 14, 2),
 (7, 'Devis Maçonnerie & Finitions', 'Je traiterai l\'infiltration et je referai le plafond. Ce sera une véritable œuvre d\'art.', 'devis/69fa0df81d104.pdf', 9, 3),
 (8, 'Devis Démolition/Réparation', 'MOI RÉPARER MUR. MOI PAS CASSER PLUS. PROMIS.', 'devis/cdc.pdf', 13, 3),
-(13, 'Devis Électricité - Luminosité Max', 'Je m\'occupe de remettre du courant et de changer les néons. Ça va briller comme sous les projecteurs !', '/devis/69fa3333bee5a.pdf', 16, 1);
+(13, 'Devis Électricité - Luminosité Max', 'Je m\'occupe de remettre du courant et de changer les néons. Ça va briller comme sous les projecteurs !', '/devis/69fa3333bee5a.pdf', 16, 1),
+(14, 'Devis recherche de fuite', 'devis recherche de fuite. Travaille sérieux', '/devis/69fa4bfbd7e76.pdf', 11, 3);
 
 -- --------------------------------------------------------
 
@@ -233,9 +234,9 @@ CREATE TABLE `incidents` (
 --
 
 INSERT INTO `incidents` (`num_incident`, `titre`, `description`, `url_photo`, `statut`, `date_signalement`, `id_copropriete`, `celui_qui_signale`) VALUES
-(6, 'Panne d\'éclairage sous-sol', 'Plusieurs néons sont grillés au niveau -1 du parking, zone box 9 3/4. Visibilité très réduite.', '/incidents/eclairagesoussol.jpg', 'résolu', '2026-04-04 10:57:02', 1, 3),
+(6, 'Panne d\'éclairage sous-sol', 'Plusieurs néons sont grillés au niveau -1 du parking, zone box 9 3/4. Visibilité très réduite.', '/incidents/eclairagesoussol.jpg', 'en cours', '2026-04-04 10:57:02', 1, 3),
 (7, 'Porte d\'entrée ne ferme plus', 'La ventouse magnétique de la porte principale est encrassée, la porte reste ouverte après passage.', '/incidents/porteentrre.jpg', 'en cours', '2026-05-01 10:57:02', 1, 4),
-(8, 'Infiltration d\'eau plafond', 'Trace d\'humidité importante constatée dans le couloir du 2ème étage, provenant probablement du toit terrasse.', '/incidents/infiltration.jpg', 'non traité', '2026-04-27 10:57:02', 2, 1),
+(8, 'Infiltration d\'eau plafond', 'Trace d\'humidité importante constatée dans le couloir du 2ème étage, provenant probablement du toit terrasse.', '/incidents/infiltration.jpg', 'en cours', '2026-04-27 10:57:02', 2, 1),
 (9, 'Interphone défectueux', 'Le module extérieur ne sonne plus chez les résidents, impossible d\'ouvrir à distance.', '/incidents/interphone.jpg', 'résolu', '2026-03-28 06:40:02', 2, 2),
 (10, 'Fuite sur vanne générale', 'Goutte à goutte important constaté sur l\'arrivée d\'eau froide dans le local technique.', '/incidents/localtechnique.jpg', 'annulé', '2026-04-10 10:57:02', 2, 1),
 (11, 'L\'éclairage du parking de fonctionne plus', 'L\'éclairage du parking de fonctionne plus depuis ce matin. C\'est urgent s\'il vous plaît.', '/incidents/eclairagesoussol.jpg', 'en cours', '2026-05-04 14:57:15', 2, 5),
@@ -389,14 +390,14 @@ CREATE TABLE `utilisateurs` (
 --
 
 INSERT INTO `utilisateurs` (`id`, `nom`, `prenom`, `email`, `mot_de_passe`, `telephone`, `date_de_naissance`, `role`, `session`, `date_session`) VALUES
-(1, 'Griezmann', 'Antoine', 'antoine.griezmann@atletico.es', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0715072018', '1991-03-21', 'resident', '0fd2e00458685b56a2e6cc39412233a338468dfe87b9424ada880c0cc5fe325d', '2026-06-02 12:26:16'),
+(1, 'Griezmann', 'Antoine', 'antoine.griezmann@atletico.es', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0715072018', '1991-03-21', 'resident', NULL, NULL),
 (2, 'Mbappé', 'Kylian', 'k.mbappe@president.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0611223344', '1998-12-20', 'resident', NULL, NULL),
 (3, 'Potter', 'Harry', 'harry.potter@poudlard.com', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0788990011', '1980-07-31', 'resident', NULL, NULL),
 (4, 'Zidane', 'Zinedine', 'zizou@legende.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0610101010', '1972-06-23', 'resident', NULL, NULL),
 (5, 'Dode', 'Reese', 'reese.dode@etu.unice.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0628032005', '2005-03-28', 'proprio', NULL, NULL),
 (6, 'Robert', 'Maëlle', 'maelle.robert@etu.unice.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0717122005', '2005-12-17', 'proprio', NULL, NULL),
 (7, 'Santarelli', 'Maxime', 'maxime.santarelli@etu.unice.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0523022005', '2005-02-23', 'proprio', NULL, NULL),
-(8, 'Ciebiera', 'Louis', 'louis.ciebiera@etu.unice.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0413072004', '2004-07-13', 'proprio', NULL, NULL),
+(8, 'Ciebiera', 'Louis', 'louis.ciebiera@etu.unice.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0413072004', '2004-07-13', 'proprio', '3d1524c470b7d3fe2931151355775e66675dfeb4c566a192a5377abf318cbbe0', '2026-06-04 22:21:13'),
 (9, 'DeVinci', 'Leonard', 'leonard.devinci@renaissance.it', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0614520000', '1452-04-15', 'entreprise', NULL, NULL),
 (10, 'VanGogh', 'Vincent', 'vincent.vangogh@peinture.nl', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0618530000', '1853-03-30', 'entreprise', NULL, NULL),
 (11, 'Ange', 'Michel', 'michel.ange@chapelle.it', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0614750000', '1475-03-06', 'entreprise', NULL, NULL),
@@ -406,7 +407,7 @@ INSERT INTO `utilisateurs` (`id`, `nom`, `prenom`, `email`, `mot_de_passe`, `tel
 (15, 'Splinter', 'Maitre', 'maitre.splinter@egouts.ny', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0604040404', '1984-05-01', 'entreprise', NULL, NULL),
 (16, 'Francois', 'Claude', 'claude.francois@cloclo.fr', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0622114433', '1939-02-01', 'entreprise', NULL, NULL),
 (17, 'Ronaldo', 'Cristiano', 'cristiano.ronaldo@smadere.pt', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0607070707', '1985-02-05', 'syndic', NULL, NULL),
-(18, 'Messi', 'Lionel', 'lionel.messi@barca.es', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0610101010', '1987-06-24', 'syndic', 'dc8b6954cc4efec6e534c5d025de2f55d083db1a5c82cd188886d1d3b12c9ca8', '2026-06-04 20:20:04'),
+(18, 'Messi', 'Lionel', 'lionel.messi@barca.es', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0610101010', '1987-06-24', 'syndic', NULL, NULL),
 (19, 'Haaland', 'Erling', 'erling.haaland@cyborg.uk', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0609090909', '2000-07-21', 'proprio', NULL, NULL),
 (20, 'Neymar', 'Junior', 'neymar.jr@futbol.br', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0610001000', '1992-03-05', 'proprio', NULL, NULL),
 (21, 'Jackson', 'Michael', 'michael.jackson@heehee.com', '$argon2id$v=19$m=65536,t=4,p=1$ekw2NmV1bE1pRDY5QTFGdA$o3EIFi5rUPaOqAURe6mg6r++uhOnU2m5iiBcigf6PaI', '0629082009', '1958-08-29', NULL, NULL, NULL),
@@ -455,15 +456,12 @@ CREATE TABLE `votes_incident` (
 --
 
 INSERT INTO `votes_incident` (`num_incident`, `id_proprietaire`) VALUES
-(6, 19),
 (6, 20),
 (7, 19),
 (8, 5),
 (8, 6),
 (8, 7),
-(8, 8),
-(9, 5),
-(9, 6);
+(18, 8);
 
 --
 -- Index pour les tables déchargées
@@ -587,7 +585,8 @@ ALTER TABLE `votes`
 --
 ALTER TABLE `votes_incident`
   ADD PRIMARY KEY (`num_incident`,`id_proprietaire`),
-  ADD KEY `id_proprietaire` (`id_proprietaire`);
+  ADD KEY `id_proprietaire` (`id_proprietaire`),
+  ADD KEY `id_proprietaire_2` (`id_proprietaire`);
 
 --
 -- AUTO_INCREMENT pour les tables déchargées
@@ -627,7 +626,7 @@ ALTER TABLE `coproprietes`
 -- AUTO_INCREMENT pour la table `devis`
 --
 ALTER TABLE `devis`
-  MODIFY `id_devis` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id_devis` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT pour la table `entreprises`
@@ -757,6 +756,7 @@ ALTER TABLE `votes`
 -- Contraintes pour la table `votes_incident`
 --
 ALTER TABLE `votes_incident`
+  ADD CONSTRAINT `fk_incident_vote` FOREIGN KEY (`num_incident`) REFERENCES `incidents` (`num_incident`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `votes_incident_ibfk_1` FOREIGN KEY (`id_proprietaire`) REFERENCES `proprietaires` (`id_proprietaire`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `votes_incident_ibfk_2` FOREIGN KEY (`num_incident`) REFERENCES `incidents` (`num_incident`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;

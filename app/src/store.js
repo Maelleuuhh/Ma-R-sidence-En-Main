@@ -2,16 +2,11 @@ import { ref } from "vue";
 import * as fausseBDD from "./mock.js";
 
 export const API_BASE_URL = "/api";
-// export const API_BASE_URL = "http://localhost:8000";
-//ou env si environement / Nom de domaine
 
 const requeteAPI = async (endpoint, options) => {
   const url = `${API_BASE_URL}/${endpoint}`;
 
   const headers = {
-    // "Content-Type": "application/json",
-    // à decommenter plus tard
-    // Authorization: `Bearer ${etat.value.token}`,
     ...options.headers,
   };
 
@@ -36,76 +31,21 @@ const requeteAPI = async (endpoint, options) => {
   return await reponse.json();
 };
 
-// etat glabal
-// const tokenSauvegarde = localStorage.getItem("badgeEntree");
+// etat global
 const userSauvegarde = localStorage.getItem("Moi")
   ? JSON.parse(localStorage.getItem("Moi"))
   : null;
 export const etat = ref({
   role: localStorage.getItem("monRole") || "",
-  //role: "syndic", // après ça sera ''
-  autorise: false, // après ça sera false
-  // user: {
-  //   ...fausseBDD.mockProfil,
-  //   session: null,
-  //   date_session: null,
-  // },
+  autorise: false,
   user: userSauvegarde ? userSauvegarde : null,
-  // token: tokenSauvegarde || null,
   token: null,
   estConnecte: !!userSauvegarde,
-  // estConnecte: true,
   messageErreur: "",
   chargement: false,
-
-  // multi-copro test
-  // mesCopros: fausseBDD.mockMesCopros,
-  // coproActive: userSauvegarde?.coproActive || null,
-  // mesCopros: userSauvegarde?.mesCopros || [],
-  // coproActive: fausseBDD.mockMesCopros[0],
 });
 
-// connexion
-export const seConnecter = async (email, password) => {
-  try {
-    // localStorage.removeItem("badgeEntree");
-    localStorage.removeItem("monRole");
-    localStorage.removeItem("Moi");
-    etat.value.chargement = true;
-    // modifier le /login par la route de l'api finale
-    const data = await requeteAPI("login", {
-      method: "POST",
-      body: JSON.stringify({ email: email, password: password }),
-    });
-
-    if (data.succes === true) {
-      etat.value.role = data.role;
-      etat.value.autorise = true;
-      etat.value.user = data.user;
-      // etat.value.token = data.token;
-      etat.value.estConnecte = true;
-      etat.value.messageErreur = "";
-      // etat.value.coproActive = data.user.coproActive || null;
-      // etat.value.mesCopros = data.user.mesCopros || [];
-
-      localStorage.setItem("monRole", data.role);
-      localStorage.setItem("Moi", JSON.stringify(data.user));
-      // localStorage.setItem("badgeEntree", data.token);
-
-      return true;
-    } else {
-      etat.value.messageErreur =
-        data.messageErreur || "Adresse Mail ou Mot de passe incorrect";
-      return false;
-    }
-  } catch (error) {
-    console.error("Erreur lors de la connexion:", error);
-    etat.value.messageErreur = "Impossible de se connecter au serveur";
-    return false;
-  } finally {
-    etat.value.chargement = false;
-  }
-};
+// --------------------------GET--------------------------------
 
 // deconnexion
 export const seDeconnecter = async () => {
@@ -122,38 +62,10 @@ export const seDeconnecter = async () => {
     etat.value.token = null;
     etat.value.estConnecte = false;
     etat.value.messageErreur = "";
-    // etat.value.coproActive = null;
 
     localStorage.removeItem("monRole");
     localStorage.removeItem("badgeEntree");
     localStorage.removeItem("Moi");
-  }
-};
-
-//inscription
-export const sInscrire = async (donneesInscription) => {
-  try {
-    etat.value.chargement = true;
-    const data = await requeteAPI("signup", {
-      method: "POST",
-      body: JSON.stringify(donneesInscription),
-    });
-
-    if (data.succes === true) {
-      etat.value.messageErreur = "";
-      return true;
-    } else {
-      etat.value.messageErreur = data.message;
-      etat.value.num_erreur = data.num_erreur || "";
-      return false;
-    }
-  } catch (error) {
-    console.error("Erreur lors de l'inscription", error);
-    etat.value.messageErreur = "Impossible de se connecter au serveur";
-    etat.value.num_erreur = "500";
-    return false;
-  } finally {
-    etat.value.chargement = false;
   }
 };
 
@@ -237,7 +149,6 @@ export const recupererVoisins = async () => {
   }
 };
 
-// ------------------------------- incidents -------------------------------
 // liste des incidents
 export const recupererIncidents = async () => {
   try {
@@ -251,32 +162,6 @@ export const recupererIncidents = async () => {
   } catch (error) {
     console.error("Erreur lors de la recuperation des incidents", error);
     return [];
-  }
-};
-
-// incident prioritaire pour l'user
-export const recupererIncidentPrioritaire = async (idProprio) => {
-  try {
-    // plus tard: connexion api
-    return 2; // c'est l'id de l'incident prioritaire
-  } catch (error) {
-    console.error("Erreur lors de la recuperation des incidents", error);
-    return null;
-  }
-};
-
-// envoyer vote priorite incident
-export const VotePrioriteIncident = async (idProprio, idIncident) => {
-  try {
-    // plus tard: connexion api
-    console.log(`Proprio ${idProprio} a voté pour l'incident ${idIncident}`);
-    return true;
-  } catch (error) {
-    console.error(
-      "Erreur lors de l'envoi du vote pour la priorité de l'incident",
-      error,
-    );
-    return false;
   }
 };
 
@@ -313,44 +198,6 @@ export const recupererSecteursActivite = async () => {
       "Erreur lors de la recuperation des secteurs d'activite",
       error,
     );
-    return [];
-  }
-};
-
-// creer copro
-export const creerCopro = async (donneesCopro) => {
-  try {
-    etat.value.chargement = true;
-    const data = await requeteAPI("dashboard/AjoutCopro", {
-      method: "POST",
-      body: JSON.stringify(donneesCopro),
-    });
-
-    if (data.succes) {
-      console.log("Copropriété créée avec succès !");
-      await recupererProfil();
-      return { succes: true };
-    } else {
-      return {
-        succes: false,
-        message: data.message || "Erreur lors de la création",
-      };
-    }
-  } catch (error) {
-    console.error("Erreur API :", error);
-    return { succes: false, message: "Impossible de joindre le serveur" };
-  } finally {
-    etat.value.chargement = false;
-  }
-};
-
-// liste des votes
-export const recupererVote = async () => {
-  try {
-    // plus tard: connexion api
-    return fausseBDD.mockVote;
-  } catch (error) {
-    console.error("Erreur lors de la recuperation des votes", error);
     return [];
   }
 };
@@ -475,6 +322,122 @@ export const recupererAppelsOffresParSecteurEtDepartement = async () => {
 export const recupererNombreAppelsOffresParSecteurEtDepartement = async () => {
   const appels = await recupererAppelsOffres();
   return appels.length;
+};
+
+// incident prioritaire pour l'user
+export const recupererIncidentPrioritaire = async () => {
+  try {
+    const data = await requeteAPI("dashboard/incidentsPrioriser", {
+      method: "GET",
+    });
+
+    if (data.succes === true) {
+      return data.incidents; // .num_incident
+    }
+
+    return null;
+  } catch (error) {
+    console.error(
+      "Erreur lors de la recuperation de l'incident prioritaire :",
+      error,
+    );
+    return null;
+  }
+};
+
+// ---------------------------------------------------------------
+// -------------------------- POST -------------------------------
+// ---------------------------------------------------------------
+
+// connexion
+export const seConnecter = async (email, password) => {
+  try {
+    localStorage.removeItem("monRole");
+    localStorage.removeItem("Moi");
+    etat.value.chargement = true;
+    // login correspond à la route vers l'api
+    const data = await requeteAPI("login", {
+      method: "POST",
+      body: JSON.stringify({ email: email, password: password }),
+    });
+
+    if (data.succes === true) {
+      etat.value.role = data.role;
+      etat.value.autorise = true;
+      etat.value.user = data.user;
+      etat.value.estConnecte = true;
+      etat.value.messageErreur = "";
+
+      localStorage.setItem("monRole", data.role);
+      localStorage.setItem("Moi", JSON.stringify(data.user));
+
+      return true;
+    } else {
+      etat.value.messageErreur =
+        data.messageErreur || "Adresse Mail ou Mot de passe incorrect";
+      return false;
+    }
+  } catch (error) {
+    console.error("Erreur lors de la connexion:", error);
+    etat.value.messageErreur = "Impossible de se connecter au serveur";
+    return false;
+  } finally {
+    etat.value.chargement = false;
+  }
+};
+
+//inscription
+export const sInscrire = async (donneesInscription) => {
+  try {
+    etat.value.chargement = true;
+    const data = await requeteAPI("signup", {
+      method: "POST",
+      body: JSON.stringify(donneesInscription),
+    });
+
+    if (data.succes === true) {
+      etat.value.messageErreur = "";
+      return true;
+    } else {
+      etat.value.messageErreur = data.message;
+      etat.value.num_erreur = data.num_erreur || "";
+      return false;
+    }
+  } catch (error) {
+    console.error("Erreur lors de l'inscription", error);
+    etat.value.messageErreur = "Impossible de se connecter au serveur";
+    etat.value.num_erreur = "500";
+    return false;
+  } finally {
+    etat.value.chargement = false;
+  }
+};
+
+// creer copro
+export const creerCopro = async (donneesCopro) => {
+  try {
+    etat.value.chargement = true;
+    const data = await requeteAPI("dashboard/AjoutCopro", {
+      method: "POST",
+      body: JSON.stringify(donneesCopro),
+    });
+
+    if (data.succes) {
+      console.log("Copropriété créée avec succès !");
+      await recupererProfil();
+      return { succes: true };
+    } else {
+      return {
+        succes: false,
+        message: data.message || "Erreur lors de la création",
+      };
+    }
+  } catch (error) {
+    console.error("Erreur API :", error);
+    return { succes: false, message: "Impossible de joindre le serveur" };
+  } finally {
+    etat.value.chargement = false;
+  }
 };
 
 export const changerCoproActive = async (nouvelleCopro) => {
@@ -617,13 +580,11 @@ export const envoyerVoteDevis = async (idDevis) => {
   }
 };
 
-export const resoudreIncident = async (idIncident,idDevis) => {
+export const resoudreIncident = async (idIncident, idDevis) => {
   try {
     const data = await requeteAPI("dashboard/resoudre_incident", {
       method: "POST",
-      body: JSON.stringify({ id_appel_offre: idIncident,
-        id_devis: idDevis
-       }),
+      body: JSON.stringify({ id_appel_offre: idIncident, id_devis: idDevis }),
     });
     return data.succes === true;
   } catch (error) {
@@ -654,5 +615,33 @@ export const ajouterDevis = async (formData) => {
     return { succes: false, message: "Impossible de se connecter au serveur" };
   } finally {
     etat.value.chargement = false;
+  }
+};
+
+// envoyer vote priorite incident
+export const VotePrioriteIncident = async (idProprio, idIncident) => {
+  try {
+    const data = await requeteAPI("dashboard/voter_incident", {
+      method: "POST",
+      body: JSON.stringify({
+        num_incident: idIncident,
+      }),
+    });
+
+    if (data.succes === true) {
+      console.log(
+        `Le vote pour l'incident ${idIncident} a bien été enregistré !`,
+      );
+      return true;
+    } else {
+      console.error("L'API a refusé le vote :", data.message);
+      return false;
+    }
+  } catch (error) {
+    console.error(
+      "Erreur lors de l'envoi du vote pour la priorité de l'incident",
+      error,
+    );
+    return false;
   }
 };

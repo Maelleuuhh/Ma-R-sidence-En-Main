@@ -5,7 +5,8 @@
 <template>
     <div class="erreur centre">
         <h1 class="marronf font-seasons">Erreur 404 - Page non trouvée</h1>
-        <p class="marronf font-seasons">Désolé, il semblerait que vous vous soyez perdu dans les couloirs de la résidence</p>
+        <p class="marronf font-seasons">Désolé, il semblerait que vous vous soyez perdu dans les couloirs de la
+            résidence</p>
         <router-link to="/dashboard" class="retour-dashboard blanc font-seasons">
             Retourner au dashboard
         </router-link>

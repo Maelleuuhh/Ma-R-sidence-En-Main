@@ -47,7 +47,8 @@ const ouvrirDocument = (url) => {
                         <p class="doc-nom font-seasons">{{ doc.titre_archive }}</p>
                         <p class="doc-details font-serif">Archive du {{ conversionDate(doc.date) }}</p>
                     </div>
-                    <button @click="ouvrirDocument(doc.url_fichier)" class="bouton-voir blanc font-serif">Voir le document</button>
+                    <button @click="ouvrirDocument(doc.url_fichier)" class="bouton-voir blanc font-serif">Voir le
+                        document</button>
                 </div>
             </div>
         </div>
@@ -79,7 +80,6 @@ const ouvrirDocument = (url) => {
                 Aucun historique de travaux disponible pour le moment...
             </div>
         </div>
-        <!-- <BoutonAjouterArchives class="centre" v-if="etat.role === 'syndic' || (estConseilSyndical && etat.role === 'proprio')" /> -->
         <BoutonAjouterArchives class="centre" v-if="etat.role === 'syndic'" />
     </div>
 </template>
@@ -92,7 +92,6 @@ h1 {
 }
 
 h2 {
-    /* border-bottom: 2px solid #6775d1; */
     font-weight: normal;
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
@@ -143,7 +142,6 @@ h2 {
     font-weight: normal;
     font-size: 0.8rem;
     margin: 0 0 0 0;
-    /* text-align: right; */
     width: 100%;
 }
 
@@ -179,7 +177,6 @@ h2 {
     justify-content: space-between;
     align-items: center;
     background-color: #6775d1;
-    /* border-left: 5px solid #48559b; */
     padding: 1rem 1.5rem;
     border-radius: 20px;
 }

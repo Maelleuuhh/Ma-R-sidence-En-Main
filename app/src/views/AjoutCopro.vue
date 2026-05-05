@@ -28,7 +28,6 @@ const ajouterCopro = async () => {
     return;
   }
 
-  // plus tard : avec l'api
   const nouvelleCopro = {
     nom_copropriete: nom_copropriete.value.trim(),
     num_rue: parseInt(num_rue.value.trim(), 10),

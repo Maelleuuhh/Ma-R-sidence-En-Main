@@ -1,5 +1,4 @@
 <script setup>
-// import { defineProps } from 'vue';
 import { etat, API_BASE_URL } from '../store.js';
 import imageParDefaut from '../assets/landing_page/resident.png';
 import BoutonAjouterDevis from '../components/BoutonAjouterDevis.vue';
@@ -30,8 +29,8 @@ const formaterDate = (dateString) => {
 <template>
     <div class="carre-marronc">
         <div class="bloc-image">
-            <img :src="props.appel.url_photo !== '' ? API_BASE_URL+props.appel.url_photo : imageParDefaut" alt="Photo incident"
-                class="img-illustration" />
+            <img :src="props.appel.url_photo !== '' ? API_BASE_URL + props.appel.url_photo : imageParDefaut"
+                alt="Photo incident" class="img-illustration" />
         </div>
 
         <div class="contenu-texte blanc">
@@ -60,9 +59,7 @@ const formaterDate = (dateString) => {
     flex-direction: row;
     justify-content: flex-start;
     align-items: stretch;
-    /* Permet au cadre de s'étirer selon le texte */
     width: 58rem;
-    /* On enlève height: 18rem pour que ça s'agrandisse */
     min-height: 18rem;
     height: auto;
     background-color: #6775d1;
@@ -76,7 +73,6 @@ const formaterDate = (dateString) => {
     flex-shrink: 0;
     display: flex;
     align-items: flex-start;
-    /* Image calée en haut */
 }
 
 .img-illustration {
@@ -92,7 +88,6 @@ const formaterDate = (dateString) => {
     text-align: left;
     margin-left: 2rem;
     flex: 1;
-    /* Prend l'espace restant */
 }
 
 .zone-bouton {
@@ -110,13 +105,13 @@ h1 {
     font-size: 1.1rem;
     line-height: 1.5;
     margin-bottom: 2rem;
-    white-space: pre-wrap;
     /* Pour garder les retours à la ligne */
+    white-space: pre-wrap;
 }
 
 .infos-footer {
+    /* pousse les dates tout en bas du carré */
     margin-top: auto;
-    /* Pousse les dates tout en bas du carré */
 }
 
 h3 {
@@ -131,7 +126,6 @@ h3 {
     color: white;
 }
 
-/* Responsive simple pour éviter les débordements sur petits écrans */
 @media (max-width: 1024px) {
     .carre-marronc {
         width: 95%;

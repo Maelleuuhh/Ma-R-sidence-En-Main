@@ -36,12 +36,8 @@ const changerRole = (nouveauRole) => {
 
     <transition name="slide-fade">
       <div v-if="menuOuvert" class="dropdown-menu">
-        <button 
-          v-for="role in rolesUtilisateur.filter(r => r !== etat.role)" 
-          :key="role"
-          @click="changerRole(role)"
-          class="btn-secondaire font-serif"
-        >
+        <button v-for="role in rolesUtilisateur.filter(r => r !== etat.role)" :key="role" @click="changerRole(role)"
+          class="btn-secondaire font-serif">
           {{ nomsRoles[role] }}
         </button>
       </div>
@@ -102,7 +98,7 @@ const changerRole = (nouveauRole) => {
   border: 1px solid #6775d1;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .btn-secondaire {
@@ -120,11 +116,13 @@ const changerRole = (nouveauRole) => {
   background-color: #fdf5eb;
 }
 
-.slide-fade-enter-active, .slide-fade-leave-active {
+.slide-fade-enter-active,
+.slide-fade-leave-active {
   transition: all 0.3s ease-out;
 }
 
-.slide-fade-enter-from, .slide-fade-leave-to {
+.slide-fade-enter-from,
+.slide-fade-leave-to {
   transform: translateY(-10px);
   opacity: 0;
 }

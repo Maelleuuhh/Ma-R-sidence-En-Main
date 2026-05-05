@@ -9,7 +9,7 @@
       Ma Résidence en Main
     </h1>
   </div>
-    <div>
+  <div>
     <p class="font-serif gauche marronf marge paragraphe">
       Une plateforme pensée pour simplifier votre quotidien.
     </p>
@@ -19,7 +19,7 @@
         Contact :
       </p>
       <p class="marge">
-        louis.ciebiera@etu.unice.fr 
+        louis.ciebiera@etu.unice.fr
       </p>
       <p class="marge">
         reese.dode@etu.unice.fr
@@ -42,13 +42,11 @@
 </template>
 
 <style scoped>
-
 .top-logo {
   max-width: 7%;
   height: auto;
   display: block;
   margin-bottom: 0
-
 }
 
 .espace {
@@ -56,11 +54,11 @@
 }
 
 #separation {
-    width: 93%;
-    height: 4px;
-    background-color: #2e5ff3;
-    margin: 10px auto;
-    border-radius: 2px;
+  width: 93%;
+  height: 4px;
+  background-color: #2e5ff3;
+  margin: 10px auto;
+  border-radius: 2px;
 }
 
 .gauche {
@@ -123,5 +121,4 @@ h1 {
   }
 
 }
-
 </style>

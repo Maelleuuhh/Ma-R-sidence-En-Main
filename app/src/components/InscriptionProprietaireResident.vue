@@ -31,7 +31,7 @@ const ajoutProprietaireResident = async () => {
     role: profilSelectionne.value
   };
 
-  // On appelle la fonction du store
+  // on appelle la fonction du store
   const succes = await ajouterUtilisateur(donneesNouveauUser);
 
   if (succes) {

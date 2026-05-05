@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import  { useRouter } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { recupererAnnonces, recupererAnnoncesRecentes } from '../store.js';
 
 const router = useRouter();
@@ -32,60 +32,59 @@ onMounted(async () => {
         </div>
         <button class="marronf font-serif" @click="allerVersAnnonces">
             Voir toutes les annonces
-        </button>    
+        </button>
     </div>
 </template>
 
 <style scoped>
-
 .message-annonce {
-  font-weight: normal;
-  font-size: 1rem;
-  color: #ffff;
-  text-align: center;
-  margin-top: 0.5rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    font-weight: normal;
+    font-size: 1rem;
+    color: #ffff;
+    text-align: center;
+    margin-top: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 button {
-  background: none; 
-  border: none;
-  color:#ffff;
-  cursor: pointer;
-  font-size: 1.2rem;
-  margin-top: 8%;
-  background-color: #48559b;
-  border-radius: 15px;
-  padding: 2%;
+    background: none;
+    border: none;
+    color: #ffff;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-top: 8%;
+    background-color: #48559b;
+    border-radius: 15px;
+    padding: 2%;
 }
 
 button:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 
 }
 
 .carre-marronc {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 17rem;
-  height: 9rem;
-  background-color: #6775d1; 
-  border-radius: 30px;
-  margin: 4% 0% 0% 0%;
-  padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 17rem;
+    height: 9rem;
+    background-color: #6775d1;
+    border-radius: 30px;
+    margin: 4% 0% 0% 0%;
+    padding: 1rem;
 }
 
-h1{
+h1 {
     font-weight: normal;
     font-size: 1.9rem;
     margin-top: 6%;
-    margin-bottom: 5%;  
+    margin-bottom: 5%;
 }
 
 h2 {
@@ -101,18 +100,22 @@ h3 {
 }
 
 .page-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 @media (max-width: 400px) {
-  h1 { font-size: 1.5rem; }
-  h2 { font-size: 1.4rem; }
+    h1 {
+        font-size: 1.5rem;
+    }
 
-  .carre-marronc {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .carre-marronc {
         max-width: 90%;
     }
 }
-
 </style>

@@ -257,36 +257,6 @@ export const mockIncidents = [
   },
 ];
 
-// export const mockIncidents = [
-//   {
-//     id: 1,
-//     titre: "Fuite d'eau cave",
-//     description: "Une fuite importante a été détectée dans la cave numéro 5. L'eau commence à stagner.",
-//     url_photo: "../assets/images/incidents/fuite.jpg",
-//     statut: "non traité",
-//     id_copro: 10,
-//     id_resident: 7
-//   },
-//   {
-//     id: 2,
-//     titre: "Ampoule grillée ascenseur",
-//     description: "L'ampoule principale de l'ascenseur B est grillée depuis hier soir.",
-//     url_photo: null,
-//     statut: "non traité",
-//     id_copro: 10,
-//     id_resident: 4
-//   },
-//   {
-//     id: 3,
-//     titre: "Interphone cassé",
-//     description: "Le combiné de l'entrée principale ne répond plus.",
-//     url_photo: "../assets/images/incidents/interphone.png",
-//     statut: "en cours",
-//     id_copro: 10,
-//     id_resident: 1
-//   }
-// ];
-
 export const mockVotesDevis = [
   { id_devis: 101, id_proprio: 4 },
   { id_devis: 103, id_proprio: 1 },
@@ -330,7 +300,6 @@ export const mockSecteursActivite = [
   { id_secteur_activite: 9, nom_du_secteur: "Autre" },
 ];
 
-//Maëlle
 export const mockAppelsOffres = [
   {
     ID_appel_offre: 1,

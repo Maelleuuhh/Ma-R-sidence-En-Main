@@ -6,22 +6,21 @@ import MainLanding from '../components/MainLanding.vue'
 
 <template>
   <header>
-  <HeaderLanding/>
+    <HeaderLanding />
   </header>
   <div class="centre">
     <h1 class="titre font-seasons marronf">Ma Résidence en Main</h1>
     <h2 class="soustitre font-serif marronc espace">La gestion de copropriété en toute simplicité.</h2>
   </div>
   <main id="main">
-    <MainLanding/>
+    <MainLanding />
   </main>
   <footer id="footer">
-    <FooterLanding/>
+    <FooterLanding />
   </footer>
 </template>
 
 <style scoped>
-
 .espace {
   margin-bottom: 16%;
 }
@@ -46,10 +45,9 @@ h2 {
     font-size: 4rem;
   }
 
-  h2  {
+  h2 {
     font-size: 1.4rem;
   }
 
 }
-
 </style>

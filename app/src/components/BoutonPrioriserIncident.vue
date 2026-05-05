@@ -1,5 +1,4 @@
 <script setup>
-// import { defineProps } from 'vue';
 
 defineProps({
   estPrioritaire: Boolean
@@ -16,7 +15,7 @@ defineProps({
 
 <style scoped>
 .container-action {
-  display: flex; 
+  display: flex;
   justify-content: flex-end;
 }
 

@@ -59,7 +59,7 @@ const gererInscription = async () => {
       mot_de_passe: mot_de_passe.value,
       telephone: telephone.value,
       date_de_naissance: date_de_naissance.value,
-      role : profilSelectionne.value
+      role: profilSelectionne.value
     }
   };
 
@@ -401,7 +401,8 @@ select {
   background-color: white;
 }
 
-input:focus, select:focus {
+input:focus,
+select:focus {
   outline: none;
   border-color: #002698;
   transition: all 0.3s ease;

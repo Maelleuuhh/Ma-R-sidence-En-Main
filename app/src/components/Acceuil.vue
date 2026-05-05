@@ -33,7 +33,7 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
                     <IncidentsNonTraite />
                     <DevisVoter />
                 </div>
-                <Annonces3/>
+                <Annonces3 />
             </template>
 
             <template v-else-if="etat.role === 'syndic'">
@@ -63,7 +63,6 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </template>
 
 <style scoped>
-
 .fond {
     background-image: url("../assets/images/paysage.jpg");
     background-size: cover;
@@ -81,7 +80,7 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 }
 
 .contenu-interne {
-    padding: 2rem; /* C'est ici qu'on gère l'espace pour le texte */
+    padding: 2rem;
     width: 100%;
     box-sizing: border-box;
 }
@@ -97,7 +96,7 @@ h1 {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    gap: 2rem; 
+    gap: 2rem;
     align-items: stretch;
     justify-content: center;
     width: 100%;

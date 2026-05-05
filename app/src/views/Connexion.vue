@@ -6,16 +6,9 @@ import { etat, seConnecter } from '../store';
 const router = useRouter();
 const route = useRoute();
 
-// fonction pour aller au dashboard (temporaire)
 const gererConnexion = async () => {
 
-  //a decommenter après
   const connexionReussi = await seConnecter(adresse_mail.value, mot_de_passe.value);
-
-  // test
-  // const connexionReussi = true;
-  // etat.value.estConnecte = true;
-  // etat.value.role = 'syndic';
 
   if (connexionReussi) {
     const redirection = route.query.redirect || '/dashboard';
@@ -67,7 +60,6 @@ const mot_de_passe = ref('');
           <span v-if="etat.chargement">Connexion en cours...</span>
           <span v-else>Se connecter</span>
         </button>
-        <!-- <button type="submit" class="font-seasons" >Créer un nouveau compte</button> -->
         <button type="button" class="font-seasons" @click="allerVersInscription">Créer un nouveau compte</button>
       </form>
     </div>

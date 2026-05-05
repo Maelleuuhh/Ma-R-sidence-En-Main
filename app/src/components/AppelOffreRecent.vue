@@ -4,7 +4,7 @@
 <template>
   <div>
     <h1 class="marronf font-seasons">Appels d'offres récents :</h1>
-    
+
     <div class="aligner">
       <div class="carre-marronc">
         <div class="bloc-image">
@@ -28,7 +28,7 @@
     </div>
 
     <div class="aligner">
-      <button class="font-serif bouton-bas">Voir toutes les annonces</button>    
+      <button class="font-serif bouton-bas">Voir toutes les annonces</button>
     </div>
   </div>
 </template>
@@ -37,11 +37,11 @@
 .carre-marronc {
   display: flex;
   flex-direction: row;
-  justify-content: flex-start; 
+  justify-content: flex-start;
   align-items: center;
   width: 28rem;
   height: 14rem;
-  background-color: #6775d1; 
+  background-color: #6775d1;
   border-radius: 30px;
   margin-top: 4%;
   padding: 1.5rem;

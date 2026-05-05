@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import imageParDefaut from '../assets/landing_page/resident.png';
-import {  API_BASE_URL, etat, recupererIncidentPrioritaire, recupererIncidents, VotePrioriteIncident } from '../store.js';
+import { API_BASE_URL, etat, recupererIncidentPrioritaire, recupererIncidents, VotePrioriteIncident } from '../store.js';
 // Bouton role
 import BoutonMettreEnAppelOffre from '../components/BoutonMettreEnAppelOffre.vue';
 import BoutonPrioriserIncident from '../components/BoutonPrioriserIncident.vue';
@@ -25,9 +25,9 @@ const gererPriorite = async (incidentId) => {
   } else {
     idIncidentPrioritaire.value = null;
   }
-  const res = await VotePrioriteIncident(etat.value.user.id,incidentId);
-  
-  if (!res){
+  const res = await VotePrioriteIncident(etat.value.user.id, incidentId);
+
+  if (!res) {
     idIncidentPrioritaire.value = ancienVote; // Rétablir l'ancien vote en cas d'erreur
     alert("Impossible d'enregistrer votre vote pour le moment. Veuillez réessayer.");
   } else {
@@ -50,7 +50,7 @@ const conversionDate = (dateBDD) => {
   <div v-for="incident in incidents" :key="incident.num_incident" class="liste-incidents">
     <div class="carre-marronc">
       <div class="bloc-image">
-        <img :src="incident.url_photo !== '' ? API_BASE_URL+incident.url_photo : imageParDefaut" alt="Photo incident"
+        <img :src="incident.url_photo !== '' ? API_BASE_URL + incident.url_photo : imageParDefaut" alt="Photo incident"
           class="img-illustration" />
       </div>
       <div class="contenu-texte blanc">
@@ -62,10 +62,12 @@ const conversionDate = (dateBDD) => {
           <EtatsIncidentResolu v-if="incident.statut === 'résolu'" />
 
           <!-- role -->
-          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic' && (incident.statut === 'non traité')"  :idIncident="incident.num_incident"/>
+          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic' && (incident.statut === 'non traité')"
+            :idIncident="incident.num_incident" />
           <BoutonPrioriserIncident
             v-if="(etat.role === 'proprio') && (incident.statut === 'non traité' || incident.statut === 'en cours')"
-            @click="gererPriorite(incident.num_incident)" :estPrioritaire="idIncidentPrioritaire === incident.num_incident" />
+            @click="gererPriorite(incident.num_incident)"
+            :estPrioritaire="idIncidentPrioritaire === incident.num_incident" />
         </div>
         <h1 class="font-seasons">{{ incident.titre }}</h1>
         <h2 class=" font-serif">{{ incident.description }}</h2>
@@ -137,8 +139,7 @@ h2 {
 h3 {
   font-weight: normal;
   font-size: 0.8rem;
-  margin: 0 0 0 0;
-  /* text-align: right; */
+  margin: 0;
   width: 100%;
 }
 
@@ -158,7 +159,6 @@ h3 {
 
 .compteur-votes {
   background-color: #002698;
-  /* color: #002698; */
   padding: 8px 15px;
   border-radius: 20px;
   font-size: 0.9rem;

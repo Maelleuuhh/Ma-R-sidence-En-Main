@@ -23,7 +23,7 @@ const classerDevis = (listeDevis) => {
 };
 
 const gererVote = async (appel) => {
-    // On récupère l'ID du devis sélectionné par le bouton radio
+    // On recup l'id du devis du bouton radio
     const idDevisSelected = appel.choixProprio;
 
     if (!idDevisSelected) {
@@ -33,12 +33,12 @@ const gererVote = async (appel) => {
 
     console.log("Le proprietaire vote pour le devis n° :", idDevisSelected);
 
-    // On appelle notre nouvelle fonction du store
+    // on appelle notre fonction du store
     const succes = await envoyerVoteDevis(idDevisSelected);
 
     if (succes) {
         console.log("Votre vote a bien été pris en compte !");
-        // On recharge la liste des devis depuis la BDD pour mettre à jour l'affichage
+        // recharge la liste des devis depuis la BDD pour màj l'affichage
         appelsDOffres.value = await recupererDevis();
     } else {
         console.log("Une erreur est survenue lors du vote.");
@@ -65,7 +65,7 @@ const gererVote = async (appel) => {
                 <div class="voir-devis">
                     <a v-for="(devis, index) in appel.devis" :key="devis.id_devis" :href="API_BASE_URL + devis.fichier"
                         target="_blank" class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{
-                        devis.nom_entreprise }})</a>
+                            devis.nom_entreprise }})</a>
                 </div>
                 <div class="haut-footer">
                     <p class="font-serif">Date de mise en ligne : {{ appel.date_mise_en_ligne }}</p>
@@ -129,7 +129,6 @@ h1 {
 }
 
 h2 {
-    /* font-weight: normal; */
     font-size: 2rem;
 }
 
@@ -142,7 +141,6 @@ h2 {
 
 .appel-d-offres {
     padding: 1.5rem 0 2.5rem 0;
-    /* border-bottom: #48559b 2px dashed; */
 }
 
 .haut {
@@ -211,9 +209,6 @@ form {
     padding: 0.5rem;
     border-radius: 20px;
     cursor: pointer;
-    /* width: 100%; */
-    /* height: 3rem; */
-    /* margin-top: 0.8rem; */
 }
 
 .accepter-devis:hover {
@@ -260,7 +255,6 @@ form {
 
 .classement-devis {
     border-bottom: 1px solid #6775d1;
-    /* padding: 0.5rem 0; */
 }
 
 .classement-devis:last-child,
@@ -274,10 +268,6 @@ form {
     align-items: center;
     font-size: 1rem;
 }
-
-/* .infos-devis p {
-    margin: 0;
-} */
 
 .entreprise {
     font-style: italic;

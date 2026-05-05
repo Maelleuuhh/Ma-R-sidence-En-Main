@@ -58,7 +58,6 @@ h1 {
 .aligner {
   display: flex;
   flex-direction: row;
-  /* flex-wrap: wrap; */
   gap: 2rem;
   align-items: stretch;
   justify-content: center;

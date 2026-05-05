@@ -19,7 +19,8 @@ const aBesoinDuFond = computed(() => {
 </template>
 
 <style>
-html, body {
+html,
+body {
   margin: 0 !important;
   padding: 0 !important;
   width: 100%;
@@ -34,7 +35,7 @@ html, body {
   background-attachment: fixed;
   background-color: rgba(255, 255, 255, 0.9);
   background-blend-mode: lighten;
-  
+
   min-height: 100vh;
   width: 100%;
   margin: 0;

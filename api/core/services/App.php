@@ -1,4 +1,5 @@
 <?php
+
 namespace core\services;
 
 // Uses
@@ -33,17 +34,20 @@ class App
 
 
     /**
-     * Méthode qui traite la demande de l'utilisateur.
-     * Sinon un json avec l'erreur est renvoyé (code + message).
+     * Point d'entrée de chaque requête HTTP.
+     * 
+     * Pipeline :
+     *  1. connection()  — vérifie le cookie de session et hydrate le User
+     *  2. Router        — détermine la route et exécute l'action
+     *  3. Json::send()  — sérialise et envoie la réponse JSON au client
      */
-    public function run()
-        {
-
-            $this->user = $this->auth->connection();
-            $router = new Router($this->request, $this->db, $this->user, $this->auth);
-            $response = $router->dispatch();
-            Json::send($response);
-        }
+    public function run(): void
+    {
+        $this->user = $this->auth->connection();
+        $router     = new Router($this->request, $this->db, $this->user, $this->auth);
+        $response   = $router->dispatch();
+        Json::send($response);
+    }
 
 
     /**
@@ -56,5 +60,3 @@ class App
         echo "<br>SUGAR BRIOCHE !";
     }
 }
-
-?>

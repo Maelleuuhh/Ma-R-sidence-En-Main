@@ -63,7 +63,6 @@ nav a {
     text-decoration: none;
     color: #002698;
     margin: 0 1.25rem;
-    /* justify-content: space-around; */
     font-size: 1.25em;
 }
 
@@ -80,7 +79,6 @@ a.espace {
     width: 100%;
     height: 2.8em;
     margin: 0 !important;
-    /* padding: 0.5em 1.5em; */
     border-radius: 4rem;
     white-space: nowrap;
     transition: all 0.2s ease;
@@ -89,12 +87,10 @@ a.espace {
 
 a.espace.ouvert {
     border-radius: 0.9rem 0.9rem 0 0;
-    /* width: 100%; */
 }
 
 .logo {
     width: 5%;
-    /* max-width: 8%; */
     height: auto;
     display: block;
     margin-bottom: 0
@@ -118,7 +114,6 @@ a.espace.ouvert {
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* min-width: 160px; */
     border-radius: 0 0 0.9rem 0.9rem;
 }
 
@@ -128,7 +123,6 @@ a.espace.ouvert {
     text-decoration: none;
     width: 80%;
     text-align: center;
-    /* font-size: 0.9em; */
     box-sizing: border-box;
     margin: 0 !important;
     border-radius: 0.9rem;
@@ -148,7 +142,7 @@ a.espace.ouvert {
 }
 
 
-/* C'est du vue, pour les transitions */
+/* C'est du Vue, pour les transitions */
 .menu-enter-active,
 .menu-leave-active {
     transition: opacity 0.2s ease-out, transform 0.2s ease-out;
@@ -174,7 +168,6 @@ a.espace.ouvert {
 
 /*======================== Responsive ========================*/
 .burger-btn {
-    /* Invisible sur grand écran */
     display: none;
     background: transparent;
     border: none;
@@ -186,7 +179,6 @@ a.espace.ouvert {
 
 @media (min-width: 769px) {
     .menu-principal {
-        /* annule le v-show="false" sur les grands écrans */
         display: flex !important;
     }
 }
@@ -206,20 +198,6 @@ a.espace.ouvert {
         min-width: 3.75rem;
     }
 
-    /* nav {
-        display: none;
-        /* Caché par défaut sur mobile 
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: #ffff;
-        flex-direction: column;
-        padding: 1.5rem 0;
-        z-index: 99;
-        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
-    } */
-
     .menu-principal {
         position: absolute;
         top: 100%;
@@ -233,10 +211,6 @@ a.espace.ouvert {
         z-index: 99;
         border-radius: 0 0 0.9rem 0.9rem;
     }
-
-    /* nav.nav-ouvert {
-        display: flex;
-    } */
 
     nav a {
         margin: 0.8rem 0;

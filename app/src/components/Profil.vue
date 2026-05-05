@@ -59,7 +59,6 @@ onMounted(async () => {
                 </div>
                 <div v-if="etat.role === 'syndic'" class="detail-role">
                     <p class="font-serif"><strong>Nom du Syndic :</strong> {{ profil.nom_syndic }}</p>
-                    <!-- <p class="font-serif"><strong>Adresse :</strong> {{ profil.num_rue }} {{ profil.nom_rue }}</p> -->
                     <p class="font-serif"><strong>Ville :</strong> {{ profil.ville }}</p>
                     <p class="font-serif"><strong>Code Postal :</strong> {{ profil.code_postal }}</p>
                 </div>
@@ -86,11 +85,6 @@ h1 {
 }
 
 .carre-profil {
-    /* display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start; */
     background-color: #6775d1;
     width: 80%;
     padding: 2rem;
@@ -110,7 +104,6 @@ h1 {
 
 .infos-commune p {
     font-size: 1rem;
-    /* width: 50%; */
 }
 
 .info-role {

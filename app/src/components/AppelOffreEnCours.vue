@@ -7,15 +7,15 @@ const router = useRouter();
 const totalSecteur = ref(0);
 
 onMounted(async () => {
-    totalSecteur.value = await recupererNombreAppelsOffresParSecteurEtDepartement();
+  totalSecteur.value = await recupererNombreAppelsOffresParSecteurEtDepartement();
 });
 </script>
 
 <template>
-    <div class="carre-marronc" @click="router.push('/dashboard/appels-offres')" style="cursor: pointer;">
-        <h1 class="font-serif centre blanc">Appels d'offre</h1>
-        <h2 class="centre font-serif blanc">{{ totalSecteur }}</h2>
-    </div>
+  <div class="carre-marronc" @click="router.push('/dashboard/appels-offres')" style="cursor: pointer;">
+    <h1 class="font-serif centre blanc">Appels d'offre</h1>
+    <h2 class="centre font-serif blanc">{{ totalSecteur }}</h2>
+  </div>
 </template>
 
 <style scoped>
@@ -27,8 +27,8 @@ onMounted(async () => {
   width: 90%;
   max-width: 17rem;
   min-height: 9rem;
-  
-  background-color: #6775d1; 
+
+  background-color: #6775d1;
   border-radius: 30px;
   margin: 1rem auto;
   padding: 1rem;
@@ -36,30 +36,32 @@ onMounted(async () => {
 }
 
 .carre-marronc:hover {
-    background-color : #48559b; 
-    transition: 0.3s ease-in-out;
+  background-color: #48559b;
+  transition: 0.3s ease-in-out;
 }
 
 h1 {
-    font-weight: normal;
-    font-size: 1.5rem;
-    margin: 0;
-    text-align: center;
+  font-weight: normal;
+  font-size: 1.5rem;
+  margin: 0;
+  text-align: center;
 }
 
 h2 {
-    font-weight: bold;
-    font-size: 3.5rem;
-    margin: 0.5rem 0 0 0;
+  font-weight: bold;
+  font-size: 3.5rem;
+  margin: 0.5rem 0 0 0;
 }
 
 @media (max-width: 480px) {
   h1 {
     font-size: 1.2rem;
   }
+
   h2 {
     font-size: 2.8rem;
   }
+
   .carre-marronc {
     border-radius: 20px;
   }

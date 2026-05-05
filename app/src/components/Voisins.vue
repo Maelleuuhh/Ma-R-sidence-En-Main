@@ -136,7 +136,6 @@ onMounted(async () => {
 
 .badge-proprio {
     background-color: #002698;
-    /* Un marron très foncé pour les proprios */
     color: #ffff;
 }
 

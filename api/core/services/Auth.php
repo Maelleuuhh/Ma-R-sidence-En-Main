@@ -190,40 +190,47 @@ class Auth
         return (int) $userId;
     }
 
+    /**
+     * Valide le format d'une date selon le format donné (défaut Y-m-d).
+     * Vérifie que la date est réelle (ex: 30 février sera rejeté).
+     */
     public static function isValidDate(string $date, string $format = 'Y-m-d'): bool
     {
         $d = DateTime::createFromFormat($format, $date);
-
         return $d && $d->format($format) === $date;
     }
 
+    /**
+     * Déplace un fichier uploadé vers le dossier public approprié.
+     * Vérifie l'extension selon le dossier cible.
+     * Retourne l'URL publique à stocker en BDD.
+     *
+     * @param array  $fichier  Entrée $_FILES du fichier
+     * @param string $dossier  "incidents" (images) ou "devis" (pdf)
+     */
     public function uploadFichier(array $fichier, string $dossier): string
     {
-
         $extensionsAutorisees = [
             'incidents' => ['jpg', 'jpeg', 'png', 'webp'],
-            'devis'    => ['pdf'],
+            'devis'     => ['pdf'],
         ];
 
-        if (!isset($extensionsAutorisees[$dossier])) {
-            Error::reject(400, "Dossier invalide");
-        }
+        // Vérifie que le dossier cible est valide
+        if (!isset($extensionsAutorisees[$dossier])) Error::reject(400, "Dossier invalide");
 
+        // Vérifie que l'extension du fichier est autorisée pour ce dossier
         $ext = strtolower(pathinfo($fichier['name'], PATHINFO_EXTENSION));
-        if (!in_array($ext, $extensionsAutorisees[$dossier])) {
-            Error::reject(422, "Format non autorisé");
-        }
+        if (!in_array($ext, $extensionsAutorisees[$dossier])) Error::reject(422, "Format non autorisé");
 
+        // Génère un nom unique pour éviter les collisions
         $nomFichier = uniqid() . '.' . $ext;
 
-        // chemin physique dans /public
+        // Chemin physique vers /public/{dossier}/
         $chemin = __DIR__ . "/../../public/{$dossier}/" . $nomFichier;
 
-        if (!move_uploaded_file($fichier['tmp_name'], $chemin)) {
-            Error::reject(500, "Erreur upload fichier");
-        }
+        if (!move_uploaded_file($fichier['tmp_name'], $chemin)) Error::reject(500, "Erreur upload fichier");
 
-        // URL publique retournée
+        // Retourne l'URL publique à stocker en BDD
         return "/{$dossier}/{$nomFichier}";
     }
 }

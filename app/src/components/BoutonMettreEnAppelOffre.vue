@@ -1,5 +1,4 @@
 <script setup>
-// import { defineProps } from 'vue';
 defineProps({
   idIncident: {
     type: [Number, String],
@@ -10,7 +9,6 @@ defineProps({
 
 <template>
   <div class="container-action">
-    <!-- <button class="font-serif btn-ajouter">Mettre en appel d'offre</button> -->
     <router-link :to="{ name: 'AjoutAppelOffre', query: { incident: idIncident } }" class="font-serif btn-ajouter">
       Mettre en appel d'offre
     </router-link>

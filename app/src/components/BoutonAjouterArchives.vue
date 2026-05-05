@@ -14,7 +14,7 @@ const allerAjoutArchives = () => {
 
 <style scoped>
 .container-action {
-  display: flex; 
+  display: flex;
   justify-content: flex-end;
   margin-top: 2rem;
 }

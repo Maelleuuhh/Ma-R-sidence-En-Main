@@ -33,7 +33,7 @@ const envoieDevis = async () => {
   // on utilise FormData pour envoyer un fichier
   const infosDevis = new FormData();
   infosDevis.append('id_appel_offre', idAppelConcerne);
-  infosDevis.append('id_devis',idAppelConcerne);
+  infosDevis.append('id_devis', idAppelConcerne);
   infosDevis.append('titre_devis', titre_devis.value);
   infosDevis.append('message', description_devis.value);
   infosDevis.append('devis', fichier_devis.value);

@@ -5,7 +5,7 @@ import { etat, changerCoproActive } from '../store.js';
 
 const menuOuvert = ref(false);
 
-// La liste copropriétés
+// liste copro
 const coproprietes = computed(() => etat.value.user?.mesCopros || []);
 const plusieursCopros = computed(() => coproprietes.value.length > 1);
 const basculerMenu = () => {
@@ -13,7 +13,7 @@ const basculerMenu = () => {
 };
 
 const changerCopro = async (copro) => {
-  // On formate en [id, "nom"]
+  // on formate en [id, "nom"]
   const formatTableau = [copro.id_copropriete, copro.nom_copropriete];
   await changerCoproActive(formatTableau);
   menuOuvert.value = false;
@@ -23,14 +23,14 @@ const changerCopro = async (copro) => {
 <template>
   <div class="selection-copro">
     <button @click="basculerMenu" class="btn-principal font-seasons blanc">
-      <!-- S'il y a 0 copro, on l'affiche clairement -->
+      <!-- Si 0 copro alors on l'affiche clairement -->
       {{ etat.user?.coproActive?.[1] || (coproprietes.length === 0 ? 'Aucune copropriété' : 'Chargement...') }}
       <span :class="['fleche', { 'ouvert': menuOuvert }]">▼</span>
     </button>
 
     <transition name="slide-fade">
       <div v-if="menuOuvert" class="dropdown-menu">
-        <!-- index 0 correspond à l'id_copropriete -->
+        <!-- index 0 correspond a id_copropriete -->
         <button v-for="copro in coproprietes.filter(c => c.id_copropriete !== etat.user?.coproActive?.[0])"
           :key="copro.id_copropriete" @click="changerCopro(copro)" class="btn-secondaire font-serif">
           {{ copro?.nom_copropriete }}
@@ -47,7 +47,6 @@ const changerCopro = async (copro) => {
   position: relative;
   width: 85%;
   display: inline-block;
-  /* margin-bottom: 2rem; */
   z-index: 200;
 }
 

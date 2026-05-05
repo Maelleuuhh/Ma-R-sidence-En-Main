@@ -88,10 +88,10 @@ const modulesDispo = computed(() => {
         </div>
         <div class="dashboard">
             <router-link v-for="m in modulesDispo" :key="m.titre" :to="m.path" class="blanc"
-            @click="montrerMenu = false">
-            {{ m.titre }}
-        </router-link>
-    </div>
+                @click="montrerMenu = false">
+                {{ m.titre }}
+            </router-link>
+        </div>
     </aside>
 </template>
 
@@ -100,7 +100,6 @@ aside {
     background-color: #48559b;
     width: 25%;
     min-width: 250px;
-    /* max-width: 350px; */
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -110,12 +109,10 @@ aside {
     gap: 1rem;
     align-items: center;
     justify-content: flex-start;
-    /* overflow-y: auto */
 }
 
 
 .profil {
-    /* text-align: center; */
     background-color: #6775d1;
     width: 100%;
     height: 25%;
@@ -124,7 +121,6 @@ aside {
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;
-    /* gap: 5%; */
     font-weight: normal;
 }
 
@@ -138,7 +134,6 @@ aside {
     justify-content: center;
     border: #48559b 0.25rem solid;
     cursor: pointer;
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -165,11 +160,9 @@ aside {
     display: flex;
     justify-content: center;
     z-index: 50;
-    /* background-color: pink;*/
 }
 
 .dashboard {
-    /* padding-top: 0.5rem; */
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -192,7 +185,6 @@ a:hover {
 }
 
 .router-link-exact-active:not(.avatar) {
-    /* background-color: #d7ae85; */
     color: #ffff;
     font-style: italic;
     text-decoration: 0.13rem solid #ffff underline;
@@ -200,7 +192,6 @@ a:hover {
 
 /*======================== Responsive ========================*/
 .burger-btn {
-    /* Invisible sur grand écran */
     display: none;
     background: transparent;
     border: none;
@@ -220,7 +211,6 @@ a:hover {
         transform: translateX(100%);
         transition: transform 0.3s ease-in-out;
         z-index: 1000;
-        /* justify-content: center; */
     }
 
     .burger-btn {
@@ -233,7 +223,6 @@ a:hover {
         top: 1rem;
         right: 1rem;
         z-index: 2005;
-        /*pour être au dessus du aside*/
     }
 
     aside.ouvert {
@@ -243,8 +232,6 @@ a:hover {
     .profil {
         flex-direction: column;
         padding: 1.5rem 0;
-        /* align-items: center; */
-        /* justify-content: space-evenly; */
     }
 
     .noms {
@@ -260,7 +247,6 @@ a:hover {
         flex-direction: column;
         gap: 1.5rem;
         align-items: center;
-        /* justify-content: space-evenly; */
     }
 
     a {

@@ -144,8 +144,7 @@ const routes = [
       },
     ],
   },
-  // si l'url ne marche pas, redirige vers la landing page
-  // { path: '/:pathMatch(.*)*', redirect: '/' }
+  // si l'url ne marche pas, redirige vers une page d'erreur
   {
     path: "/:pathMatch(.*)*",
     name: "Erreur404",

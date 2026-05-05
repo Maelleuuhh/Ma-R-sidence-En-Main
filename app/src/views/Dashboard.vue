@@ -3,20 +3,20 @@ import BarreDashboard from '../components/BarreDashboard.vue';
 </script>
 
 <template>
-    <div class="dashboard">
-        <BarreDashboard />
-        <div class="droite">
-            <router-view />
-        </div>
+  <div class="dashboard">
+    <BarreDashboard />
+    <div class="droite">
+      <router-view />
     </div>
+  </div>
 </template>
 
 <style scoped>
 .bouton {
   display: flex;
-  justify-content: flex-end; 
+  justify-content: flex-end;
   width: 100%;
-  padding: 0 1rem 1rem 0; 
+  padding: 0 1rem 1rem 0;
   box-sizing: border-box;
 }
 

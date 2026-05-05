@@ -6,7 +6,7 @@
 
 <style scoped>
 .container-action {
-  display: flex; 
+  display: flex;
   justify-content: flex-end;
 }
 
