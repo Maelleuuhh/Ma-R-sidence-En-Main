@@ -1,0 +1,33 @@
+@import "./font.css";
+
+.font-alatsi {
+    font-family: "Alatsi", sans-serif;
+}
+
+.font-serif {
+    font-family: "DMSerifDisplay", serif;
+}
+
+.font-seasons {
+    font-family: "TheSeasons", serif;
+}
+
+.marronc {
+  color: #6775d1;
+}
+
+.marronf {
+  color: #48559b;
+}
+
+.blanc {
+    color: #ffff;
+}
+
+.centre {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}

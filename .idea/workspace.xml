@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="be8d5a1f-6da0-4f08-95a8-48b725d60b33" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/composer.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/database/DataQuery.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/middleware/Error.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/middleware/Json.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/middleware/Security.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/models/Cookie.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/models/Request.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/models/User.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/services/App.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/services/Auth.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/core/services/Router.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/public/.htaccess" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/public/index.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/.vscode/extensions.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/public/favicon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/public/icons.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/App.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/css/base.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/css/font.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/css/typography.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/android-chrome-192x192.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/android-chrome-512x512.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/apple-touch-icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/favicon-16x16.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/favicon-32x32.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/favicon-96x96.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/favicon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/favicon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/site.webmanifest" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/web-app-manifest-192x192.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/favicon/web-app-manifest-512x512.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/fonts/Alatsi-Regular.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/fonts/DMSerifDisplay-Regular.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/fonts/TheSeasonsRegular.ttf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/images/devis/cdc.pdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/landing_page/artisan.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/landing_page/proprietaire.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/landing_page/resident.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/landing_page/syndic.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/assets/logo/logoMRM.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Acceuil.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Annonce1.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Annonces.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Annonces3.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/AppelOffre.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/AppelOffreArtisan.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/AppelOffreEnCours.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/AppelOffrePourListe.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/AppelOffreRecent.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Archives.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BarreDashboard.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonAjouterAnnonce.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonAjouterArchives.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonAjouterDevis.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonAjouterIncident.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonCopropriete.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonInscriptionProprietaireResident.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonMettreEnAppelOffre.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonPrioriserIncident.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonPrioriserIncidentAnnuler.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonPrioriserIncidentEtat copy.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonRole.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/BoutonSupprimer.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Devis.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/DevisVoter.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Erreur404.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/EtatsIncidentAnnule.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/EtatsIncidentEnCours.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/EtatsIncidentNonTraite.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/EtatsIncidentResolu.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Footer.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/HeaderLanding.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/IncidentPourListe.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Incidents.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/IncidentsEnCours.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/IncidentsNonTraite.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/IncidentsPrioritaires.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/InscriptionProprietaireResident.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/MainLanding.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/PageDashboard.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Profil.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/components/Voisins.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/mock.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/router/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/store.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/style.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/AjoutAnnonce.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/AjoutAppelOffre.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/AjoutArchive.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/AjoutCopro.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/AjoutDevis.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/AjoutIncident.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/Connexion.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/Dashboard.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/Inscription.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/views/LandingPage.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/vite.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/docFrontend.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/composer.phar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/EndPointManager.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/api/Api.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/Controller.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/PageBuilder.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/classic_pages/Home.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/connection_pages/LogIn.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/connection_pages/SignUp.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/dashboard_pages/Dashboard.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/controller/pages/dashboard_pages/DashboardTemplate.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/database/config/Database.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/core/database/Database.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/database/query/DataQuery.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/database/query/DataQueryBuilder.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/core/database/QueryBuilder.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/middleware/DataProtection.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/middleware/ErrorManager.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/middleware/SecurityManager.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/models/Request.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/routes/RouteManager.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/routes/checking/AccessManager.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/routes/checking/Router.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/routes/route_set/api_map.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/routes/route_set/route_map.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/init.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/autoload.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/autoload.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/ClassLoader.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/ClassLoader.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/LICENSE" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/LICENSE" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/autoload_classmap.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/autoload_classmap.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/autoload_namespaces.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/autoload_namespaces.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/autoload_psr4.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/autoload_psr4.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/autoload_real.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/autoload_real.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vendor/composer/autoload_static.php" beforeDir="false" afterPath="$PROJECT_DIR$/api/vendor/composer/autoload_static.php" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="Dev-backend" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitLabMergeRequestsSettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "first": "https://gitlab.sjeannin.com/2026/10/ma-residence-en-main",
+    "second": "4154208b-9206-4a29-a9e9-34c020957609"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 2
+}]]></component>
+  <component name="ProjectId" id="3DE7iHSOWL4MhLR5qwueppgROiY" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "Dev-backend",
+    "kotlin-language-version-configured": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.28238.7" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="be8d5a1f-6da0-4f08-95a8-48b725d60b33" name="Changes" comment="" />
+      <created>1777835502261</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1777835502261</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.php" />
+  </component>
+</project>
