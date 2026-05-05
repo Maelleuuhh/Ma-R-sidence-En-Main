@@ -1,7 +1,8 @@
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { etat, recupererDevis } from '../store.js'
-console.log(etat.value.role)
+import { API_BASE_URL, etat, recupererDevis, envoyerVoteDevis } from '../store.js';
+import EtatRefuseDevis from '../components/EtatRefuseDevis.vue';
+import BoutonFinAppelOffre from '../components/BoutonFinAppelOffre.vue';
 
 const appelsDOffres = ref([]);
 onMounted(async () => {
@@ -21,9 +22,27 @@ const classerDevis = (listeDevis) => {
     return [...listeDevis].sort((a, b) => b.votes - a.votes);
 };
 
-const gererVote = (idAppelOffre) => {
-    console.log("Le proprietaire a voté !")
-    // après faudra faire le lien avec l'api
+const gererVote = async (appel) => {
+    // On récupère l'ID du devis sélectionné par le bouton radio
+    const idDevisSelected = appel.choixProprio;
+
+    if (!idDevisSelected) {
+        alert("Veuillez d'abord sélectionner un devis !");
+        return;
+    }
+
+    console.log("Le proprietaire vote pour le devis n° :", idDevisSelected);
+
+    // On appelle notre nouvelle fonction du store
+    const succes = await envoyerVoteDevis(idDevisSelected);
+
+    if (succes) {
+        console.log("Votre vote a bien été pris en compte !");
+        // On recharge la liste des devis depuis la BDD pour mettre à jour l'affichage
+        appelsDOffres.value = await recupererDevis();
+    } else {
+        console.log("Une erreur est survenue lors du vote.");
+    }
 };
 
 </script>
@@ -36,12 +55,17 @@ const gererVote = (idAppelOffre) => {
     </div>
 
     <div v-else class="liste-appel-d-offres">
-        <div v-for="appel in appelsDOffres" :key="appel.id" class="appel-d-offres blanc">
+        <div v-for="appel in appelsDOffres" :key="appel.id_appel_offre" class="appel-d-offres blanc">
             <div class="haut">
-                <h2 class="font-seasons">{{ appel.titre }}</h2>
+                <div class="titre-action">
+                    <h2 class="font-seasons">{{ appel.titre_appel_offre }}</h2>
+                    <BoutonFinAppelOffre v-if="etat.role === 'syndic'" :idIncident="appel.id_appel_offre"
+                        :idDevis="classerDevis(appel.devis)[0]?.id_devis" />
+                </div>
                 <div class="voir-devis">
-                    <a v-for="(devis, index) in appel.devis" :key="devis.id" :href="devis.fichier" target="_blank"
-                        class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{ devis.nom }})</a>
+                    <a v-for="(devis, index) in appel.devis" :key="devis.id_devis" :href="API_BASE_URL + devis.fichier"
+                        target="_blank" class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{
+                        devis.nom_entreprise }})</a>
                 </div>
                 <div class="haut-footer">
                     <p class="font-serif">Date de mise en ligne : {{ appel.date_mise_en_ligne }}</p>
@@ -49,20 +73,19 @@ const gererVote = (idAppelOffre) => {
                 </div>
             </div>
             <div class="bas">
-                <form v-if="etat.role === 'proprio'" class="vote-devis" @submit.prevent="gererVote">
+                <form v-if="(etat.role === 'proprio') && !appel.a_vote" class="vote-devis"
+                    @submit.prevent="gererVote(appel)">
                     <h3 class="font-seasons marronf centre">Choisir un devis</h3>
-
                     <div class="vote">
                         <div class="groupe-deviss">
-                            <div class="groupe-devis" v-for="devis in appel.devis" :key="devis.id">
+                            <div class="groupe-devis" v-for="devis in appel.devis" :key="devis.id_devis">
                                 <label class="radio-item font-serif marronf">
-                                    <input type="radio" :name="'vote-' + appel.id" :value="devis.id"
+                                    <input type="radio" :name="'vote-' + appel.id_appel_offre" :value="devis.id_devis"
                                         v-model="appel.choixProprio" />
-                                    {{ devis.titre_devis }} proposé par {{ devis.nom }}
+                                    {{ devis.titre_devis }} proposé par {{ devis.nom_entreprise }}
                                 </label>
                             </div>
                         </div>
-
                         <button type="submit" class="accepter-devis font-seasons">Accepter ce devis</button>
                     </div>
                 </form>
@@ -70,10 +93,12 @@ const gererVote = (idAppelOffre) => {
                 <div v-else-if="etat.role === 'syndic'" class="vue-syndic marronc">
                     <h3 class="font-seasons marronf centre">Classement des votes</h3>
                     <div class="classement">
-                        <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id">
+                        <div class="classement-devis" v-for="(devis, index) in classerDevis(appel.devis)"
+                            :key="devis.id_devis">
                             <div class="infos-devis">
                                 <p class="marronf">{{ devis.titre_devis }} <span class="entreprise marronc">par {{
-                                    devis.nom }}</span></p>
+                                    devis.nom_entreprise }}</span></p>
+                                <EtatRefuseDevis v-if="index > 0" />
                                 <p class="nb-vote blanc">{{ devis.votes }} vote<span v-if="devis.votes > 1">s</span></p>
                             </div>
                         </div>
@@ -87,6 +112,14 @@ const gererVote = (idAppelOffre) => {
 <style scoped>
 .chargement {
     font-size: 1.5rem;
+}
+
+.titre-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
 }
 
 h1 {
@@ -109,7 +142,7 @@ h2 {
 
 .appel-d-offres {
     padding: 1.5rem 0 2.5rem 0;
-    /* border-bottom: #996633 2px dashed; */
+    /* border-bottom: #48559b 2px dashed; */
 }
 
 .haut {
@@ -119,7 +152,7 @@ h2 {
     gap: 0.5rem;
     padding: 1rem;
     border-radius: 30px;
-    background-color: #D4B291;
+    background-color: #6775d1;
 }
 
 .haut-footer {
@@ -139,16 +172,14 @@ h2 {
 }
 
 .voir-devis a {
-    /* background-color: #996633; */
-    /* color: #fffbf3; */
     padding: 0.5rem;
     border-radius: 20px;
     text-decoration: none;
 }
 
 .voir-devis a:hover {
-    background-color: #996633;
-    color: #fffbf3;
+    background-color: #48559b;
+    color: #ffff;
 }
 
 .bas {
@@ -174,8 +205,8 @@ form {
 }
 
 .accepter-devis {
-    background-color: #996633;
-    color: #fffbf3;
+    background-color: #48559b;
+    color: #ffff;
     border: none;
     padding: 0.5rem;
     border-radius: 20px;
@@ -186,7 +217,7 @@ form {
 }
 
 .accepter-devis:hover {
-    background-color: #D4B291;
+    background-color: #6775d1;
 }
 
 
@@ -201,15 +232,15 @@ form {
 .page-num,
 .nav-btn {
     background: white;
-    border: 1px solid #D4B291;
-    color: #D4B291;
+    border: 1px solid #6775d1;
+    color: #6775d1;
     padding: 8px 14px;
     border-radius: 8px;
     cursor: pointer;
 }
 
 .page-num.active {
-    background-color: #D4B291;
+    background-color: #6775d1;
     color: white;
     font-weight: bold;
 }
@@ -219,7 +250,7 @@ form {
 }
 
 .dots {
-    color: #D4B291;
+    color: #6775d1;
 }
 
 .classement {
@@ -228,13 +259,13 @@ form {
 }
 
 .classement-devis {
-    border-bottom: 1px solid #d4b291;
+    border-bottom: 1px solid #6775d1;
     /* padding: 0.5rem 0; */
 }
 
 .classement-devis:last-child,
 .liste-appel-d-offres:last-child {
-    border-bottom: #996633 1px solid;
+    border-bottom: #48559b 1px solid;
 }
 
 .infos-devis {
@@ -254,7 +285,7 @@ form {
 
 .nb-vote {
     font-weight: bold;
-    background-color: #996633;
+    background-color: #48559b;
     padding: 0.3rem 0.6rem;
     border-radius: 20px;
 }
@@ -318,7 +349,7 @@ form {
     .voir-devis a {
         width: 100%;
         background-color: rgba(153, 102, 51, 0.1);
-        border: 1px solid #996633;
+        border: 1px solid #48559b;
         box-sizing: border-box;
     }
 

@@ -7,6 +7,7 @@ use core\models\Cookie;
 use core\models\User;
 use core\middleware\Security;
 use core\middleware\Error;
+use DateTime;
 
 /**
  * Classe Auth — Gestion de l'authentification.
@@ -37,13 +38,23 @@ class Auth
         $this->user->setName($result['nom']);
         $this->user->setSurname($result['prenom']);
         $this->user->setEmail($result['email']);
-
-        // rôle
         $this->user->setRole($result['role']);
 
-        // copropriété (attention à la clé)
         if (isset($result['id_copropriete'])) {
-            $this->user->setCopro((int) $result['id_copropriete']);
+            $this->user->setCoproPrincipale((int) $result['id_copropriete'], $result['nom_copropriete']);
+        }
+
+        if ($result['role'] === 'syndic') {
+            $id_syndic = $this->db->getIdSyndicByIdUser($result['id']);
+            if (!$id_syndic) Error::reject(500, "Syndic introuvable");
+
+            $this->user->setSyndic((int) $id_syndic);
+
+            $copros = $this->db->getCoprosBySyndic($id_syndic);
+            if ($copros) {
+                $this->user->setCopros($copros);
+                $this->user->setCoproPrincipale($copros[0]['id_copropriete'], $copros[0]['nom_copropriete']);
+            }
         }
     }
 
@@ -63,21 +74,14 @@ class Auth
         $result  = $this->db->getSessionValidity($session);
 
         if (!$result || !is_array($result)) {
-            $this->user; // user vide
+            return $this->user; // user vide
         }
-
+        // var_dump($result);
+        // var_dump($this->user);
         $this->hydrate($result);
         return $this->user;
     }
 
-    /**
-     * Authentifie un utilisateur avec email et mot de passe.
-     * Crée un cookie de session et sauvegarde le token en BDD.
-     *
-     * @param string $email     Email de l'utilisateur.
-     * @param string $password  Mot de passe en clair.
-     * @return User  User hydraté si succès.
-     */
     /**
      * Authentifie un utilisateur avec email et mot de passe.
      * Crée un cookie de session et sauvegarde le token en BDD.
@@ -122,45 +126,104 @@ class Auth
      * @param string $password  Mot de passe en clair.
      * @return User  User créé.
      */
-    public function signup(string $email, string $password, string $role): User
+    public function signup(array $user, array $entreprise, array $syndic): int
     {
-        //  Clean
-        $email    = Security::sanitize($email, "email");
-        $password = Security::sanitize($password, "password");
-        $role     = Security::sanitize($role);
+        // ── 1. Extraction ──────────────────────────────────────────────
+        $email     = $user['email']     ?? '';
+        $password  = $user['mot_de_passe']  ?? '';
+        $role      = $user['role']      ?? '';
+        $nom       = $user['nom']       ?? '';
+        $prenom    = $user['prenom']    ?? '';
+        $telephone = $user['telephone'] ?? '';
+        $ddn       = $user['date_de_naissance'] ?? null;
 
-        //  Validation
-        $rolesValides = ["resident", "proprietaire", "conseil_syndical", "syndic", "entreprise"];
-        if (empty($email))    Error::reject(422, "Email manquant");
-        if (empty($password)) Error::reject(422, "Mot de passe manquant");
-        if (!in_array($role, $rolesValides)) Error::reject(422, "Rôle invalide");
+        // ── 2. Sanitize ────────────────────────────────────────────────
+        $email     = Security::sanitize($email, "email");
+        $password  = Security::sanitize($password, "password");
+        $role      = Security::sanitize($role);
+        $telephone = Security::sanitize($telephone, "telephone");
+        // ── 3. Validation ──────────────────────────────────────────────
+        $rolesValides = ["resident", "proprio", "conseil_syndical", "syndic", "entreprise"];
+
+        if (empty($email))                                  Error::reject(422, "Email manquant");
+        if (empty($password))                               Error::reject(422, "Mot de passe manquant");
+        if (!in_array($role, $rolesValides))                Error::reject(422, "Rôle invalide");
+        if (empty($ddn) || !$this->isValidDate($ddn))    Error::reject(422, "Date invalide");
+
         if (mb_strlen($password) < self::PASSWORD_LENGTH_LIMIT) {
             Error::reject(422, "Mot de passe trop court");
         }
+        if (!empty($this->db->getUserByEmail($email)))             Error::reject(409, "Email déjà utilisé");
+
+        if ($role === 'syndic') {
+            if (empty($syndic['nom_syndic']))                      Error::reject(422, "Nom du syndic manquant");
+        }
+        if ($role === 'entreprise') {
+            if (empty($entreprise['nom_entreprise']))              Error::reject(422, "Nom de l'entreprise manquant");
+        }
 
 
-        if ($this->db->getUserByEmail($email)) Error::reject(409, "Email déjà utilisé");
-
-
+        // ── 4. Hash  ──────────────────────────────────────────
         $password = Security::hashPassword($password);
+        // ── 5. Création user de base ──────────────────────────
+        $userId = $this->db->Create_User([
+            'email'             => $email,
+            'mot_de_passe'      => $password,
+            'nom'               => $nom,
+            'prenom'            => $prenom,
+            'telephone'         => $telephone,
+            'date_de_naissance' => $ddn,
+            'role'              => $role,
+        ]);
 
-        [$token, $expiration] = $this->user->getCookie()->setSession();
+        // ── 6. Création entité liée (userId dispo ici) ─────────────────
+        if ($role === 'syndic') {
+            $id_syndic = $this->db->Create_Syndic($userId, $syndic);
+            $this->user->setSyndic($id_syndic);
+        }
+        if ($role === 'entreprise') $this->db->Create_Entreprise($userId, $entreprise);
 
-        $this->db->createUser($email, $password);
-
-
+        // ── 7. Vérification post-insertion ────────────────────────────
         $result = $this->db->getUserByEmail($email);
         if (!$result) Error::reject(500, "Erreur lors de la création");
 
+        return (int) $userId;
+    }
 
-        $this->db->createUserRole($result['id'], $role);
+    public static function isValidDate(string $date, string $format = 'Y-m-d'): bool
+    {
+        $d = DateTime::createFromFormat($format, $date);
 
+        return $d && $d->format($format) === $date;
+    }
 
-        $this->db->setUserSession($result['id'], $token, $expiration);
+    public function uploadFichier(array $fichier, string $dossier): string
+    {
 
+        $extensionsAutorisees = [
+            'incidents' => ['jpg', 'jpeg', 'png', 'webp'],
+            'devis'    => ['pdf'],
+        ];
 
-        $this->hydrate($result);
+        if (!isset($extensionsAutorisees[$dossier])) {
+            Error::reject(400, "Dossier invalide");
+        }
 
-        return $this->user;
+        $ext = strtolower(pathinfo($fichier['name'], PATHINFO_EXTENSION));
+        if (!in_array($ext, $extensionsAutorisees[$dossier])) {
+            Error::reject(422, "Format non autorisé");
+        }
+
+        $nomFichier = uniqid() . '.' . $ext;
+
+        // chemin physique dans /public
+        $chemin = __DIR__ . "/../../public/{$dossier}/" . $nomFichier;
+
+        if (!move_uploaded_file($fichier['tmp_name'], $chemin)) {
+            Error::reject(500, "Erreur upload fichier");
+        }
+
+        // URL publique retournée
+        return "/{$dossier}/{$nomFichier}";
     }
 }

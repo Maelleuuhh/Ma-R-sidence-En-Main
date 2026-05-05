@@ -11,8 +11,8 @@
 }
 
 .btn-ajouter {
-  background-color: #963;
-  color: #fffbf3;
+  background-color: #48559b;
+  color: #ffff;
   border: none;
   border-radius: 25px;
   padding: 1%;

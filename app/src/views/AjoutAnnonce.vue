@@ -76,8 +76,8 @@ const ajouterAnnonce = () => {
 }
 
 button {
-    background-color: #D4B291;
-    color: #fffbf3;
+    background-color: #6775d1;
+    color: #ffff;
     border: none;
     padding: 4% 4%;
     border-radius: 20px;
@@ -106,7 +106,7 @@ h1 {
 }
 
 button:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 
 .svg {
@@ -128,7 +128,7 @@ button:hover {
 }
 
 .shape-fill {
-    fill: #D4B291;
+    fill: #6775d1;
 }
 
 input,
@@ -136,8 +136,8 @@ textarea {
     width: 100%;
     padding: 1%;
     border-radius: 10px;
-    border: 1px solid #D4B291;
-    color: #996633;
+    border: 1px solid #6775d1;
+    color: #002698;
 }
 
 textarea {

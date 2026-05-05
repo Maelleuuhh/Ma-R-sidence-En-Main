@@ -15,7 +15,7 @@ const basculerMenuMobile = () => {
     <header>
         <img src="../assets/logo/logoMRM.png" alt="Logo" class="logo" />
         <button class="burger-btn" @click="basculerMenuMobile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#996633" stroke-width="2" stroke-linecap="round"
+            <svg viewBox="0 0 24 24" fill="none" stroke="#002698" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -61,19 +61,19 @@ nav {
 
 nav a {
     text-decoration: none;
-    color: #996633;
+    color: #002698;
     margin: 0 1.25rem;
     /* justify-content: space-around; */
     font-size: 1.25em;
 }
 
 nav a:hover {
-    text-decoration: underline 1.3px #996633;
+    text-decoration: underline 1.3px #002698;
 }
 
 a.espace {
-    background-color: #996633;
-    color: #fffbf3;
+    background-color: #002698;
+    color: #ffff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -113,7 +113,7 @@ a.espace.ouvert {
     top: 2.8rem;
     right: 0;
     left: 0;
-    background-color: #996633;
+    background-color: #002698;
     padding: 0.6rem 0;
     display: flex;
     flex-direction: column;
@@ -123,7 +123,7 @@ a.espace.ouvert {
 }
 
 .rect a {
-    color: #fffbf3;
+    color: #ffff;
     padding: 4% 1%;
     text-decoration: none;
     width: 80%;
@@ -135,15 +135,15 @@ a.espace.ouvert {
 }
 
 .rect a:hover {
-    text-decoration: underline 1.5px #fffbf3;
-    color: #fffbf3;
+    text-decoration: underline 1.5px #ffff;
+    color: #ffff;
     transition: all 0.2s ease;
 }
 
 .separateur {
     width: 67%;
     height: 1px;
-    background-color: #fffbf3;
+    background-color: #ffff;
     margin: 5px auto;
 }
 
@@ -213,7 +213,7 @@ a.espace.ouvert {
         top: 100%;
         left: 0;
         width: 100%;
-        background-color: #fffbf3;
+        background-color: #ffff;
         flex-direction: column;
         padding: 1.5rem 0;
         z-index: 99;
@@ -226,7 +226,7 @@ a.espace.ouvert {
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: #fffbf330;
+        background-color: #ffff30;
         backdrop-filter: blur(4px);
         flex-direction: column;
         padding: 1.5rem 0;

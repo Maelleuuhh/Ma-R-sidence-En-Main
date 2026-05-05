@@ -13,7 +13,7 @@ export default defineConfig({
     '/api': {
         target: 'http://localhost/MRM/api/public',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^/api/, ''),
+        rewrite: (path) => path.replace(/^\/api/, ''),
         cookieDomainRewrite: {
             "localhost": "localhost" // réécrit le domaine du cookie
         },

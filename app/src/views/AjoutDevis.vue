@@ -1,14 +1,53 @@
 <script setup>
+import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { ajouterDevis } from '../store.js';
+
 const route = useRoute();
 const router = useRouter();
-const idAppelConcerne = route.params.appel;
+const idAppelConcerne = route.params.id;
+
+const titre_devis = ref('');
+const description_devis = ref('');
+const nomFichierSelectionne = ref('');
+const fichier_devis = ref(null);
 
 const annuler = () => {
   router.back();
 };
 
-// à ecrire envoieDevis
+const gererFichier = (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    fichier_devis.value = file;
+    nomFichierSelectionne.value = file.name;
+  }
+};
+
+const envoieDevis = async () => {
+  if (!titre_devis.value || !fichier_devis.value) {
+    alert("Le titre et le fichier PDF sont obligatoires.");
+    return;
+  }
+
+  // on utilise FormData pour envoyer un fichier
+  const infosDevis = new FormData();
+  infosDevis.append('id_appel_offre', idAppelConcerne);
+  infosDevis.append('id_devis',idAppelConcerne);
+  infosDevis.append('titre_devis', titre_devis.value);
+  infosDevis.append('message', description_devis.value);
+  infosDevis.append('devis', fichier_devis.value);
+
+  const reponse = await ajouterDevis(infosDevis);
+
+  if (reponse.succes) {
+    alert("Votre devis a bien été envoyé !");
+    router.push('/dashboard/appels-offres');
+  } else {
+    alert("Erreur : " + reponse.message);
+  }
+};
+
 </script>
 
 <template>
@@ -30,7 +69,9 @@ const annuler = () => {
         <div class="input-group">
           <label>Pdf de votre devis</label>
           <label for="file-upload" class="drop-zone">
-            <span class="drop-zone-text font-seasons">Glissez le pdf ici ou cliquez</span>
+            <span class="drop-zone-text font-seasons">
+              {{ nomFichierSelectionne || "Glissez le pdf ici ou cliquez" }}
+            </span>
             <input type="file" id="file-upload" @change="gererFichier" accept=".pdf" />
           </label>
         </div>
@@ -59,13 +100,13 @@ const annuler = () => {
 .drop-zone {
   width: 100%;
   height: 100px;
-  border: 2px dashed #D4B291;
+  border: 2px dashed #6775d1;
   border-radius: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background-color: #fffbf3;
+  background-color: #ffff;
   transition: background ease;
   margin-top: 5px;
 }
@@ -75,7 +116,7 @@ const annuler = () => {
 }
 
 .drop-zone-text {
-  color: #996633;
+  color: #002698;
   font-size: 0.9rem;
 }
 
@@ -92,8 +133,8 @@ input[type="file"] {
 }
 
 button {
-  background-color: #D4B291;
-  color: #fffbf3;
+  background-color: #6775d1;
+  color: #ffff;
   border: none;
   padding: 4% 4%;
   border-radius: 20px;
@@ -122,7 +163,7 @@ h1 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 .svg {
@@ -144,7 +185,7 @@ button:hover {
 }
 
 .shape-fill {
-  fill: #D4B291;
+  fill: #6775d1;
 }
 
 input,
@@ -152,8 +193,8 @@ textarea {
   width: 100%;
   padding: 1%;
   border-radius: 10px;
-  border: 1px solid #D4B291;
-  color: #996633;
+  border: 1px solid #6775d1;
+  color: #002698;
 }
 
 textarea {
@@ -163,7 +204,7 @@ textarea {
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: 5px solid #996633;
+  border-color: 5px solid #002698;
 }
 
 form {

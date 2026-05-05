@@ -1,12 +1,14 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { creerArchive } from '../store.js';
 
 const router = useRouter();
 
 const titre_archive = ref('');
 const url_fichier = ref(null);
 const nomFichierSelectionne = ref('');
+const messageErreur = ref('');
 
 const gererFichier = (event) => {
     const file = event.target.files[0];
@@ -16,14 +18,25 @@ const gererFichier = (event) => {
     }
 };
 
-const ajouterArchive = () => {
-    // après api
-    console.log("Envoi de l'archive :", {
-        titre: titre_archive.value,
-        url_fichier: nomFichierSelectionne.value
-    });
-    // redirection après envoie
-    router.push('/archives');
+const ajouterArchive = async () => {
+    messageErreur.value = '';
+
+    if (!url_fichier.value) {
+        messageErreur.value = "Veuillez sélectionner un fichier PDF.";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('titre_archive', titre_archive.value.trim());
+    formData.append('fichier', url_fichier.value);
+
+    const res = await creerArchive(formData);
+
+    if (res.succes) {
+        router.push('/archives');
+    } else {
+        messageErreur.value = res.message;
+    }
 };
 
 const annuler = () => {
@@ -42,7 +55,7 @@ const annuler = () => {
                 </h1>
                 <div class="input-group">
                     <label>Titre de l'archive</label>
-                    <input v-model="titre_archive" type="text" />
+                    <input v-model="titre_archive" type="text" required />
                 </div>
                 <div class="input-group">
                     <label></label>
@@ -50,10 +63,12 @@ const annuler = () => {
                         <span class="drop-zone-text font-seasons">
                             {{ nomFichierSelectionne ? nomFichierSelectionne : 'Glissez un fichier ici ou cliquez' }}
                         </span>
-                        <input type="file" id="file-upload" @change="gererFichier" accept=".pdf" />
+                        <input type="file" id="file-upload" @change="gererFichier" accept=".pdf" required />
                     </label>
                 </div>
-
+                <div v-if="messageErreur" class="alerte-erreur font-serif centre">
+                    {{ messageErreur }}
+                </div>
                 <button type="submit" class="font-seasons">Valider</button>
                 <button @click="annuler" type="button" class="font-seasons">Annuler</button>
             </form>
@@ -78,13 +93,13 @@ const annuler = () => {
 .drop-zone {
     width: 100%;
     height: 100px;
-    border: 2px dashed #D4B291;
+    border: 2px dashed #6775d1;
     border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    background-color: #fffbf3;
+    background-color: #ffff;
     transition: background ease;
     margin-top: 5px;
 }
@@ -94,7 +109,7 @@ const annuler = () => {
 }
 
 .drop-zone-text {
-    color: #996633;
+    color: #002698;
     font-size: 0.9rem;
 }
 
@@ -111,8 +126,8 @@ input[type="file"] {
 }
 
 button {
-    background-color: #D4B291;
-    color: #fffbf3;
+    background-color: #6775d1;
+    color: #ffff;
     border: none;
     padding: 4% 4%;
     border-radius: 20px;
@@ -141,7 +156,7 @@ h1 {
 }
 
 button:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 
 .svg {
@@ -163,14 +178,25 @@ button:hover {
 }
 
 .shape-fill {
-    fill: #D4B291;
+    fill: #6775d1;
 }
 
 input {
     width: 100%;
     padding: 1%;
     border-radius: 10px;
-    border: 1px solid #D4B291;
+    border: 1px solid #6775d1;
+}
+
+.alerte-erreur {
+    background-color: #ffdddd;
+    color: #cc0000;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    border: 1px solid #ffaaaa;
+    text-align: left;
 }
 
 form {

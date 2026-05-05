@@ -1,35 +1,45 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
+import BoutonAjouterCopro from '../components/BoutonAjouterCopropriete.vue';
 import { etat, changerCoproActive } from '../store.js';
 
 const menuOuvert = ref(false);
 
 // La liste copropriétés
-const coproprietes = ref(etat.value.mesCopros);
+const coproprietes = computed(() => etat.value.user?.mesCopros || []);
+const plusieursCopros = computed(() => coproprietes.value.length > 1);
+const basculerMenu = () => {
+  menuOuvert.value = !menuOuvert.value;
+};
 
-const changerCopro = (copro) => {
-  changerCoproActive(copro);
+const changerCopro = async (copro) => {
+  // On formate en [id, "nom"]
+  const formatTableau = [copro.id_copropriete, copro.nom_copropriete];
+  await changerCoproActive(formatTableau);
   menuOuvert.value = false;
 };
 </script>
 
 <template>
   <div class="selection-copro">
-    <button @click="menuOuvert = !menuOuvert" class="btn-principal font-seasons blanc">
-      {{ etat.coproActive.nom }}
+    <button @click="basculerMenu" class="btn-principal font-seasons blanc">
+      <!-- S'il y a 0 copro, on l'affiche clairement -->
+      {{ etat.user?.coproActive?.[1] || (coproprietes.length === 0 ? 'Aucune copropriété' : 'Chargement...') }}
       <span :class="['fleche', { 'ouvert': menuOuvert }]">▼</span>
     </button>
 
     <transition name="slide-fade">
       <div v-if="menuOuvert" class="dropdown-menu">
-        <button v-for="copro in coproprietes.filter(c => c.id !== etat.coproActive.id)" :key="copro.id"
-          @click="changerCopro(copro)" class="btn-secondaire font-serif">
-          {{ copro.nom }}
+        <!-- index 0 correspond à l'id_copropriete -->
+        <button v-for="copro in coproprietes.filter(c => c.id_copropriete !== etat.user?.coproActive?.[0])"
+          :key="copro.id_copropriete" @click="changerCopro(copro)" class="btn-secondaire font-serif">
+          {{ copro?.nom_copropriete }}
         </button>
+
+        <BoutonAjouterCopro @click="menuOuvert = false" />
       </div>
     </transition>
   </div>
-
 </template>
 
 <style scoped>
@@ -42,16 +52,20 @@ const changerCopro = (copro) => {
 }
 
 .btn-principal {
-  background-color: #D4B291;
+  background-color: #6775d1;
   padding: 0.8rem 1.5rem;
   border-radius: 15px;
-  border: 1px solid #fffbf3;
+  border: 1px solid #ffff;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
   justify-content: space-between;
+}
+
+.curseur-auto {
+  cursor: default !important;
 }
 
 .fleche {
@@ -69,10 +83,11 @@ const changerCopro = (copro) => {
   left: 0;
   width: 100%;
   background-color: white;
-  border: 1px solid #D4B291;
+  border: 1px solid #6775d1;
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding-bottom: 0;
 }
 
 .btn-secondaire {
@@ -80,7 +95,7 @@ const changerCopro = (copro) => {
   padding: 0.8rem;
   background: none;
   border: none;
-  color: #996633;
+  color: #48559b;
   text-align: left;
   cursor: pointer;
   transition: background 0.2s;

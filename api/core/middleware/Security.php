@@ -3,6 +3,7 @@
 namespace core\middleware;
 
 use core\middleware\Error;
+use DateTime;
 
 class Security
 {
@@ -24,6 +25,9 @@ class Security
 
             case "password":
                 return $value;
+
+            case "telephone":
+                return preg_replace("/[^0-9]/", "", $value);
 
             default:
                 return htmlspecialchars(

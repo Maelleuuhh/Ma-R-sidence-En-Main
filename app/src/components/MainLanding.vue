@@ -95,11 +95,11 @@
 }
 
 .shape-fill {
-    fill: #D4B291;
+    fill: #6775d1;
 }
 
 .section-centrale {
-    background-color: #d4b291;
+    background-color: #6775d1;
     margin: 0;
     width: 100%;
     padding-top: 100px;

@@ -58,8 +58,8 @@ const changerRole = (nouveauRole) => {
 
 .btn-principal {
   background-color: #fdfbf7;
-  color: #963;
-  border: 1px solid #D4B291;
+  color: #48559b;
+  border: 1px solid #6775d1;
   padding: 0.6rem 1.2rem;
   border-radius: 12px;
   cursor: pointer;
@@ -99,7 +99,7 @@ const changerRole = (nouveauRole) => {
   right: 0;
   width: 100%;
   background-color: white;
-  border: 1px solid #D4B291;
+  border: 1px solid #6775d1;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -110,7 +110,7 @@ const changerRole = (nouveauRole) => {
   padding: 0.8rem;
   background: none;
   border: none;
-  color: #963;
+  color: #48559b;
   cursor: pointer;
   text-align: left;
   transition: background 0.2s;

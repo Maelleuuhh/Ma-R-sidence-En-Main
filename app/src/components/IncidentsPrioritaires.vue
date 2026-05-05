@@ -7,7 +7,7 @@ const prioritaires = ref([]);
 onMounted(async () => {
     prioritaires.value = await recupererIncidentsPrioritaires();
 });
-
+ 
 const obtenirRang = (index) => {
     const noms = ["Premier", "Deuxième", "Troisième"];
     return noms[index] || "Incident";
@@ -41,11 +41,11 @@ button {
   width: fit-content;
   background: none;
   border: none;
-  color:#fffbf3;
+  color:#ffff;
   cursor: pointer;
   font-size: 1.2rem;
   margin-top: auto;
-  background-color: #996633;
+  background-color:#48559b;
   border-radius: 15px;
   padding: 0.5rem;
   align-self: center;
@@ -59,23 +59,27 @@ button:hover {
 .carre-marronc {
   display: flex;
   flex-direction: column;
-  width: 35rem;
+  width: 30rem;
   min-height: 18rem;
   height: auto;
-  background-color: #D4B291; 
+  background-color: #6775d1; 
   border-radius: 30px;
   margin: 4% 0% 0% 0%;
-  padding: 1rem;
-}
-
-.item-incident {
-  margin-bottom: 1rem;
+  padding: 1.5rem;
+  box-sizing: border-box;
 }
 
 h1 {
     font-weight: normal;
     font-size: 1.9rem;
     margin-bottom: 0.5rem;
+    text-align: center;
+    width: 100%;
+}
+
+.item-incident {
+  margin-bottom: 1rem;
+  width: 100%;
 }
 
 h2 {

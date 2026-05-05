@@ -22,9 +22,9 @@ onMounted(async () => {
     <div class="page-container">
         <h1 class="marronf font-seasons">Dernière annonce :</h1>
         <div v-if="derniereAnnonce" class="carre-marronc">
-            <h2 class="font-serif centre titre-fin blanc">{{ derniereAnnonce.titre }}</h2>
+            <h2 class="font-serif centre titre-fin blanc">{{ derniereAnnonce.titre_annonce }}</h2>
             <h3 class="centre font-serif message-annonce blanc">
-                {{ derniereAnnonce.message }}
+                {{ derniereAnnonce.message_annonce }}
             </h3>
         </div>
         <div v-else class="carre-marronc">
@@ -41,7 +41,7 @@ onMounted(async () => {
 .message-annonce {
   font-weight: normal;
   font-size: 1rem;
-  color: #fffbf3;
+  color: #ffff;
   text-align: center;
   margin-top: 0.5rem;
   display: -webkit-box;
@@ -54,11 +54,11 @@ onMounted(async () => {
 button {
   background: none; 
   border: none;
-  color:#fffbf3;
+  color:#ffff;
   cursor: pointer;
   font-size: 1.2rem;
   margin-top: 8%;
-  background-color: #996633;
+  background-color: #48559b;
   border-radius: 15px;
   padding: 2%;
 }
@@ -75,7 +75,7 @@ button:hover {
   align-items: center;
   width: 17rem;
   height: 9rem;
-  background-color: #D4B291; 
+  background-color: #6775d1; 
   border-radius: 30px;
   margin: 4% 0% 0% 0%;
   padding: 1rem;

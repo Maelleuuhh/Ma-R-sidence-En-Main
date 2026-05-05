@@ -28,15 +28,15 @@ onMounted(async () => {
   width: 90%;
   max-width: 17rem;
   min-height: 9rem;
-  background-color: #D4B291; 
+  background-color: #6775d1; 
   border-radius: 30px;
-  margin: 1rem auto;
+  margin: 1rem 0;
   padding: 1rem;
   box-sizing: border-box;
 }
 
 .carre-marronc:hover {
-    background-color : #963; 
+    background-color : #48559b; 
     transition: 0.3s ease-in-out;
 }
 

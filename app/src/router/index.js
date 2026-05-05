@@ -65,12 +65,6 @@ const routes = [
         component: () => import("../components/AppelOffre.vue"),
         meta: { rolesAutorises: ["entreprise", "syndic", "proprio"] },
       },
-      // {
-      //     path : 'votes',
-      //     name : 'Votes',
-      //     component : () => import('../components/Votes.vue'),
-      //     meta : { rolesAutorises: ['resident', 'syndic', 'proprio'] }
-      // },
       {
         path: "voisins",
         name: "Voisins",
@@ -96,13 +90,14 @@ const routes = [
         name: "Archives",
         component: () => import("../components/Archives.vue"),
         meta: {
-          rolesAutorises: ["syndic","proprio","resident"],
+          rolesAutorises: ["syndic", "proprio", "resident"],
         },
       },
       {
         path: "ajout-utilisateur",
         name: "AjoutUtilisateur",
-        component: () => import("../components/InscriptionProprietaireResident.vue"),
+        component: () =>
+          import("../components/InscriptionProprietaireResident.vue"),
         meta: {
           rolesAutorises: ["syndic"],
         },
@@ -184,8 +179,10 @@ router.beforeEach((to, from, next) => {
     to.meta.rolesAutorises &&
     !to.meta.rolesAutorises.includes(roleUtilisateur)
   ) {
-    // alert("Vous n'avez pas la permission d'accéder à cette page.");
-    return next({ name:"Accueil"});
+    if (to.name === "Accueil") {
+      return next({ name: "LandingPage" });
+    }
+    return next({ name: "Accueil" });
   }
 
   next();

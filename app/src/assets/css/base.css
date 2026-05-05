@@ -8,19 +8,19 @@ html, body {
 }
 
 body {
-    background-color: #fffbf3;
+    background-color: #ffff;
 }
 
 ::selection {
-    background-color: #996633;
-    color: #fffbf3;
+    background-color: #48559b;
+    color: #ffff;
 }
 
 
 * {
   /* scrollbar-width:thin; */
-  scrollbar-color: #996633 #fffbf3;
-  accent-color: #996633;
+  scrollbar-color: #48559b #ffff;
+  accent-color: #48559b;
 }
 
 *::-webkit-scrollbar {
@@ -28,10 +28,10 @@ body {
 }
 
 *::-webkit-scrollbar-track {
-  background: #fffbf3;
+  background:#ffff;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #996633;
+  background-color: #48559b;
   border-radius: 20px;
 }

@@ -32,8 +32,8 @@ p {
 }
 
 .retour-dashboard {
-    background-color: #D4B291;
-    color: #fffbf3;
+    background-color: #6775d1;
+    color: #ffff;
     border: none;
     padding: 0.8rem 1.5rem;
     border-radius: 20px;
@@ -45,6 +45,6 @@ p {
 }
 
 .retour-dashboard:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 </style>

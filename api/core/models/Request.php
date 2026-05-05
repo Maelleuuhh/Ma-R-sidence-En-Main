@@ -5,6 +5,7 @@ namespace core\models;
 // Uses
 use core\middleware\Security;
 use core\middleware\Json;
+
 /**
  * Récupération des données de la requête.
  * Objectif : simplifier l'accès aux informations essentielles,
@@ -24,7 +25,7 @@ class Request
      */
     public function __construct()
     {
-        $this->port =$_SERVER["REMOTE_PORT"] ?? "";
+        $this->port = $_SERVER["REMOTE_PORT"] ?? "";
         $this->method = $_SERVER["REQUEST_METHOD"] ?? "";
         $this->protocol = Security::sanitize(
             isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on"
@@ -38,14 +39,15 @@ class Request
             $_SERVER["HTTP_ACCEPT_LANGUAGE"] ?? "fr",
         );
         $this->session = $_COOKIE["session"] ?? "";
-        // var_dump($this->session);
 
         $contentType = $_SERVER["CONTENT_TYPE"] ?? "";
-        if (str_contains($contentType, "application/json")) {
+        if (str_contains($contentType, "application/json")) { //decode le Json du body
             $raw = file_get_contents("php://input");
             if (!empty($raw)) {
                 $this->body = Json::decode($raw);
             }
+        } elseif (str_contains($contentType, "multipart/form-data")) {
+            $this->body = array_merge($_POST, $_FILES);
         }
     }
     /**
@@ -58,7 +60,7 @@ class Request
             return $this->{$info};
         }
 
-        die($info . " is not available in the request parameters.");
+        Error::reject(500, "$info is not available in the request parameters.");
     }
 
     public function getBody(): array

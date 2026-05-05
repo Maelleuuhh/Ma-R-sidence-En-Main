@@ -15,13 +15,13 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </script>
 
 <template>
-    <div>
-        <h1 class="marronf font-seasons">Bonjour {{ prenomUtilisateur }} !</h1>
+    <div class="fond">
+        <h1 class="marronf font-seasons">Bonjour {{ prenomUtilisateur }}</h1>
 
         <div>
             <template v-if="etat.role === 'resident'">
                 <div class="aligner">
-                    <IncidentsEnCours/>
+                    <IncidentsEnCours />
                     <IncidentsNonTraite />
                 </div>
                 <Annonces3 />
@@ -40,21 +40,21 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
                 <div class="aligner">
                     <IncidentsEnCours />
                     <IncidentsNonTraite />
-                    
+
                 </div>
                 <div class="aligner">
-                <Annonce1 />
-                <IncidentsPrioritaires />
+                    <Annonce1 />
+                    <IncidentsPrioritaires />
                 </div>
             </template>
 
             <template v-else-if="etat.role === 'entreprise'">
                 <div class="aligner">
-                    <AppelOffreEnCours/>
+                    <AppelOffreEnCours />
                 </div>
                 <AppelOffreArtisan />
             </template>
-            
+
             <div v-else class="marronf">
                 Chargement du profil... (Rôle actuel : {{ etat.role }})
             </div>
@@ -63,19 +63,52 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </template>
 
 <style scoped>
+
+.fond {
+    background-image: url("../assets/images/paysage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    background-blend-mode: lighten;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenu-interne {
+    padding: 2rem; /* C'est ici qu'on gère l'espace pour le texte */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
 h1 {
     font-weight: normal;
     font-size: 2rem;
-    margin-bottom: 2rem; 
+    margin-bottom: 2rem;
 }
 
 .aligner {
     display: flex;
-    /* flex-wrap: wrap; */
-    gap: 1.5rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 2rem; 
+    align-items: stretch;
     justify-content: center;
     width: 100%;
-    margin-left: auto;
+    margin: 1rem 0;
+}
+
+.fond {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 @media (max-width: 768px) {

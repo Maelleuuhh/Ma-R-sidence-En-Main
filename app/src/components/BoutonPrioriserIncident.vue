@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps } from 'vue';
+// import { defineProps } from 'vue';
 
 defineProps({
   estPrioritaire: Boolean
@@ -21,8 +21,8 @@ defineProps({
 }
 
 .btn-ajouter {
-  background-color: #963;
-  color: #fffbf3;
+  background-color: #48559b;
+  color: #ffff;
   border: none;
   border-radius: 25px;
   padding: 4%;

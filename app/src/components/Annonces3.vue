@@ -20,9 +20,9 @@ const allerAuxAnnonces = () => {
 
     <div class="aligner">
       <div v-for="annonce in listeAnnonces" :key="annonce.id" class="carre-marronc">
-        <h2 class="font-serif centre titre-fin blanc">{{ annonce.titre }}</h2>
+        <h2 class="font-serif centre titre-fin blanc">{{ annonce.titre_annonce }}</h2>
         <h3 class="centre font-serif message-annonce blanc">
-          {{ annonce.message }}
+          {{ annonce.message_annonce }}
         </h3>
       </div>
 
@@ -65,6 +65,7 @@ h1 {
   width: 100%;
 }
 
+
 .carre-marronc {
   display: flex;
   flex-direction: column;
@@ -74,10 +75,11 @@ h1 {
   max-width: 17rem;
   min-height: 11rem;
   height: auto;
-  background-color: #D4B291;
+  background-color: #6775d1;
   border-radius: 30px;
   padding: 1.5rem;
   box-sizing: border-box;
+  margin: 1rem 0;
 }
 
 .message-annonce {
@@ -113,7 +115,7 @@ h3 {
 button {
   background: none;
   border: none;
-  color: #D4B291;
+  color: #6775d1;
   text-decoration: underline;
   cursor: pointer;
   font-size: 1.2rem;
@@ -122,7 +124,7 @@ button {
 }
 
 button:hover {
-  color: #963;
+  color: #48559b;
 }
 
 @media (max-width: 768px) {

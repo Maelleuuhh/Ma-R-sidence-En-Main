@@ -5,9 +5,9 @@ import { useRouter } from 'vue-router';
 
 const router = useRouter();
 
-const deconnexion = () => {
-    seDeconnecter();
-    router.push('/')
+const deconnexion = async () => {
+    await seDeconnecter();
+    router.push('/connexion');
 }
 
 const conversionDate = (dateBDD) => {
@@ -30,7 +30,7 @@ onMounted(async () => {
     <div class="bloc-profil">
         <h1 class="marronf font-seasons centre">Mon Profil</h1>
         <div v-if="!profil" class="carre-profil">
-            <h2 class="font-seasons blanc">Chargement de vos informations...</h2>
+            <h2 class="font-seasons blanc centre">Chargement de vos informations...</h2>
         </div>
         <div v-else class="carre-profil">
             <h2 class="font-seasons blanc"><strong>Nom :</strong> {{ profil.nom }}</h2>
@@ -57,7 +57,7 @@ onMounted(async () => {
                         {{ profil.partager_contact ? 'Oui' : 'Non' }}
                     </p>
                 </div>
-                <div v-if="etat.role==='syndic'" class="detail-role">
+                <div v-if="etat.role === 'syndic'" class="detail-role">
                     <p class="font-serif"><strong>Nom du Syndic :</strong> {{ profil.nom_syndic }}</p>
                     <!-- <p class="font-serif"><strong>Adresse :</strong> {{ profil.num_rue }} {{ profil.nom_rue }}</p> -->
                     <p class="font-serif"><strong>Ville :</strong> {{ profil.ville }}</p>
@@ -91,7 +91,7 @@ h1 {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start; */
-    background-color: #D4B291;
+    background-color: #6775d1;
     width: 80%;
     padding: 2rem;
     border-radius: 20px;
@@ -118,8 +118,8 @@ h1 {
 }
 
 .btn-deconnexion {
-    background-color: #D4B291;
-    color: #fffbf3;
+    background-color: #6775d1;
+    color: #ffff;
     border: none;
     padding: 0.8rem 1.5rem;
     border-radius: 20px;
@@ -131,6 +131,6 @@ h1 {
 }
 
 .btn-deconnexion:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 </style>

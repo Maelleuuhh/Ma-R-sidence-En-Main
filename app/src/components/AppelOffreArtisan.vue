@@ -25,18 +25,18 @@ const voirTout = () => {
         <h1 class="marronf font-seasons titre-droite">Appels d'offres correspondants :</h1>
 
         <div class="liste-appels">
-            <div v-for="appel in appelsOffres.slice(0, 2)" :key="appel.ID_appel_offre" class="carre-marronc">
+            <div v-for="appel in appelsOffres.slice(0, 2)" :key="appel.id_appel_offre" class="carre-marronc">
                 <div class="contenu-horizontal">
                     <div class="partie-photo">
                         <img :src="appel.url_photo === '' ? appel.url_photo : imageParDefaut" alt="Photo incident"
                             class="photo-appel" />
                     </div>
                     <div class="partie-texte centre">
-                        <h2 class="font-serif blanc">{{ appel.Titre_appel_offre }}</h2>
+                        <h2 class="font-serif blanc">{{ appel.titre_appel_offre }}</h2>
                         <p class="font-serif blanc description-tronquee">
-                            {{ appel.Description }}
+                            {{ appel.description }}
                         </p>
-                        <button class="bouton-devis font-serif" @click="allerAuDepotDevis(appel.ID_appel_offre)">
+                        <button class="bouton-devis font-serif" @click="allerAuDepotDevis(appel.id_appel_offre)">
                             Déposer un devis
                         </button>
                     </div>
@@ -75,7 +75,7 @@ const voirTout = () => {
     width: 100%;
     min-height: 15rem;
     height: auto;
-    background-color: #D4B291;
+    background-color: #6775d1;
     border-radius: 30px;
     padding: 1.5rem;
     box-sizing: border-box;
@@ -136,7 +136,7 @@ h2 {
 
 .bouton-devis {
     width: fit-content;
-    background-color: #963;
+    background-color: #48559b;
     color: white;
     border: none;
     padding: 0.5rem 0.5rem;
@@ -147,11 +147,11 @@ h2 {
 .bouton-voir-tout {
     background: none;
     border: none;
-    color: #fffbf3;
+    color: #ffff;
     cursor: pointer;
     font-size: 1.2rem;
     margin-top: 2rem;
-    background-color: #996633;
+    background-color: #48559b;
     border-radius: 15px;
     padding: 0.5rem 1rem;
 }
@@ -161,7 +161,7 @@ h2 {
 }
 
 .marronf {
-    color: #963;
+    color: #48559b;
 }
 
 .centre {

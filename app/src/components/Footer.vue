@@ -58,7 +58,7 @@
 #separation {
     width: 93%;
     height: 4px;
-    background-color: #e3b88c;
+    background-color: #2e5ff3;
     margin: 10px auto;
     border-radius: 2px;
 }

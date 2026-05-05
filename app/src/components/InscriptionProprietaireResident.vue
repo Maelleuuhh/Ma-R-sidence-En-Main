@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { etat } from '../store.js';
+import { etat, ajouterUtilisateur } from '../store.js';
 
 const router = useRouter();
 
@@ -25,13 +25,13 @@ const ajoutProprietaireResident = async () => {
     email: adresse_mail.value.trim(),
     telephone: telephone.value.trim(),
     date_de_naissance: date_de_naissance.value,
-    num_logement: appartement.value.trim(),
+    num_logement: appartement.value,
     id_copropriete: copro.value,
     mot_de_passe: mot_de_passe.value,
     role: profilSelectionne.value
   };
 
-  // On appelle la fonction du store à créer
+  // On appelle la fonction du store
   const succes = await ajouterUtilisateur(donneesNouveauUser);
 
   if (succes) {
@@ -87,8 +87,8 @@ const ajoutProprietaireResident = async () => {
           <label>Copropriété rattachée</label>
           <select v-model="copro" required>
             <option value="" disabled>Sélectionner une copropriété...</option>
-            <option v-for="c in etat.mesCopros" :key="c.id" :value="c.id">
-              {{ c.nom }}
+            <option v-for="c in etat.user.mesCopros" :key="c.id_copropriete" :value="c.id_copropriete">
+              {{ c.nom_copropriete }}
             </option>
           </select>
         </div>
@@ -128,8 +128,8 @@ const ajoutProprietaireResident = async () => {
 
 <style scoped>
 button {
-  background-color: #D4B291;
-  color: #fffbf3;
+  background-color: #6775d1;
+  color: #ffff;
   border: none;
   padding: 4% 4%;
   border-radius: 20px;
@@ -201,7 +201,7 @@ h3 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 
@@ -220,20 +220,20 @@ select {
   width: 100%;
   padding: 0.28rem;
   border-radius: 10px;
-  border: 1px solid #D4B291;
+  border: 1px solid #6775d1;
   box-sizing: border-box;
-  color: #996633;
+  color: #002698;
   font-weight: normal;
   font-family: inherit;
 }
 
 select option {
-  background-color: #fffbf3;
-  color: #996633;
+  background-color: #ffff;
+  color: #002698;
 }
 
 input::placeholder {
-  color: #9966338a;
+  color: #0026988a;
 }
 
 form {
