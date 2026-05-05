@@ -1,6 +1,6 @@
 <script setup>
 // import { defineProps } from 'vue';
-import { etat } from '../store.js';
+import { etat, API_BASE_URL } from '../store.js';
 import imageParDefaut from '../assets/landing_page/resident.png';
 import BoutonAjouterDevis from '../components/BoutonAjouterDevis.vue';
 
@@ -30,23 +30,23 @@ const formaterDate = (dateString) => {
 <template>
     <div class="carre-marronc">
         <div class="bloc-image">
-            <img :src="props.appel.url_photo === '' ? props.appel.url_photo : imageParDefaut" alt="Photo incident"
-          class="img-illustration" />
+            <img :src="props.appel.url_photo !== '' ? API_BASE_URL+props.appel.url_photo : imageParDefaut" alt="Photo incident"
+                class="img-illustration" />
         </div>
-        
+
         <div class="contenu-texte blanc">
             <div class="zone-bouton">
-                <BoutonAjouterDevis v-if="etat.role === 'entreprise'" :idAppel="props.appel.ID_appel_offre" />
+                <BoutonAjouterDevis v-if="etat.role === 'entreprise'" :idAppel="props.appel.id_appel_offre" />
             </div>
 
             <h1 class="font-seasons">{{ props.appel.titre_appel_offre }}</h1>
-            
+
             <p class="font-serif description-longue">
                 {{ props.appel.description }}
             </p>
-            
+
             <div class="infos-footer font-serif">
-                <h3>Secteur : {{ props.appel.secteur_activité_recherche }}</h3>
+                <h3>Secteur : {{ props.appel.nom_du_secteur }}</h3>
                 <h3>Mise en ligne : {{ formaterDate(props.appel.date_mise_en_ligne) }}</h3>
                 <h3>Expiration : {{ formaterDate(props.appel.date_expiration) }}</h3>
             </div>
@@ -56,40 +56,43 @@ const formaterDate = (dateString) => {
 
 <style scoped>
 .carre-marronc {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: stretch; /* Permet au cadre de s'étirer selon le texte */
-  width: 58rem;
-  /* On enlève height: 18rem pour que ça s'agrandisse */
-  min-height: 18rem; 
-  height: auto; 
-  background-color: #6775d1; 
-  border-radius: 30px;
-  margin: 2rem 0;
-  padding: 1.5rem;
-  box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+    /* Permet au cadre de s'étirer selon le texte */
+    width: 58rem;
+    /* On enlève height: 18rem pour que ça s'agrandisse */
+    min-height: 18rem;
+    height: auto;
+    background-color: #6775d1;
+    border-radius: 30px;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    box-sizing: border-box;
 }
 
 .bloc-image {
-  flex-shrink: 0;
-  display: flex;
-  align-items: flex-start; /* Image calée en haut */
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    /* Image calée en haut */
 }
 
 .img-illustration {
-  width: 16rem;
-  height: 16rem;
-  object-fit: cover;
-  border-radius: 15px;
+    width: 16rem;
+    height: 16rem;
+    object-fit: cover;
+    border-radius: 15px;
 }
 
 .contenu-texte {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  margin-left: 2rem;
-  flex: 1; /* Prend l'espace restant */
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-left: 2rem;
+    flex: 1;
+    /* Prend l'espace restant */
 }
 
 .zone-bouton {
@@ -107,11 +110,13 @@ h1 {
     font-size: 1.1rem;
     line-height: 1.5;
     margin-bottom: 2rem;
-    white-space: pre-wrap; /* Pour garder les retours à la ligne */
+    white-space: pre-wrap;
+    /* Pour garder les retours à la ligne */
 }
 
 .infos-footer {
-    margin-top: auto; /* Pousse les dates tout en bas du carré */
+    margin-top: auto;
+    /* Pousse les dates tout en bas du carré */
 }
 
 h3 {
@@ -133,6 +138,7 @@ h3 {
         flex-direction: column;
         align-items: center;
     }
+
     .contenu-texte {
         margin-left: 0;
         margin-top: 1rem;

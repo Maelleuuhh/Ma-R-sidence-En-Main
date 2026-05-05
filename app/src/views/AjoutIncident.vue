@@ -66,14 +66,14 @@ const gererIncident = async () => {
         </div>
         <div class="input-group">
           <label>Description</label>
-          <input v-model="description_incident" type="text" required />
+          <textarea v-model="description" rows="4" class="champ-texte font-serif" required></textarea>
         </div>
 
         <div class="input-group">
           <label>Photo de l'incident</label>
           <label for="file-upload" class="drop-zone">
             <span class="drop-zone-text font-seasons">{{ nomFichierSelectionne || "Glissez une photo ici ou cliquez"
-              }}</span>
+            }}</span>
             <input type="file" id="file-upload" @change="gererFichier" accept="image/*" />
           </label>
         </div>
@@ -190,11 +190,16 @@ button:hover {
   fill: #6775d1;
 }
 
-input {
+input,
+textarea {
   width: 100%;
   padding: 1%;
   border-radius: 10px;
   border: 1px solid #6775d1;
+}
+
+textarea {
+  resize: vertical;
 }
 
 form {

@@ -1,13 +1,15 @@
 import { ref } from "vue";
 import * as fausseBDD from "./mock.js";
 
-const API_BASE_URL = "/api";
+export const API_BASE_URL = "/api";
+// export const API_BASE_URL = "http://localhost:8000";
+//ou env si environement / Nom de domaine
 
 const requeteAPI = async (endpoint, options) => {
   const url = `${API_BASE_URL}/${endpoint}`;
 
   const headers = {
-    "Content-Type": "application/json",
+    // "Content-Type": "application/json",
     // à decommenter plus tard
     // Authorization: `Bearer ${etat.value.token}`,
     ...options.headers,
@@ -574,31 +576,18 @@ export const creerArchive = async (donneesFormData) => {
 };
 
 // Créer un Incident avec formData
-export const creerIncident = async (donneesFormData) => {
+export const creerIncident = async (formData) => {
   try {
-    etat.value.chargement = true;
+    // On ajoute le context dans le FormData
 
-    const data = await requeteAPI("dashboard/signaler_travaux", {
+    const response = await requeteAPI("dashboard/signaler_travaux", {
       method: "POST",
-      body: donneesFormData,
+      body: formData, // pas de JSON.stringify !
     });
 
-    if (data.succes) return { succes: true };
-    return {
-      succes: false,
-      num_erreur: data.num_erreur || "",
-      message:
-        data.messageErreur || "Erreur lors du signalement de l'incident.",
-    };
-  } catch (error) {
-    console.error("Erreur API creerIncident :", error);
-    return {
-      succes: false,
-      num_erreur: "500",
-      message: "Impossible de joindre le serveur.",
-    };
-  } finally {
-    etat.value.chargement = false;
+    return { succes: true };
+  } catch (err) {
+    return { succes: false, message: "Erreur lors du signalement." };
   }
 };
 
@@ -623,6 +612,46 @@ export const envoyerVoteDevis = async (idDevis) => {
     console.error("Erreur API lors du vote :", error);
     etat.value.messageErreur = "Impossible de joindre le serveur.";
     return false;
+  } finally {
+    etat.value.chargement = false;
+  }
+};
+
+export const resoudreIncident = async (idIncident,idDevis) => {
+  try {
+    const data = await requeteAPI("dashboard/resoudre_incident", {
+      method: "POST",
+      body: JSON.stringify({ id_appel_offre: idIncident,
+        id_devis: idDevis
+       }),
+    });
+    return data.succes === true;
+  } catch (error) {
+    console.error("Erreur API :", error);
+    return false;
+  }
+};
+
+export const ajouterDevis = async (formData) => {
+  try {
+    etat.value.chargement = true;
+
+    const data = await requeteAPI("dashboard/entreprise_deposer_devis", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (data.succes === true) {
+      return { succes: true };
+    } else {
+      return {
+        succes: false,
+        message: data.message || "Erreur lors de l'envoi du devis",
+      };
+    }
+  } catch (error) {
+    console.error("Erreur lors de l'envoi du devis:", error);
+    return { succes: false, message: "Impossible de se connecter au serveur" };
   } finally {
     etat.value.chargement = false;
   }

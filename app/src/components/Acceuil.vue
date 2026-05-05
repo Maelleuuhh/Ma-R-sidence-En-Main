@@ -74,7 +74,7 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
     min-height: 100vh;
     margin: 0;
     padding: 0;
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.9);
     background-blend-mode: lighten;
     display: flex;
     flex-direction: column;

@@ -196,4 +196,34 @@ class Auth
 
         return $d && $d->format($format) === $date;
     }
+
+    public function uploadFichier(array $fichier, string $dossier): string
+    {
+
+        $extensionsAutorisees = [
+            'incidents' => ['jpg', 'jpeg', 'png', 'webp'],
+            'devis'    => ['pdf'],
+        ];
+
+        if (!isset($extensionsAutorisees[$dossier])) {
+            Error::reject(400, "Dossier invalide");
+        }
+
+        $ext = strtolower(pathinfo($fichier['name'], PATHINFO_EXTENSION));
+        if (!in_array($ext, $extensionsAutorisees[$dossier])) {
+            Error::reject(422, "Format non autorisé");
+        }
+
+        $nomFichier = uniqid() . '.' . $ext;
+
+        // chemin physique dans /public
+        $chemin = __DIR__ . "/../../public/{$dossier}/" . $nomFichier;
+
+        if (!move_uploaded_file($fichier['tmp_name'], $chemin)) {
+            Error::reject(500, "Erreur upload fichier");
+        }
+
+        // URL publique retournée
+        return "/{$dossier}/{$nomFichier}";
+    }
 }

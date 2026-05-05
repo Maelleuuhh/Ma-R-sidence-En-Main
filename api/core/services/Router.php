@@ -28,33 +28,14 @@ class Router
      * ========================================= */
     public function get(array $context)
     {
-        $id    = $this->user->getId();
-        $role  = $this->user->getRole();
-        $copro = null; // ✅ On initialise à null par défaut
+        $ctx = $this->initContext();
 
-        // 1. On ne cherche la copropriété que si l'utilisateur est CONNECTÉ
-        if ($id) {
+        $id   = $ctx['id'];
+        $role = $ctx['role'];
+        $copro = $ctx['copro'];
 
-            // 2. Logique spécifique au SYNDIC (Changement de vue via le Header)
-            if ($role === 'syndic') {
-                $idCoproHeader = $_SERVER['HTTP_X_COPRO_ACTIVE'] ?? null;
-                if ($idCoproHeader && $this->user->getCopros()) {
-                    foreach ($this->user->getCopros() as $c) {
-                        if ($c['id_copropriete'] == $idCoproHeader) {
-                            $this->user->setCoproPrincipale($c['id_copropriete'], $c['nom_copropriete']);
-                            break;
-                        }
-                    }
-                }
-            }
-
-            // 3. Récupération SÉCURISÉE de la copropriété active (Pour TOUS les rôles)
-            $coproPrincipale = $this->user->getCoproPrincipale();
-
-            // On vérifie que c'est bien un tableau ET qu'il n'est pas vide avant de faire [0]
-            if (is_array($coproPrincipale) && isset($coproPrincipale[0])) {
-                $copro = $coproPrincipale[0];
-            }
+        if ((!$id || !$role) && ($context !== ["login"] && $context !== ["signup"])) {
+            Error::reject(401, "Utilisateur non identifié");
         }
 
         /* ================= USER DATAS ================= */
@@ -125,7 +106,7 @@ class Router
 
             if (!$copro) Error::reject(401, "Copro non identifié");
 
-            return ["succes" => true, "devis" => $this->db->GetDevisByCopro($copro)];
+            return ["succes" => true, "devis" => $this->db->GetDevisByCopro($copro, $id)];
         }
 
         /* ================= INCIDENTS ================= */
@@ -178,13 +159,33 @@ class Router
         }
         //recherche des demande pertiente(entreprise)
         if ($context === ["dashboard", "get_appel_offres"]) {
-            if ($role !== "entreprise") Error::reject(403, "Accès refusé");
+            $rolesValides = ["proprio", "resident", "syndic", "conseil_syndical", "entreprise"];
+            if (!in_array($role, $rolesValides)) Error::reject(403, "Accès refusé");
 
-            $response = $this->db->getAppelOffresByEntreprise($id);
+            if ($role === "entreprise") {
+                $response = $this->db->getAppelOffresByEntreprise($id);
+            } else {
+                if (!$copro) Error::reject(401, "Copro non identifiée");
+                $response = $this->db->getAppelOffresByCopro($copro);
+            }
+
+            if ($response === false) Error::reject(500, "Erreur lors de la récupération des appels d'offres");
+            return ["succes" => true, "appels_offres" => $response];
+        }
+
+        if ($context === ["dashboard", "get_appel_offres_copro"]) {
+            if (!in_array($role, ["proprio", "resident", "syndic", "conseil_syndical"])) {
+                Error::reject(403, "Accès refusé");
+            }
+
+            if (!$copro) Error::reject(401, "Copro non identifiée");
+
+            $response = $this->db->getAppelOffresByCopro($copro);
             if ($response === false) Error::reject(500, "Erreur lors de la récupération des appels d'offres");
 
             return ["succes" => true, "appels_offres" => $response];
         }
+
         Error::reject(404, "Requète non trouvée");
     }
 
@@ -195,33 +196,14 @@ class Router
      * ========================================= */
     public function post(array $context, array $body)
     {
-        $id    = $this->user->getId();
-        $role  = $this->user->getRole();
-        $copro = null; // ✅ On initialise à null par défaut
+        $ctx = $this->initContext();
 
-        // 1. On ne cherche la copropriété que si l'utilisateur est CONNECTÉ
-        if ($id) {
+        $id   = $ctx['id'];
+        $role = $ctx['role'];
+        $copro = $ctx['copro'];
 
-            // 2. Logique spécifique au SYNDIC (Changement de vue via le Header)
-            if ($role === 'syndic') {
-                $idCoproHeader = $_SERVER['HTTP_X_COPRO_ACTIVE'] ?? null;
-                if ($idCoproHeader && $this->user->getCopros()) {
-                    foreach ($this->user->getCopros() as $c) {
-                        if ($c['id_copropriete'] == $idCoproHeader) {
-                            $this->user->setCoproPrincipale($c['id_copropriete'], $c['nom_copropriete']);
-                            break;
-                        }
-                    }
-                }
-            }
-
-            // 3. Récupération SÉCURISÉE de la copropriété active (Pour TOUS les rôles)
-            $coproPrincipale = $this->user->getCoproPrincipale();
-
-            // On vérifie que c'est bien un tableau ET qu'il n'est pas vide avant de faire [0]
-            if (is_array($coproPrincipale) && isset($coproPrincipale[0])) {
-                $copro = $coproPrincipale[0];
-            }
+        if ((!$id || !$role) && ($context !== ["login"] && $context !== ["signup"])) {
+            Error::reject(401, "Utilisateur non identifié");
         }
 
         if ((!$id || !$role) && ($context !== ["login"] && $context !== ["signup"])) {
@@ -322,9 +304,67 @@ class Router
             return ["succes" => true];
         }
 
+        if ($context === ["dashboard", "resoudre_incident"]) {
+            if ($role !== "syndic") {
+                Error::reject(403, "Accès refusé");
+            }
+            if (empty($body['id_appel_offre'])) {
+                Error::reject(422, "Données manquantes");
+            }
 
-        if ($context === ["dashboard", "devis_entreprise"]) {
-            return $this->db->devis_entreprise($body);
+            if (empty($body['id_devis'])) {
+                Error::reject(422, "Données manquantes");
+            }
+
+            $response = $this->db->resoudre_incident($body["id_devis"], $body["id_appel_offre"]);
+
+            if (!$response['succes']) {
+                Error::reject(500, "Erreur lors de la résolution de l'incident");
+            }
+            return ["succes" => true];
+        }
+
+        if ($context === ["dashboard", "signaler_travaux"]) {
+
+            $rolesAutorises = ["resident", "proprio"];
+
+            if (!in_array($role, $rolesAutorises)) {
+                Error::reject(404, "Not found");
+            }
+
+            $url_photo = !empty($body['photo'])
+                ? $this->auth->uploadFichier($body['photo'], 'incidents')
+                : null;
+
+            $body += [
+                "id_copropriete"    => $copro,
+                "celui_qui_signale" => $id,
+                "url_photo"         => $url_photo
+            ];
+
+            $response = $this->db->signaler_travaux($body);
+            if (!$response['succes']) Error::reject(500, "Erreur lors du signalement");
+            return ["succes" => true];
+        }
+
+        if ($context === ["dashboard", "entreprise_deposer_devis"]) {
+
+            $url_devis = isset($body['devis'])
+                ? $this->auth->uploadFichier($body['devis'], 'devis')
+                : Error::reject(500, "Devis manquante");
+
+            $body += [
+                "id_entreprise"  => $id,
+                "url_devis"      => $url_devis
+            ];
+
+            $response = $this->db->deposer_devis($body);
+
+            if (!$response['succes']) {
+                Error::reject(500, "Erreur lors du dépôt du devis");
+            }
+
+            return ["succes" => true];
         }
 
         if ($context === ["dashboard", "change_etat"]) {
@@ -349,12 +389,14 @@ class Router
             return $this->db->appel_offre($body);
         }
 
-        if ($context === ["dashboard", "devis_entreprise"]) {
-            return $this->db->devis_entreprise($body);
-        }
-
         if ($context === ["dashboard", "vote"]) {
-            return $this->db->vote($body);
+            if (!in_array($role, ["proprio"])) Error::reject(404, "Not found");
+
+            if (empty($body['id_devis'])) Error::reject(422, "ID devis manquant");
+
+            $response = $this->db->vote_devis((int) $body['id_devis'], $id);
+            if (!$response['succes']) Error::reject(500, "Erreur lors du vote");
+            return ["succes" => true];
         }
 
         if ($context === ["dashboard", "archiver"]) {
@@ -378,6 +420,44 @@ class Router
 
         http_response_code(404);
         return ["error" => "Route POST inconnue"];
+    }
+
+    private function initContext(): array
+    {
+        $id   = $this->user->getId();
+        $role = $this->user->getRole();
+        $copro = null;
+
+        if ($id) {
+
+            // gestion syndic (copro active)
+            if ($role === 'syndic') {
+                $idCoproHeader = $_SERVER['HTTP_X_COPRO_ACTIVE'] ?? "";
+                if ($idCoproHeader && $this->user->getCopros()) {
+                    foreach ($this->user->getCopros() as $c) {
+                        if ($c['id_copropriete'] == $idCoproHeader) {
+                            $this->user->setCoproPrincipale(
+                                $c['id_copropriete'],
+                                $c['nom_copropriete']
+                            );
+                            break;
+                        }
+                    }
+                }
+            }
+
+            $coproPrincipale = $this->user->getCoproPrincipale();
+
+            if (is_array($coproPrincipale) && isset($coproPrincipale[0])) {
+                $copro = $coproPrincipale[0];
+            }
+        }
+
+        return [
+            'id' => $id,
+            'role' => $role,
+            'copro' => $copro
+        ];
     }
 
     /* =========================================

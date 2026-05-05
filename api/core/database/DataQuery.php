@@ -380,7 +380,6 @@ class DataQuery
             ->from("incidents i, votes_incident v")
             ->where("i.num_incident = v.num_incident")
             ->where("i.id_copropriete = :id GROUP BY i.num_incident", [":id" => $id_copropriete])
-            //->groupBy("i.num_incident") // on regroupe pour pouvoir compter
             ->orderBy("totalVotes", "DESC")
             ->limit(3);
 
@@ -388,11 +387,11 @@ class DataQuery
     }
 
     /**
-     * Récupère tous les appels d'offres d'une copropriété avec leurs devis associés (version sans JOIN).
+     * Récupère tous les appels d'offres d'une copropriété avec leurs devis associés
      */
-    public function GetDevisByCopro(int $id_copropriete): array
+    public function GetDevisByCopro(int $id_copropriete, int $id_user): array
     {
-        // recup les appels d'offres
+        // 1. Récupère les appels d'offres
         $queryAO = QueryBuilder::select(
             "id_appel_offre",
             "titre_appel_offre",
@@ -405,20 +404,20 @@ class DataQuery
 
         $appels = $this->db->fetchAll($queryAO->getSQL(), $queryAO->getParams());
 
-        // recup les devis et les entreprises associees à l'appel d'offre
         foreach ($appels as &$appel) {
+            // 2. Récupère les devis liés
             $queryDevis = QueryBuilder::select(
                 "d.id_devis",
                 "d.titre_devis",
                 "e.nom_entreprise",
-                "CONCAT('/devis/', d.url_devis) AS fichier" // On mappe url_devis vers "fichier" pour le front
+                "d.url_devis AS fichier"
             )
                 ->from("devis d, entreprises e")
                 ->where("d.id_appel_offre = :id_ao AND d.id_entreprise = e.id_entreprise", [":id_ao" => $appel['id_appel_offre']]);
 
             $listeDevis = $this->db->fetchAll($queryDevis->getSQL(), $queryDevis->getParams());
 
-            // compte les votes par devis
+            // 3. Compte les votes par devis
             foreach ($listeDevis as &$devis) {
                 $sqlVote = "SELECT COUNT(*) as total FROM votes WHERE id_devis = :id_devis";
                 $res = $this->db->fetch($sqlVote, [":id_devis" => $devis['id_devis']]);
@@ -426,7 +425,20 @@ class DataQuery
             }
 
             $appel['devis'] = $listeDevis;
-            $appel['choixProprio'] = null;
+
+            // 4. Vérifie si le proprio a déjà voté sur cet appel d'offre
+            $sqlMonVote = "SELECT COUNT(*) as total 
+                         FROM votes v
+                         JOIN devis d ON d.id_devis = v.id_devis
+                         WHERE d.id_appel_offre = :id_ao
+                         AND v.id_proprietaire = :id_user";
+
+            $monVote = $this->db->fetch($sqlMonVote, [
+                ":id_ao"   => $appel['id_appel_offre'],
+                ":id_user" => $id_user
+            ]);
+
+            $appel['a_vote'] = (bool) $monVote['total'];
         }
 
         return $appels;
@@ -472,12 +484,23 @@ class DataQuery
         return $this->db->fetchAll($query->getSQL(), $query->getParams());
     }
     /** Soumission d'un devis par une entreprise */
-    public function devis_entreprise(array $body): array
+    public function deposer_devis(array $body): array
     {
+        $sql = "INSERT INTO devis
+                    (titre_devis, message, url_devis, id_entreprise, id_appel_offre)
+                VALUES
+                    (:titre_devis, :message, :url_devis, :id_entreprise, :id_appel_offre)";
 
-        return [];
+        $this->db->send($sql, [
+            ':titre_devis'    => $body['titre_devis'],
+            ':message'        => $body['message'],
+            ':url_devis'      => $body['url_devis'] ?? null,
+            ':id_entreprise'  => $body['id_entreprise'],
+            ':id_appel_offre' => $body['id_appel_offre'],
+        ]);
+
+        return ["succes" => true];
     }
-
 
     /** Vote d'un proprio sur un devis */
     public function vote(array $body): array
@@ -512,17 +535,39 @@ class DataQuery
             ->from("appels_offres ao, entreprises e, coproprietes c, incidents i, secteurs_activite sa")
             ->where("ao.id_copropriete = c.id_copropriete")
             ->where("e.responsable = :id", [":id" => $id_user])
-            ->where("(ao.secteur_activité_recherche = e.secteur_activité_principal
-                      OR ao.secteur_activité_recherche = e.secteur_activité_second)")
-            ->where("SUBSTRING(c.code_postal, 1, 2) = SUBSTRING(e.code_postal, 1, 2)")
+            ->where("LEFT(LPAD(c.code_postal, 5, '0'), 2) = LEFT(LPAD(e.code_postal, 5, '0'), 2)")
+            ->where("(
+                    ao.secteur_activité_recherche = e.secteur_activité_principal
+                    OR (e.secteur_activité_second IS NOT NULL 
+                        AND ao.secteur_activité_recherche = e.secteur_activité_second)
+                    )")
             ->where("i.num_incident=ao.num_incident")
             ->where("ao.secteur_activité_recherche = sa.id_secteur_activite")
+            ->where("ao.id_devis_choisi IS NULL")
             ->orderBy("ao.date_mise_en_ligne", "DESC");
 
         return $this->db->fetchAll($query->getSQL(), $query->getParams());
     }
 
+    public function getAppelOffresByCopro(int $id_copro): array
+    {
+        $query = QueryBuilder::select(
+            "ao.id_appel_offre",
+            "ao.titre_appel_offre",
+            "ao.description",
+            "ao.date_mise_en_ligne",
+            "ao.date_expiration",
+            "i.url_photo",
+            "sa.nom_du_secteur"
+        )
+            ->from("appels_offres ao, incidents i, secteurs_activite sa")
+            ->where("ao.id_copropriete = :id_copro", [":id_copro" => $id_copro])
+            ->where("i.num_incident = ao.num_incident")
+            ->where("ao.secteur_activité_recherche = sa.id_secteur_activite")
+            ->orderBy("ao.date_mise_en_ligne", "DESC");
 
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
 
     /* ┌─────────────────────────────────────────────────────┐
      * │                  A R C H I V E S                    │
@@ -677,9 +722,60 @@ class DataQuery
      *  ================================== */
 
 
+    public function resoudre_incident(int $id_devis, int $id_appel_offre): array
+    {
+        // 1. Vérifie qu'aucun devis n'est déjà choisi
+        $check = QueryBuilder::select("id_devis_choisi")
+            ->from("appels_offres")
+            ->where("id_appel_offre = :id_ao", [":id_ao" => $id_appel_offre])
+            ->limit(1);
 
+        $result = $this->db->fetch($check->getSQL(), $check->getParams());
 
+        if (!$result) Error::reject(404, "Appel d'offre introuvable");
+        if ($result['id_devis_choisi'] !== null) Error::reject(409, "Un devis a déjà été choisi");
 
+        // 2. Assigne le devis
+        $sql = "UPDATE appels_offres SET id_devis_choisi = :id_devis WHERE id_appel_offre = :id_ao";
+        $this->db->send($sql, [
+            ':id_devis' => $id_devis,
+            ':id_ao'    => $id_appel_offre,
+        ]);
+
+        // 3. Met à jour le statut de l'incident lié
+        $update = "UPDATE incidents i
+               JOIN appels_offres ao ON ao.num_incident = i.num_incident
+               SET i.statut = 'résolu'
+               WHERE ao.id_appel_offre = :id_ao";
+
+        $this->db->send($update, [':id_ao' => $id_appel_offre]);
+
+        return ["succes" => true];
+    }
+
+    public function vote_devis(int $id_devis, int $user_id): array
+    {
+        // 1. Vérifie que le proprio n'a pas déjà voté pour ce devis
+        $check = QueryBuilder::select("id_proprietaire")
+            ->from("votes")
+            ->where("id_devis = :id_devis AND id_proprietaire = :user_id", [
+                ":id_devis"  => $id_devis,
+                ":user_id"   => $user_id
+            ])
+            ->limit(1);
+
+        $result = $this->db->fetch($check->getSQL(), $check->getParams());
+        if ($result) Error::reject(409, "Vous avez déjà voté pour ce devis");
+
+        // 2. Insert le vote
+        $sql = "INSERT INTO votes (id_proprietaire, id_devis) VALUES (:user_id, :id_devis)";
+        $this->db->send($sql, [
+            ':user_id'  => $user_id,
+            ':id_devis' => $id_devis,
+        ]);
+
+        return ["succes" => true];
+    }
 
 
 

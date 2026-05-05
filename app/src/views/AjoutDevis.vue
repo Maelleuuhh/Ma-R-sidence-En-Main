@@ -1,14 +1,53 @@
 <script setup>
+import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { ajouterDevis } from '../store.js';
+
 const route = useRoute();
 const router = useRouter();
-const idAppelConcerne = route.params.appel;
+const idAppelConcerne = route.params.id;
+
+const titre_devis = ref('');
+const description_devis = ref('');
+const nomFichierSelectionne = ref('');
+const fichier_devis = ref(null);
 
 const annuler = () => {
   router.back();
 };
 
-// à ecrire envoieDevis
+const gererFichier = (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    fichier_devis.value = file;
+    nomFichierSelectionne.value = file.name;
+  }
+};
+
+const envoieDevis = async () => {
+  if (!titre_devis.value || !fichier_devis.value) {
+    alert("Le titre et le fichier PDF sont obligatoires.");
+    return;
+  }
+
+  // on utilise FormData pour envoyer un fichier
+  const infosDevis = new FormData();
+  infosDevis.append('id_appel_offre', idAppelConcerne);
+  infosDevis.append('id_devis',idAppelConcerne);
+  infosDevis.append('titre_devis', titre_devis.value);
+  infosDevis.append('message', description_devis.value);
+  infosDevis.append('devis', fichier_devis.value);
+
+  const reponse = await ajouterDevis(infosDevis);
+
+  if (reponse.succes) {
+    alert("Votre devis a bien été envoyé !");
+    router.push('/dashboard/appels-offres');
+  } else {
+    alert("Erreur : " + reponse.message);
+  }
+};
+
 </script>
 
 <template>
@@ -30,7 +69,9 @@ const annuler = () => {
         <div class="input-group">
           <label>Pdf de votre devis</label>
           <label for="file-upload" class="drop-zone">
-            <span class="drop-zone-text font-seasons">Glissez le pdf ici ou cliquez</span>
+            <span class="drop-zone-text font-seasons">
+              {{ nomFichierSelectionne || "Glissez le pdf ici ou cliquez" }}
+            </span>
             <input type="file" id="file-upload" @change="gererFichier" accept=".pdf" />
           </label>
         </div>

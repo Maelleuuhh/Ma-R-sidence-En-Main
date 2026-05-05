@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import imageParDefaut from '../assets/landing_page/resident.png';
-import { etat, recupererIncidentPrioritaire, recupererIncidents, VotePrioriteIncident } from '../store.js';
+import {  API_BASE_URL, etat, recupererIncidentPrioritaire, recupererIncidents, VotePrioriteIncident } from '../store.js';
 // Bouton role
 import BoutonMettreEnAppelOffre from '../components/BoutonMettreEnAppelOffre.vue';
 import BoutonPrioriserIncident from '../components/BoutonPrioriserIncident.vue';
@@ -50,7 +50,7 @@ const conversionDate = (dateBDD) => {
   <div v-for="incident in incidents" :key="incident.num_incident" class="liste-incidents">
     <div class="carre-marronc">
       <div class="bloc-image">
-        <img :src="incident.url_photo !== '' ? incident.url_photo : imageParDefaut" alt="Photo incident"
+        <img :src="incident.url_photo !== '' ? API_BASE_URL+incident.url_photo : imageParDefaut" alt="Photo incident"
           class="img-illustration" />
       </div>
       <div class="contenu-texte blanc">

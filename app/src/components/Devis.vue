@@ -1,7 +1,8 @@
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { etat, recupererDevis, envoyerVoteDevis } from '../store.js'
-console.log(etat.value.role)
+import { API_BASE_URL, etat, recupererDevis, envoyerVoteDevis } from '../store.js';
+import EtatRefuseDevis from '../components/EtatRefuseDevis.vue';
+import BoutonFinAppelOffre from '../components/BoutonFinAppelOffre.vue';
 
 const appelsDOffres = ref([]);
 onMounted(async () => {
@@ -54,12 +55,17 @@ const gererVote = async (appel) => {
     </div>
 
     <div v-else class="liste-appel-d-offres">
-        <div v-for="appel in appelsDOffres" :key="appel.id_devis" class="appel-d-offres blanc">
+        <div v-for="appel in appelsDOffres" :key="appel.id_appel_offre" class="appel-d-offres blanc">
             <div class="haut">
-                <h2 class="font-seasons">{{ appel.titre_appel_offre }}</h2>
+                <div class="titre-action">
+                    <h2 class="font-seasons">{{ appel.titre_appel_offre }}</h2>
+                    <BoutonFinAppelOffre v-if="etat.role === 'syndic'" :idIncident="appel.id_appel_offre"
+                        :idDevis="classerDevis(appel.devis)[0]?.id_devis" />
+                </div>
                 <div class="voir-devis">
-                    <a v-for="(devis, index) in appel.devis" :key="devis.id_devis" :href="devis.fichier" target="_blank"
-                        class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{ devis.nom_entreprise }})</a>
+                    <a v-for="(devis, index) in appel.devis" :key="devis.id_devis" :href="API_BASE_URL + devis.fichier"
+                        target="_blank" class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{
+                        devis.nom_entreprise }})</a>
                 </div>
                 <div class="haut-footer">
                     <p class="font-serif">Date de mise en ligne : {{ appel.date_mise_en_ligne }}</p>
@@ -67,7 +73,8 @@ const gererVote = async (appel) => {
                 </div>
             </div>
             <div class="bas">
-                <form v-if="etat.role === 'proprio'" class="vote-devis" @submit.prevent="gererVote(appel)">
+                <form v-if="(etat.role === 'proprio') && !appel.a_vote" class="vote-devis"
+                    @submit.prevent="gererVote(appel)">
                     <h3 class="font-seasons marronf centre">Choisir un devis</h3>
                     <div class="vote">
                         <div class="groupe-deviss">
@@ -79,7 +86,6 @@ const gererVote = async (appel) => {
                                 </label>
                             </div>
                         </div>
-
                         <button type="submit" class="accepter-devis font-seasons">Accepter ce devis</button>
                     </div>
                 </form>
@@ -87,10 +93,12 @@ const gererVote = async (appel) => {
                 <div v-else-if="etat.role === 'syndic'" class="vue-syndic marronc">
                     <h3 class="font-seasons marronf centre">Classement des votes</h3>
                     <div class="classement">
-                        <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id_devis">
+                        <div class="classement-devis" v-for="(devis, index) in classerDevis(appel.devis)"
+                            :key="devis.id_devis">
                             <div class="infos-devis">
                                 <p class="marronf">{{ devis.titre_devis }} <span class="entreprise marronc">par {{
                                     devis.nom_entreprise }}</span></p>
+                                <EtatRefuseDevis v-if="index > 0" />
                                 <p class="nb-vote blanc">{{ devis.votes }} vote<span v-if="devis.votes > 1">s</span></p>
                             </div>
                         </div>
@@ -104,6 +112,14 @@ const gererVote = async (appel) => {
 <style scoped>
 .chargement {
     font-size: 1.5rem;
+}
+
+.titre-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
 }
 
 h1 {

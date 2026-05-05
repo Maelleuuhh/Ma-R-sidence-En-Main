@@ -1,4 +1,7 @@
-# Documentation frontend - Ma Résidence en Main
+# ` Frontend - Ma Résidence en Main `
+
+[![Vue Version](https://img.shields.io/badge/Vue.js-3.x-4FC08D.svg)](https://vuejs.org/)
+[![Node Version](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org/)
 
 Cette documentation explique comment on a organisé le code pour l'application avec Vue 3 et Vite.
 
@@ -157,9 +160,9 @@ L'affichage est découpé en 4 niveaux de dossiers :
 ## Styles et charte graphique
 
 **Couleurs :**
-- Marron foncé (`#002698`) : utilisé pour les textes (classe `.marronf`), le menu latéral et les survols
-- Marron clair (`#D4B291`) : utilisé pour les fonds des cartes et les boutons principaux (classe `.marronc` ou `.carre-marronc`)
-- Blanc cassé (`#fffbf3`) : fond général de l'application (classe `.blanc`)
+- Bleu foncé (`#48559b`) : utilisé pour les textes (classe `.marronf`), le menu latéral et les survols
+- Bleu (`#6775d1`) : utilisé pour les fonds des cartes et les boutons principaux (classe `.marronc` ou `.carre-marronc`)
+- Blanc (`#fff`) : fond général de l'application (classe `.blanc`)
 
 **Polices :**
 - `.font-seasons` : police "Seasons" utilisée pour les titres

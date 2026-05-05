@@ -1,7 +1,7 @@
 A faire :
 - rediger les etapes pour lancer le projet de A à Z
 - Formulaires avec fichiers (FormData) : Relier AjoutArchive, AjoutDevis, et AjoutIncident (gestion de l'upload des PDF/images)
-- Formulaires classiques (JSON) : Relier AjoutAppelOffre et InscriptionProprietaireResident (ajout d'utilisateurs par le syndic).
+- Formulaires classiques (JSON) : Relier AjoutAppelOffre
 - vote des proprios pour un devis
 - prioriser un incident
 - Gestion des états et annonces (Syndic) : Permettre le changement d'état d'un incident automatique grâce à un "circuit de traitement d'un incident"
