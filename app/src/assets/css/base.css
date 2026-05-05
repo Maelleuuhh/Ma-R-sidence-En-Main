@@ -35,3 +35,18 @@ body {
   background-color: #48559b;
   border-radius: 20px;
 }
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+}
+
+/* Supprimer les limitations de largeur sur l'application */
+#app {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important; /* Force la largeur totale */
+  width: 100%;
+}

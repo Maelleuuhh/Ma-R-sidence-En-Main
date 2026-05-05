@@ -43,7 +43,7 @@ const conversionDate = (dateBDD) => {
 }
 
 .annonce {
-    background-color: #D4B291;
+    background-color: #6775d1;
     border-radius: 10px;
     padding: 1rem;
     width: 100%;
@@ -90,15 +90,15 @@ const conversionDate = (dateBDD) => {
 .page-num,
 .nav-btn {
     background: white;
-    border: 1px solid #D4B291;
-    color: #D4B291;
+    border: 1px solid #6775d1;
+    color: #6775d1;
     padding: 8px 14px;
     border-radius: 8px;
     cursor: pointer;
 }
 
 .page-num.active {
-    background-color: #D4B291;
+    background-color: #6775d1;
     color: white;
     font-weight: bold;
 }
@@ -108,7 +108,7 @@ const conversionDate = (dateBDD) => {
 }
 
 .dots {
-    color: #D4B291;
+    color: #6775d1;
 }
 
 h1 {

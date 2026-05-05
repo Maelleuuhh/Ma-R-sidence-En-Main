@@ -80,7 +80,7 @@ onMounted(async () => {
     justify-content: space-between;
     width: 45%;
     height: 180px;
-    background-color: #D4B291;
+    background-color: #6775d1;
     border-radius: 30px;
     padding: 1rem;
     box-sizing: border-box;

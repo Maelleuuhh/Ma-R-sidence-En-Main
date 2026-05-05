@@ -21,7 +21,7 @@ const allerAjoutAnnonce = () => {
 }
 
 .btn-ajouter {
-  background-color: #963;
+  background-color: #48559b;
   color: #fffbf3;
   border: none;
   border-radius: 25px;
@@ -31,7 +31,7 @@ const allerAjoutAnnonce = () => {
 }
 
 .btn-ajouter:hover {
-  background-color: #D4B291;
+  background-color: #6775d1;
   text-decoration: underline;
 }
 

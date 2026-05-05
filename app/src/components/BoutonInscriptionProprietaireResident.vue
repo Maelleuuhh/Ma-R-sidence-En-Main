@@ -23,7 +23,7 @@ const allerAjoutUtilisateur = () => {
 }
 
 .btn-ajouter {
-  background-color: #963;
+  background-color: #48559b;
   color: #fffbf3;
   border: none;
   border-radius: 25px;

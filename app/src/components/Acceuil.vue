@@ -16,7 +16,7 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 
 <template>
     <div class="fond">
-        <h1 class="marronf font-seasons">Bonjour {{ prenomUtilisateur }} !</h1>
+        <h1 class="marronf font-seasons">Bonjour {{ prenomUtilisateur }}</h1>
 
         <div>
             <template v-if="etat.role === 'resident'">
@@ -33,7 +33,7 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
                     <IncidentsNonTraite />
                     <DevisVoter />
                 </div>
-                <Annonces3 />
+                <Annonces3/>
             </template>
 
             <template v-else-if="etat.role === 'syndic'">
@@ -63,14 +63,29 @@ const prenomUtilisateur = etat.value?.user?.prenom || 'et bon retour';
 </template>
 
 <style scoped>
+
 .fond {
-    background-image: url("../assets/images/fond.jpg");
-    /* width: 100%; */
-    background-size: 100%;
+    background-image: url("../assets/images/paysage.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
     background-color: rgba(255, 255, 255, 0.8);
     background-blend-mode: lighten;
-    /* opacity: 30%; */
+    display: flex;
+    flex-direction: column;
 }
+
+.contenu-interne {
+    padding: 2rem; /* C'est ici qu'on gère l'espace pour le texte */
+    width: 100%;
+    box-sizing: border-box;
+}
+
 
 h1 {
     font-weight: normal;
@@ -80,11 +95,20 @@ h1 {
 
 .aligner {
     display: flex;
-    /* flex-wrap: wrap; */
-    gap: 1.5rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 2rem; 
+    align-items: stretch;
     justify-content: center;
     width: 100%;
-    margin-left: auto;
+    margin: 1rem 0;
+}
+
+.fond {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 @media (max-width: 768px) {

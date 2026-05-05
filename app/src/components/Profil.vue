@@ -91,7 +91,7 @@ h1 {
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start; */
-    background-color: #D4B291;
+    background-color: #6775d1;
     width: 80%;
     padding: 2rem;
     border-radius: 20px;
@@ -118,7 +118,7 @@ h1 {
 }
 
 .btn-deconnexion {
-    background-color: #D4B291;
+    background-color: #6775d1;
     color: #fffbf3;
     border: none;
     padding: 0.8rem 1.5rem;

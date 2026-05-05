@@ -119,7 +119,7 @@ h2 {
     gap: 0.5rem;
     padding: 1rem;
     border-radius: 30px;
-    background-color: #D4B291;
+    background-color: #6775d1;
 }
 
 .haut-footer {
@@ -186,7 +186,7 @@ form {
 }
 
 .accepter-devis:hover {
-    background-color: #D4B291;
+    background-color: #6775d1;
 }
 
 
@@ -201,15 +201,15 @@ form {
 .page-num,
 .nav-btn {
     background: white;
-    border: 1px solid #D4B291;
-    color: #D4B291;
+    border: 1px solid #6775d1;
+    color: #6775d1;
     padding: 8px 14px;
     border-radius: 8px;
     cursor: pointer;
 }
 
 .page-num.active {
-    background-color: #D4B291;
+    background-color: #6775d1;
     color: white;
     font-weight: bold;
 }
@@ -219,7 +219,7 @@ form {
 }
 
 .dots {
-    color: #D4B291;
+    color: #6775d1;
 }
 
 .classement {
@@ -228,7 +228,7 @@ form {
 }
 
 .classement-devis {
-    border-bottom: 1px solid #d4b291;
+    border-bottom: 1px solid #6775d1;
     /* padding: 0.5rem 0; */
 }
 
