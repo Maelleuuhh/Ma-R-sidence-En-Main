@@ -64,6 +64,7 @@ Installer les dépendances : [tutoriel](https://cli.vuejs.org/guide/installation
 cd app
 npm run dev
 ```
+Pour tester les profils que nous avons déjà créer il faut chercher l'email dans la table `utilisateurs` et le mot de passe est `beelouis`.
 
 <br>
 
