@@ -64,7 +64,7 @@ const formaterDate = (dateString) => {
   /* On enlève height: 18rem pour que ça s'agrandisse */
   min-height: 18rem; 
   height: auto; 
-  background-color: #D4B291; 
+  background-color: #6775d1; 
   border-radius: 30px;
   margin: 2rem 0;
   padding: 1.5rem;

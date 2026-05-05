@@ -130,7 +130,7 @@ const annuler = () => {
 }
 
 button {
-  background-color: #D4B291;
+  background-color: #6775d1;
   color: #fffbf3;
   border: none;
   padding: 4% 4%;
@@ -192,7 +192,7 @@ button:hover {
 }
 
 .shape-fill {
-  fill: #D4B291;
+  fill: #6775d1;
 }
 
 input,
@@ -200,7 +200,7 @@ select {
   width: 100%;
   padding: 1%;
   border-radius: 10px;
-  border: 1px solid #D4B291;
+  border: 1px solid #6775d1;
   box-sizing: border-box;
   color: #002698;
   font-weight: normal;

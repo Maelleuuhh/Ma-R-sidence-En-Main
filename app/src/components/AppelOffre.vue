@@ -55,15 +55,15 @@ onMounted(async () => {
 
 .page-num, .nav-btn {
   background: #f5f5f5;
-  border: 1px solid #D4B291;
-  color: #D4B291;
+  border: 1px solid #6775d1;
+  color: #6775d1;
   padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
 }
 
 .page-num.active {
-  background-color: #D4B291;
+  background-color: #6775d1;
   color: #f5f5f5;
   font-weight: bold;
 }
@@ -73,7 +73,7 @@ onMounted(async () => {
 }
 
 .dots {
-  color: #D4B291;
+  color: #6775d1;
 }
 
 h1 {

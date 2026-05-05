@@ -52,7 +52,7 @@ const changerCopro = async (copro) => {
 }
 
 .btn-principal {
-  background-color: #D4B291;
+  background-color: #6775d1;
   padding: 0.8rem 1.5rem;
   border-radius: 15px;
   border: 1px solid #fffbf3;
@@ -83,7 +83,7 @@ const changerCopro = async (copro) => {
   left: 0;
   width: 100%;
   background-color: white;
-  border: 1px solid #D4B291;
+  border: 1px solid #6775d1;
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);

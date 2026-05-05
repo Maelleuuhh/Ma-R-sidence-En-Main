@@ -95,7 +95,7 @@ const conversionDate = (dateBDD) => {
   flex-shrink: 1;
   width: 100%;
   height: auto;
-  background-color: #D4B291;
+  background-color: #6775d1;
   border-radius: 30px;
   margin: 4% 0% 0% 0%;
   padding: 1rem;
@@ -125,7 +125,7 @@ const conversionDate = (dateBDD) => {
 h1 {
   font-weight: normal;
   font-size: 1.9rem;
-  margin: 0;
+  margin-top: 0.5;
 }
 
 h2 {

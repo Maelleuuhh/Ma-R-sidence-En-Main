@@ -65,6 +65,7 @@ h1 {
   width: 100%;
 }
 
+
 .carre-marronc {
   display: flex;
   flex-direction: column;
@@ -78,6 +79,7 @@ h1 {
   border-radius: 30px;
   padding: 1.5rem;
   box-sizing: border-box;
+  margin: 1rem 0;
 }
 
 .message-annonce {
@@ -122,7 +124,7 @@ button {
 }
 
 button:hover {
-  color: #963;
+  color: #48559b;
 }
 
 @media (max-width: 768px) {

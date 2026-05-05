@@ -75,7 +75,7 @@ const voirTout = () => {
     width: 100%;
     min-height: 15rem;
     height: auto;
-    background-color: #D4B291;
+    background-color: #6775d1;
     border-radius: 30px;
     padding: 1.5rem;
     box-sizing: border-box;
@@ -136,7 +136,7 @@ h2 {
 
 .bouton-devis {
     width: fit-content;
-    background-color: #963;
+    background-color: #48559b;
     color: white;
     border: none;
     padding: 0.5rem 0.5rem;
@@ -161,7 +161,7 @@ h2 {
 }
 
 .marronf {
-    color: #963;
+    color: #48559b;
 }
 
 .centre {

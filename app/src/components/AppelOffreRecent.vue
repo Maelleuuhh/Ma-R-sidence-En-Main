@@ -41,7 +41,7 @@
   align-items: center;
   width: 28rem;
   height: 14rem;
-  background-color: #D4B291; 
+  background-color: #6775d1; 
   border-radius: 30px;
   margin-top: 4%;
   padding: 1.5rem;
@@ -83,7 +83,7 @@ h3 {
 .bouton-bas {
   background: none;
   border: none;
-  color: #D4B291;
+  color: #6775d1;
   text-decoration: underline;
   cursor: pointer;
   font-size: 1.2rem;
@@ -92,7 +92,7 @@ h3 {
 }
 
 .bouton-bas:hover {
-  color: #963;
+  color: #48559b;
 }
 
 .aligner {

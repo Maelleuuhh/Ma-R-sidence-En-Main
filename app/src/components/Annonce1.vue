@@ -75,7 +75,7 @@ button:hover {
   align-items: center;
   width: 17rem;
   height: 9rem;
-  background-color: #D4B291; 
+  background-color: #6775d1; 
   border-radius: 30px;
   margin: 4% 0% 0% 0%;
   padding: 1rem;

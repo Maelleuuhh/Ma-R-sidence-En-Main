@@ -92,7 +92,7 @@ h1 {
 }
 
 h2 {
-    /* border-bottom: 2px solid #D4B291; */
+    /* border-bottom: 2px solid #6775d1; */
     font-weight: normal;
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
@@ -106,7 +106,7 @@ h2 {
     flex-shrink: 1;
     width: 100%;
     height: auto;
-    background-color: #D4B291;
+    background-color: #6775d1;
     border-radius: 30px;
     margin: 4% 0% 0% 0%;
     padding: 1rem;
@@ -178,7 +178,7 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #D4B291;
+    background-color: #6775d1;
     /* border-left: 5px solid #48559b; */
     padding: 1rem 1.5rem;
     border-radius: 20px;

@@ -31,6 +31,6 @@ const allerAAjout = () => {
 
 .btn-ajouter-copro:hover {
   text-decoration: underline;
-  background-color: #D4B291;
+  background-color: #6775d1;
 }
 </style>
