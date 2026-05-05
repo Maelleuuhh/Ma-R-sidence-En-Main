@@ -170,7 +170,7 @@ h1 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 .svg {
@@ -202,13 +202,13 @@ select {
   border-radius: 10px;
   border: 1px solid #D4B291;
   box-sizing: border-box;
-  color: #996633;
+  color: #002698;
   font-weight: normal;
 }
 
 select option {
   background-color: #fffbf3;
-  color: #996633;
+  color: #002698;
 }
 
 form {

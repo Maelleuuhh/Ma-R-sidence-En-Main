@@ -47,7 +47,7 @@ const conversionDate = (dateBDD) => {
 </script>
 
 <template>
-  <div v-for="incident in incidents" :key="incident.id" class="liste-incidents">
+  <div v-for="incident in incidents" :key="incident.num_incident" class="liste-incidents">
     <div class="carre-marronc">
       <div class="bloc-image">
         <img :src="incident.url_photo !== '' ? incident.url_photo : imageParDefaut" alt="Photo incident"
@@ -62,17 +62,17 @@ const conversionDate = (dateBDD) => {
           <EtatsIncidentResolu v-if="incident.statut === 'résolu'" />
 
           <!-- role -->
-          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic' && (incident.statut === 'non traité')"  :idIncident="incident.id"/>
+          <BoutonMettreEnAppelOffre v-if="etat.role === 'syndic' && (incident.statut === 'non traité')"  :idIncident="incident.num_incident"/>
           <BoutonPrioriserIncident
             v-if="(etat.role === 'proprio') && (incident.statut === 'non traité' || incident.statut === 'en cours')"
-            @click="gererPriorite(incident.id)" :estPrioritaire="idIncidentPrioritaire === incident.id" />
+            @click="gererPriorite(incident.num_incident)" :estPrioritaire="idIncidentPrioritaire === incident.num_incident" />
         </div>
         <h1 class="font-seasons">{{ incident.titre }}</h1>
         <h2 class=" font-serif">{{ incident.description }}</h2>
         <div class="bas">
           <div class="font-serif">
             <h3>Signalé le {{ conversionDate(incident.date_signalement) }}</h3>
-            <h3>par {{ incident.signale_par }}</h3>
+            <h3>par {{ incident.prenom }} {{ incident.nom }}</h3>
           </div>
           <!-- nb vote -->
           <div v-if="incident.nb_votes > 0" class="compteur-votes font-serif">
@@ -157,8 +157,8 @@ h3 {
 }
 
 .compteur-votes {
-  background-color: #996633;
-  /* color: #996633; */
+  background-color: #002698;
+  /* color: #002698; */
   padding: 8px 15px;
   border-radius: 20px;
   font-size: 0.9rem;

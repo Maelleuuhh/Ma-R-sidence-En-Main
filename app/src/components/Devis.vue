@@ -38,10 +38,10 @@ const gererVote = (idAppelOffre) => {
     <div v-else class="liste-appel-d-offres">
         <div v-for="appel in appelsDOffres" :key="appel.id" class="appel-d-offres blanc">
             <div class="haut">
-                <h2 class="font-seasons">{{ appel.titre }}</h2>
+                <h2 class="font-seasons">{{ appel.titre_appel_offre }}</h2>
                 <div class="voir-devis">
                     <a v-for="(devis, index) in appel.devis" :key="devis.id" :href="devis.fichier" target="_blank"
-                        class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{ devis.nom }})</a>
+                        class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{ devis.nom_entreprise }})</a>
                 </div>
                 <div class="haut-footer">
                     <p class="font-serif">Date de mise en ligne : {{ appel.date_mise_en_ligne }}</p>
@@ -58,7 +58,7 @@ const gererVote = (idAppelOffre) => {
                                 <label class="radio-item font-serif marronf">
                                     <input type="radio" :name="'vote-' + appel.id" :value="devis.id"
                                         v-model="appel.choixProprio" />
-                                    {{ devis.titre_devis }} proposé par {{ devis.nom }}
+                                    {{ devis.titre_devis }} proposé par {{ devis.nom_entreprise }}
                                 </label>
                             </div>
                         </div>
@@ -73,7 +73,7 @@ const gererVote = (idAppelOffre) => {
                         <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id">
                             <div class="infos-devis">
                                 <p class="marronf">{{ devis.titre_devis }} <span class="entreprise marronc">par {{
-                                    devis.nom }}</span></p>
+                                    devis.nom_entreprise }}</span></p>
                                 <p class="nb-vote blanc">{{ devis.votes }} vote<span v-if="devis.votes > 1">s</span></p>
                             </div>
                         </div>
@@ -109,7 +109,7 @@ h2 {
 
 .appel-d-offres {
     padding: 1.5rem 0 2.5rem 0;
-    /* border-bottom: #996633 2px dashed; */
+    /* border-bottom: #002698 2px dashed; */
 }
 
 .haut {
@@ -139,7 +139,7 @@ h2 {
 }
 
 .voir-devis a {
-    /* background-color: #996633; */
+    /* background-color: #002698; */
     /* color: #fffbf3; */
     padding: 0.5rem;
     border-radius: 20px;
@@ -147,7 +147,7 @@ h2 {
 }
 
 .voir-devis a:hover {
-    background-color: #996633;
+    background-color: #002698;
     color: #fffbf3;
 }
 
@@ -174,7 +174,7 @@ form {
 }
 
 .accepter-devis {
-    background-color: #996633;
+    background-color: #002698;
     color: #fffbf3;
     border: none;
     padding: 0.5rem;
@@ -234,7 +234,7 @@ form {
 
 .classement-devis:last-child,
 .liste-appel-d-offres:last-child {
-    border-bottom: #996633 1px solid;
+    border-bottom: #002698 1px solid;
 }
 
 .infos-devis {
@@ -254,7 +254,7 @@ form {
 
 .nb-vote {
     font-weight: bold;
-    background-color: #996633;
+    background-color: #002698;
     padding: 0.3rem 0.6rem;
     border-radius: 20px;
 }
@@ -318,7 +318,7 @@ form {
     .voir-devis a {
         width: 100%;
         background-color: rgba(153, 102, 51, 0.1);
-        border: 1px solid #996633;
+        border: 1px solid #002698;
         box-sizing: border-box;
     }
 

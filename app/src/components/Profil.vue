@@ -131,6 +131,6 @@ h1 {
 }
 
 .btn-deconnexion:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 </style>

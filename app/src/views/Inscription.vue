@@ -365,7 +365,7 @@ h3 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 .svg {
@@ -396,14 +396,14 @@ select {
   padding: 10px;
   border-radius: 10px;
   border: 1px solid #D4B291;
-  color: #996633;
+  color: #002698;
   box-sizing: border-box;
   background-color: white;
 }
 
 input:focus, select:focus {
   outline: none;
-  border-color: #996633;
+  border-color: #002698;
   transition: all 0.3s ease;
 }
 
@@ -426,7 +426,7 @@ form {
 }
 
 input::placeholder {
-  color: #9966338a;
+  color: #0026988a;
 }
 
 @media (max-width: 768px) {

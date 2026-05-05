@@ -31,7 +31,7 @@ const ajoutProprietaireResident = async () => {
     role: profilSelectionne.value
   };
 
-  // On appelle la fonction du store à créer
+  // On appelle la fonction du store
   const succes = await ajouterUtilisateur(donneesNouveauUser);
 
   if (succes) {
@@ -88,7 +88,7 @@ const ajoutProprietaireResident = async () => {
           <select v-model="copro" required>
             <option value="" disabled>Sélectionner une copropriété...</option>
             <option v-for="c in etat.mesCopros" :key="c.id" :value="c.id">
-              {{ c.nom }}
+              {{ c.nom_copropriete }}
             </option>
           </select>
         </div>
@@ -201,7 +201,7 @@ h3 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 
@@ -222,18 +222,18 @@ select {
   border-radius: 10px;
   border: 1px solid #D4B291;
   box-sizing: border-box;
-  color: #996633;
+  color: #002698;
   font-weight: normal;
   font-family: inherit;
 }
 
 select option {
   background-color: #fffbf3;
-  color: #996633;
+  color: #002698;
 }
 
 input::placeholder {
-  color: #9966338a;
+  color: #0026988a;
 }
 
 form {

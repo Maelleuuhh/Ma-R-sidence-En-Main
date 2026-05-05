@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps } from 'vue';
+// import { defineProps } from 'vue';
 import { etat } from '../store.js';
 import imageParDefaut from '../assets/landing_page/resident.png';
 import BoutonAjouterDevis from '../components/BoutonAjouterDevis.vue';
@@ -9,12 +9,12 @@ const props = defineProps({
         type: Object,
         required: true,
         default: () => ({
-            ID_appel_offre: null,
-            Titre_appel_offre: "Titre non spécifié",
-            Description: "Aucune description fournie.",
+            id_appel_offre: null,
+            titre_appel_offre: "Titre non spécifié",
+            description: "Aucune description fournie.",
             secteur_activité_recherche: "Général",
-            Date_mise_en_ligne: null,
-            Date_expiration: null,
+            date_mise_en_ligne: null,
+            date_expiration: null,
             url_photo: null
         })
     }
@@ -39,16 +39,16 @@ const formaterDate = (dateString) => {
                 <BoutonAjouterDevis v-if="etat.role === 'entreprise'" :idAppel="props.appel.ID_appel_offre" />
             </div>
 
-            <h1 class="font-seasons">{{ props.appel.Titre_appel_offre }}</h1>
+            <h1 class="font-seasons">{{ props.appel.titre_appel_offre }}</h1>
             
             <p class="font-serif description-longue">
-                {{ props.appel.Description }}
+                {{ props.appel.description }}
             </p>
             
             <div class="infos-footer font-serif">
                 <h3>Secteur : {{ props.appel.secteur_activité_recherche }}</h3>
-                <h3>Mise en ligne : {{ formaterDate(props.appel.Date_mise_en_ligne) }}</h3>
-                <h3>Expiration : {{ formaterDate(props.appel.Date_expiration) }}</h3>
+                <h3>Mise en ligne : {{ formaterDate(props.appel.date_mise_en_ligne) }}</h3>
+                <h3>Expiration : {{ formaterDate(props.appel.date_expiration) }}</h3>
             </div>
         </div>
     </div>

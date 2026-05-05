@@ -38,14 +38,16 @@ class Request
             $_SERVER["HTTP_ACCEPT_LANGUAGE"] ?? "fr",
         );
         $this->session = $_COOKIE["session"] ?? "";
-        // var_dump($this->session);
 
         $contentType = $_SERVER["CONTENT_TYPE"] ?? "";
-        if (str_contains($contentType, "application/json")) {
+        if (str_contains($contentType, "application/json")) { //decode le Json du body
             $raw = file_get_contents("php://input");
             if (!empty($raw)) {
                 $this->body = Json::decode($raw);
             }
+
+        } elseif (str_contains($contentType, "multipart/form-data")) {
+            $this->body = $_POST; // FormData
         }
     }
     /**
@@ -58,7 +60,7 @@ class Request
             return $this->{$info};
         }
 
-        die($info . " is not available in the request parameters.");
+        Error::reject(500, "$info is not available in the request parameters.");
     }
 
     public function getBody(): array

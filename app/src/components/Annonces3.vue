@@ -20,9 +20,9 @@ const allerAuxAnnonces = () => {
 
     <div class="aligner">
       <div v-for="annonce in listeAnnonces" :key="annonce.id" class="carre-marronc">
-        <h2 class="font-serif centre titre-fin blanc">{{ annonce.titre }}</h2>
+        <h2 class="font-serif centre titre-fin blanc">{{ annonce.titre_annonce }}</h2>
         <h3 class="centre font-serif message-annonce blanc">
-          {{ annonce.message }}
+          {{ annonce.message_annonce }}
         </h3>
       </div>
 

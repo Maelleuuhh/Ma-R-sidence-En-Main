@@ -83,4 +83,5 @@ class QueryBuilder
     {
         return $this->params;
     }
+
 }

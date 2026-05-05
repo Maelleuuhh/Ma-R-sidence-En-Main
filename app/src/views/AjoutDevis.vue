@@ -75,7 +75,7 @@ const annuler = () => {
 }
 
 .drop-zone-text {
-  color: #996633;
+  color: #002698;
   font-size: 0.9rem;
 }
 
@@ -122,7 +122,7 @@ h1 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 .svg {
@@ -153,7 +153,7 @@ textarea {
   padding: 1%;
   border-radius: 10px;
   border: 1px solid #D4B291;
-  color: #996633;
+  color: #002698;
 }
 
 textarea {
@@ -163,7 +163,7 @@ textarea {
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: 5px solid #996633;
+  border-color: 5px solid #002698;
 }
 
 form {

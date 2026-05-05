@@ -14,11 +14,11 @@ class User
     private string $name;
     private string $surname;
     private Cookie $cookie;
-    private string  $roles;
+    private string  $role;
     private ?int $id    = null;
     private ?int $syndic = null;
     private ?array $copros             = null;   // liste de toutes les copros
-    private ?int $copro_principale     = null;   // id de la copro principal
+    private ?array $copro_principale     = null;   // id de la copro principal +nom
 
     public function __construct(Cookie $userCookie)
     {
@@ -45,7 +45,7 @@ class User
     {
         return $this->copros;
     }
-    public function getCoproPrincipale(): ?int
+    public function getCoproPrincipale(): ?array
     {
         return $this->copro_principale;
     }
@@ -63,7 +63,7 @@ class User
     }
     public function getRole(): string
     {
-        return $this->roles;
+        return $this->role;
     }
     public function getCookie(): Cookie
     {
@@ -83,9 +83,9 @@ class User
     {
         $this->copros = $copros;
     }
-    public function setCoproPrincipale(int $copro): void
+    public function setCoproPrincipale(int $copro, string $nom_copro): void
     {
-        $this->copro_principale = $copro;
+        $this->copro_principale = [$copro, $nom_copro];
     }
     public function setEmail(string $email): void
     {
@@ -103,9 +103,9 @@ class User
     {
         $this->cookie = $cookie;
     }
-    public function setRole(string $roles): void
+    public function setRole(string $role): void
     {
-        $this->roles = $roles;
+        $this->role = $role;
     }
     public function setSyndic(int $syndic): void
     {
@@ -118,7 +118,7 @@ class User
         $this->name             = "";
         $this->surname          = "";
         $this->email            = "";
-        $this->roles            = "";
+        $this->role             = "";
         $this->syndic           = null;
         $this->copros           = null;
         $this->copro_principale = null;
@@ -130,14 +130,14 @@ class User
 
     public function showInfo(): void
     {
-        echo "> User Informations :<br>";
-        echo "- Id : "      . ($this->id !== 0  ? $this->id          : "Not Defined") . "<br>";
-        echo "- Name : "    . ($this->name !== "" ? $this->name       : "Not Defined") . "<br>";
-        echo "- Surname : " . ($this->surname !== "" ? $this->surname : "Not Defined") . "<br>";
-        echo "- Email : "   . ($this->email !== "" ? $this->email     : "Not Defined") . "<br>";
-        echo "- Role : "    . ($this->getRole() !== "" ? $this->getRole() : "Not Defined") . "<br>";
+        echo "- Id : "      . ($this->id ?? "Not Defined") . "<br>";
+        echo "- Name : "    . ($this->name ?: "Not Defined") . "<br>";
+        echo "- Surname : " . ($this->surname ?: "Not Defined") . "<br>";
+        echo "- Email : "   . ($this->email ?: "Not Defined") . "<br>";
+        echo "- Role : "    . ($this->role ?: "Not Defined") . "<br>";
         echo "- Copro principale : " . ($this->copro_principale ?? "Not Defined") . "<br>";
-        echo "- Copros : "           . ($this->copros ? implode(", ", $this->copros) : "Not Defined") . "<br>";
-        echo "- Cookie : "  . ($this->cookie->getSession() !== "" ? $this->cookie->getSession() : "Not Defined") . "<br>";
+        echo "- Copros : "  . ($this->copros ? implode(", ", $this->copros) : "Not Defined") . "<br>";
+        echo "- Syndic : "  . ($this->syndic ?? "Not Defined") . "<br>";
+        echo "- Cookie : "  . ($this->cookie->getSession() ?: "Not Defined") . "<br>";
     }
 }

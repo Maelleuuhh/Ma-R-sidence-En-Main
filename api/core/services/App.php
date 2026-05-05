@@ -38,8 +38,8 @@ class App
      */
     public function run()
         {
+
             $this->user = $this->auth->connection();
-            // $var_dump();
             $router = new Router($this->request, $this->db, $this->user, $this->auth);
             $response = $router->dispatch();
             Json::send($response);

@@ -18,7 +18,7 @@ onMounted(async () => {
   const incidentId = route.query.incident;
   if (incidentId) {
     const incidents = await recupererIncidents();
-    const incidentRecherche = incidents.find((i) => i.id == incidentId);
+    const incidentRecherche = incidents.find((i) => i.num_incident == incidentId);
 
     if (incidentRecherche) {
       titre_appel_offre.value = `Appel d'offre : ${incidentRecherche.titre}`;
@@ -136,7 +136,7 @@ h1 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 .svg {
@@ -168,7 +168,7 @@ select {
   border-radius: 10px;
   padding: 1%;
   border: 1px solid #D4B291;
-  color: #996633;
+  color: #002698;
   font-family: DM serif display, serif;
   box-sizing: border-box;
 }
@@ -179,14 +179,14 @@ textarea {
 
 select option {
   background-color: #fffbf3;
-  color: #996633;
+  color: #002698;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
   outline: none;
-  border-color: #996633;
+  border-color: #002698;
 }
 
 form {

@@ -111,7 +111,6 @@ class Database
             die("Error: SQL request failed (send): " . $e->getMessage());
         }
     }
-
     public function lastInsertId(): int
     {
         return (int) $this->db->lastInsertId();

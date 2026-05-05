@@ -150,7 +150,7 @@ h2 {
 }
 
 button:hover {
-  background-color: #996633;
+  background-color: #002698;
 }
 
 .bloc-droite {
@@ -192,19 +192,19 @@ input {
   border-radius: 10px;
   border: 1px solid #D4B291;
   box-sizing: border-box;
-  color: #996633;
+  color: #002698;
   padding-left: 10px;
   font-family: inherit;
 }
 
 input:focus {
   outline: none;
-  border-color: #996633;
+  border-color: #002698;
   transition: all 0.3s ease;
 }
 
 input::placeholder {
-  color: #9966338a;
+  color: #0026988a;
 }
 
 .erreur {

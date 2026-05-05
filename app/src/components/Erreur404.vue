@@ -45,6 +45,6 @@ p {
 }
 
 .retour-dashboard:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 </style>

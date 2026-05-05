@@ -7,6 +7,7 @@ use core\models\Cookie;
 use core\models\User;
 use core\middleware\Security;
 use core\middleware\Error;
+use DateTime;
 
 /**
  * Classe Auth — Gestion de l'authentification.
@@ -40,7 +41,7 @@ class Auth
         $this->user->setRole($result['role']);
 
         if (isset($result['id_copropriete'])) {
-            $this->user->setCoproPrincipale((int) $result['id_copropriete']);
+            $this->user->setCoproPrincipale((int) $result['id_copropriete'], $result['nom_copropriete']);
         }
 
         if ($result['role'] === 'syndic') {
@@ -50,7 +51,10 @@ class Auth
             $this->user->setSyndic((int) $id_syndic);
 
             $copros = $this->db->getCoprosBySyndic($id_syndic);
-            if ($copros) $this->user->setCopros($copros);
+            if ($copros) {
+                $this->user->setCopros($copros);
+                $this->user->setCoproPrincipale($copros[0]['id_copropriete'], $copros[0]['nom_copropriete']);
+            }
         }
     }
 
@@ -152,7 +156,7 @@ class Auth
         if (empty($email))                                  Error::reject(422, "Email manquant");
         if (empty($password))                               Error::reject(422, "Mot de passe manquant");
         if (!in_array($role, $rolesValides))                Error::reject(422, "Rôle invalide");
-        if (empty($ddn) || !Security::isValidDate($ddn))    Error::reject(422, "Date invalide");
+        if (empty($ddn) || !$this->isValidDate($ddn))    Error::reject(422, "Date invalide");
 
         if (mb_strlen($password) < self::PASSWORD_LENGTH_LIMIT) {
             Error::reject(422, "Mot de passe trop court");
@@ -191,6 +195,13 @@ class Auth
         $result = $this->db->getUserByEmail($email);
         if (!$result) Error::reject(500, "Erreur lors de la création");
 
-        return 1;
+        return (int) $userId;
+    }
+
+    public static function isValidDate(string $date, string $format = 'Y-m-d'): bool
+    {
+        $d = DateTime::createFromFormat($format, $date);
+
+        return $d && $d->format($format) === $date;
     }
 }

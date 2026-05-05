@@ -28,7 +28,6 @@ require_once __DIR__ . "/../vendor/autoload.php";
 // echo($hash);
 // echo "<br>";
 // echo "2. AUTOLOAD OK\n";
-// var_dump(defined('PASSWORD_ARGON2ID'));
 
 
 // Dev mode

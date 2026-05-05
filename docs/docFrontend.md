@@ -157,7 +157,7 @@ L'affichage est découpé en 4 niveaux de dossiers :
 ## Styles et charte graphique
 
 **Couleurs :**
-- Marron foncé (`#996633`) : utilisé pour les textes (classe `.marronf`), le menu latéral et les survols
+- Marron foncé (`#002698`) : utilisé pour les textes (classe `.marronf`), le menu latéral et les survols
 - Marron clair (`#D4B291`) : utilisé pour les fonds des cartes et les boutons principaux (classe `.marronc` ou `.carre-marronc`)
 - Blanc cassé (`#fffbf3`) : fond général de l'application (classe `.blanc`)
 

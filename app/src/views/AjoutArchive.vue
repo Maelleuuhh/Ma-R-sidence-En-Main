@@ -109,7 +109,7 @@ const annuler = () => {
 }
 
 .drop-zone-text {
-    color: #996633;
+    color: #002698;
     font-size: 0.9rem;
 }
 
@@ -156,7 +156,7 @@ h1 {
 }
 
 button:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 
 .svg {

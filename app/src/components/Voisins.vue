@@ -89,7 +89,7 @@ onMounted(async () => {
 .cercle {
     width: 6rem;
     height: 8rem;
-    background-color: #996633;
+    background-color: #002698;
     border-radius: 25px;
     display: flex;
     align-items: center;
@@ -135,14 +135,14 @@ onMounted(async () => {
 }
 
 .badge-proprio {
-    background-color: #996633;
+    background-color: #002698;
     /* Un marron très foncé pour les proprios */
     color: #fffbf3;
 }
 
 .badge-resident {
     background-color: #fffbf3;
-    color: #996633;
+    color: #002698;
 }
 
 .infos-detaille {

@@ -23,11 +23,11 @@ const conversionDate = (dateBDD) => {
     <h1 class="marronf font-seasons">Annonces :</h1>
     <div class="annonces">
         <div v-for="annonce in annonces" :key="annonce.id" class="annonce">
-            <h2 class="font-seasons blanc">{{ annonce.titre }} :</h2>
-            <p class="font-serif blanc">{{ annonce.message }}</p>
+            <h2 class="font-seasons blanc">{{ annonce.titre_annonce }} :</h2>
+            <p class="font-serif blanc">{{ annonce.message_annonce }}</p>
             <div class="bas">
-                <p class="font-serif blanc">Mise en ligne : {{ conversionDate(annonce.date_mise_en_ligne) }}</p>
-                <p class="font-serif blanc">Expiration : {{ conversionDate(annonce.date_expiration) }}</p>
+                <p class="font-serif blanc">Mise en ligne : {{ conversionDate(annonce.date_mise_en_ligne_annonce) }}</p>
+                <p class="font-serif blanc">Expiration : {{ conversionDate(annonce.date_expiration_annonce) }}</p>
             </div>
         </div>
         <BoutonAjouterAnnonce v-if="etat.role === 'syndic'" class="centre" />
@@ -51,7 +51,7 @@ const conversionDate = (dateBDD) => {
 }
 
 .annonce:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 
 .annonce h2 {

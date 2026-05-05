@@ -60,10 +60,4 @@ class Security
     {
         return bin2hex(random_bytes($bytes));
     }
-    public static function isValidDate(string $date, string $format = 'Y-m-d'): bool
-    {
-        $d = DateTime::createFromFormat($format, $date);
-
-        return $d && $d->format($format) === $date;
-    }
 }

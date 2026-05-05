@@ -106,7 +106,7 @@ h1 {
 }
 
 button:hover {
-    background-color: #996633;
+    background-color: #002698;
 }
 
 .svg {
@@ -137,7 +137,7 @@ textarea {
     padding: 1%;
     border-radius: 10px;
     border: 1px solid #D4B291;
-    color: #996633;
+    color: #002698;
 }
 
 textarea {

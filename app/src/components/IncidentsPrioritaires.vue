@@ -45,7 +45,7 @@ button {
   cursor: pointer;
   font-size: 1.2rem;
   margin-top: auto;
-  background-color: #996633;
+  background-color: #002698;
   border-radius: 15px;
   padding: 0.5rem;
   align-self: center;

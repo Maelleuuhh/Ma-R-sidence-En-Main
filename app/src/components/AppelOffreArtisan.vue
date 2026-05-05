@@ -25,18 +25,18 @@ const voirTout = () => {
         <h1 class="marronf font-seasons titre-droite">Appels d'offres correspondants :</h1>
 
         <div class="liste-appels">
-            <div v-for="appel in appelsOffres.slice(0, 2)" :key="appel.ID_appel_offre" class="carre-marronc">
+            <div v-for="appel in appelsOffres.slice(0, 2)" :key="appel.id_appel_offre" class="carre-marronc">
                 <div class="contenu-horizontal">
                     <div class="partie-photo">
                         <img :src="appel.url_photo === '' ? appel.url_photo : imageParDefaut" alt="Photo incident"
                             class="photo-appel" />
                     </div>
                     <div class="partie-texte centre">
-                        <h2 class="font-serif blanc">{{ appel.Titre_appel_offre }}</h2>
+                        <h2 class="font-serif blanc">{{ appel.titre_appel_offre }}</h2>
                         <p class="font-serif blanc description-tronquee">
-                            {{ appel.Description }}
+                            {{ appel.description }}
                         </p>
-                        <button class="bouton-devis font-serif" @click="allerAuDepotDevis(appel.ID_appel_offre)">
+                        <button class="bouton-devis font-serif" @click="allerAuDepotDevis(appel.id_appel_offre)">
                             Déposer un devis
                         </button>
                     </div>
@@ -151,7 +151,7 @@ h2 {
     cursor: pointer;
     font-size: 1.2rem;
     margin-top: 2rem;
-    background-color: #996633;
+    background-color: #002698;
     border-radius: 15px;
     padding: 0.5rem 1rem;
 }

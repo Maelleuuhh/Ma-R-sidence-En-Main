@@ -28,35 +28,19 @@ class DataQuery
         }
     }
 
-    // Classiques
-    // public static function raw(string $sql): \PDOStatement
-    // {
-    //     $pdo = DB::connect();
-    //     return $pdo->query($sql);
-    // }
 
-    /** ================================
-     *   ===========G E T================
-     *   ================================ */
-    public function getLogement(int $id): array|false
-    {
-        $query = QueryBuilder::select("ID_copropriete", "num_logement")
-            ->from("logements")
-            ->where("locataire = :id OR proprietaire = :id", [":id" => $id])
-            ->limit(1);
-
-        return $this->db->fetch($query->getSQL(), $query->getParams());
-    }
-
+     /* ┌─────────────────────────────────────────────────────┐
+      * │              U T I L I S A T E U R S                │
+      * └─────────────────────────────────────────────────────┘ */
     /**
-     * Récupère le profil complet d'un utilisateur.
+     * Récupère le profil complet d'un utilisateur(infos de base + données spécifiques au rôle)).
      * @return array|false
      */
-    public function getProfilUser(int $id, string $role): array|false
+    public function getProfilUser(int $id, string $role, ?array $coproPrincipale): array|false
     {
 
 
-        $q = QueryBuilder::select("prenom", "nom", "email", "telephone")
+        $q = QueryBuilder::select("prenom", "nom", "email", "telephone", "date_de_naissance")
             ->from("utilisateurs")
             ->where("id = :id", [":id" => $id])
             ->limit(1);
@@ -90,11 +74,21 @@ class DataQuery
                 break;
 
             case "syndic":
-                $sql = QueryBuilder::select("nom_syndic", "ville", "code_postal")
+                $sql = QueryBuilder::select("s.nom_syndic", "s.ville", "s.code_postal", "s.id_syndic")
                     ->from("syndic s")
-                    ->where("s.id_syndic = :id", [":id" => $id])
+                    ->where("s.id_responsable = :id", [":id" => $id])
                     ->limit(1);
-                break;
+
+                $details = $this->db->fetch($sql->getSQL(), $sql->getParams());
+
+                if ($details) {
+                    $copros = $this->getCoprosBySyndic($details['id_syndic']);
+                    $details['mesCopros'] = $copros;
+                    $details['coproActive'] = $coproPrincipale ?? ($copros[0] ?? null);
+                    unset($details['id_syndic']);
+                    $profil = array_merge($profil, $details);
+                }
+                return $profil;
 
             case "entreprise":
                 $sql = QueryBuilder::select(
@@ -121,151 +115,7 @@ class DataQuery
         return $profil;
     }
 
-
-    /**
-     * Récupère les voisins d'une copropriété.
-     * Exclut l'utilisateur lui-même des résultats.
-     */
-    public function getVoisinsByCopro(int $id_copropriete, int $id_user): array
-    {
-        $query = QueryBuilder::select(
-            "u.id",
-            "u.prenom",
-            "u.nom",
-            "l.num_logement",
-
-            "IF(u.id = l.proprietaire, 'Propriétaire', 'Résident') AS statut",
-
-            "IF(
-            (SELECT partager_contact FROM proprietaires WHERE id_proprietaire = u.id) = 1 
-            OR 
-            (SELECT partager_contact FROM residents WHERE id_resident = u.id) = 1, 
-            u.telephone, ''
-            ) AS telephone",
-
-            "IF(
-            (SELECT partager_contact FROM proprietaires WHERE id_proprietaire = u.id) = 1 
-            OR 
-            (SELECT partager_contact FROM residents WHERE id_resident = u.id) = 1, 
-            u.email, ''
-            ) AS email",
-
-            "l.ID_copropriete"
-        )
-            ->from("utilisateurs u, logements l")
-            ->where("l.ID_copropriete = :id_copro", [":id_copro" => $id_copropriete])
-            ->where("(u.id = l.locataire OR u.id = l.proprietaire)")
-            ->where("u.id != :id_user", [":id_user" => $id_user])
-            ->orderBy("u.id");
-
-        return $this->db->fetchAll($query->getSQL(), $query->getParams());
-    }
-    /**
-     * Récupère tous les incidents d'une copropriété, triés par date de signalement.
-     */
-    public function GetIncidentByCopro(int $id_copropriete): array
-    {
-        $query = QueryBuilder::select(
-            "i.num_incident",
-            "i.titre",
-            "i.description",
-            "i.date_signalement",
-            "i.celui_qui_signale",
-            "i.statut",
-            "i.url_photo"
-        )
-            ->from("incidents i")
-            ->where("i.id_copropriete = :id", [":id" => $id_copropriete])
-            ->orderBy("i.date_signalement", "ASC");
-
-        return $this->db->fetchAll($query->getSQL(), $query->getParams());
-    }
-    /**
-     * Récupère tous les votes d'un devis filtrés par copropriété.
-     */
-    public function getVotesDevis(int $id_copropriete): array
-    {
-        $query = QueryBuilder::select("v.id_devis", "v.id_proprietaire")
-            ->from("votes v, devis d, appels_offres ao")
-            ->where("v.id_devis = d.id_devis")
-            ->where("d.ID_appel_offre = ao.ID_appel_offre")
-            ->where("ao.ID_copropriete = :id", [":id" => $id_copropriete])
-            ->orderBy("v.id_proprietaire");
-
-        return $this->db->fetchAll($query->getSQL(), $query->getParams());
-    }
-    /**
-     * Récupère tous les votes d'un incident filtrés par copropriété.
-     */
-
-    public function getVotesIncident(int $id_copropriete): array
-    {
-        $query = QueryBuilder::select("v.num_incident", "v.id_proprietaire")
-            ->from("votes_incident v, incidents i")
-            ->where("v.num_incident = i.num_incident")
-            ->where("i.id_copropriete = :id", [":id" => $id_copropriete])
-            ->orderBy("v.id_proprietaire");
-
-        return $this->db->fetchAll($query->getSQL(), $query->getParams());
-    }
-
-    public function getUserByEmail(string $email): array|false
-    {
-        $query = QueryBuilder::select(
-            "id",
-            "email",
-            "mot_de_passe",
-        )
-            ->from("utilisateurs")
-            ->where("email = :email", [
-                ":email" => $email
-            ])
-            ->limit(1);
-
-        return $this->db->fetch(
-            $query->getSQL(),
-            $query->getParams()
-        );
-    }
-
-    public function GetAllSecteurActivite(): array
-    {
-        $query = QueryBuilder::select(
-            "id_secteur_activite",
-            "nom_du_secteur"
-        )
-            ->from("secteurs_activite")
-            ->orderBy("id_secteur_activite");
-        return $this->db->fetchAll(
-            $query->getSQL(),
-            $query->getParams()
-        );
-    }
-
-    public function getCoprosBySyndic(int $idSyndic): array|false
-    {
-        $sql = QueryBuilder::select("id_copropriete", "nom_copropriete")
-            ->from("coproprietes")
-            ->where("id_syndic = :id_syndic", [":id_syndic" => $idSyndic]);
-
-        return $this->db->fetchAll($sql->getSQL(), $sql->getParams());
-    }
-
-    public function getIdSyndicByIdUser(int $id_user): int
-    {
-        $sql = QueryBuilder::select("id_syndic")
-            ->from("syndic")
-            ->where("id_responsable = :id_user", [":id_user" => $id_user]);
-
-        $result = $this->db->fetch($sql->getSQL(), $sql->getParams());
-        return $result ? (int) $result['id_syndic'] : false;
-    }
-
-
-    /** ==================================
-     *  ===========P O S T================
-     *  ================================== */
-
+    /** Insère un nouvel utilisateur et retourne son id auto-généré */
     public function Create_User(array $body): int
     {
         $sql = "INSERT INTO utilisateurs
@@ -286,42 +136,160 @@ class DataQuery
         $newUserId = (int) $this->db->lastInsertId();
         return $newUserId;
     }
-
-
-    public function Create_Syndic(int $userId, array $syndic): int
+    /** Récupère un user par son email — utilisé pour login et vérification doublon */
+    public function getUserByEmail(string $email): array|false
     {
-        $sql = "INSERT INTO syndic
-                (id_responsable, nom_syndic, ville, code_postal)
-            VALUES
-                (:responsable, :nom_syndic, :ville, :code_postal)";
+        $query = QueryBuilder::select(
+            "id",
+            "email",
+            "mot_de_passe",
+        )
+            ->from("utilisateurs")
+            ->where("email = :email", [
+                ":email" => $email
+            ])
+            ->limit(1);
 
-        $this->db->send($sql, [
-            ':responsable' => $userId,
-            ':nom_syndic'  => $syndic['nom_syndic'],
-            ':ville'       => $syndic['ville']      ?? null,
-            ':code_postal' => $syndic['code_postal'] ?? null,
-        ]);
-
-        return $this->db->lastInsertId();
+        return $this->db->fetch(
+            $query->getSQL(),
+            $query->getParams()
+        );
     }
 
-    public function Create_Entreprise(int $userId, array $entreprise): void
+    /* ┌─────────────────────────────────────────────────────┐
+     * │                  L O G E M E N T S                  │
+     * └─────────────────────────────────────────────────────┘ */
+
+    /** Récupère le logement d'un user (locataire ou propriétaire) */
+    public function getLogement(int $id): array|false
     {
-        $sql = "INSERT INTO entreprises
-                (responsable, nom_entreprise, ville, code_postal, secteur_activité_principal, secteur_activité_second)
-            VALUES
-                (:responsable, :nom_entreprise, :ville, :code_postal, :secteur_principal, :secteur_second)";
+        $query = QueryBuilder::select("ID_copropriete", "num_logement")
+            ->from("logements")
+            ->where("locataire = :id OR proprietaire = :id", [":id" => $id])
+            ->limit(1);
+
+        return $this->db->fetch($query->getSQL(), $query->getParams());
+    }
+
+        public function Create_Logement(array $body): void
+    {
+        $sql = "INSERT INTO logements
+                    (num_logement, id_copropriete, proprietaire, locataire)
+                VALUES
+                    (:num_logement, :id_copropriete, :proprietaire, :locataire)";
 
         $this->db->send($sql, [
-            ':responsable'      => $userId,
-            ':nom_entreprise'   => $entreprise['nom_entreprise'],
-            ':ville'            => $entreprise['ville']               ?? null,
-            ':code_postal'      => $entreprise['code_postal']         ?? null,
-            ':secteur_principal' => $entreprise['secteur_principal'],
-            ':secteur_second'   => $entreprise['secteur_secondaire']  ?? null,
+            ':num_logement'   => $body['num_logement'],
+            ':id_copropriete' => $body['id_copropriete'],
+            ':proprietaire'   => $body['proprietaire'],
+            ':locataire'      => $body['locataire'],
         ]);
     }
 
+    public function getLogementByCoproAndNum(int $copro ,int $num_logement ){
+
+        $sql = QueryBuilder::select("l.num_logement, l.locataire")
+            ->from("logements l")
+            ->where("l.id_coproprietes = :id_corpo", [":id_corpo" => $copro])
+            ->where("l.num_logement = :num_logement", [":num_logement" => $num_logement]);
+        $result = $this->db->fetch($sql->getSQL(), $sql->getParams());
+        return $result;
+
+    }
+
+    public function Create_Resident(int $userId): void
+    {
+        $sql = "INSERT INTO residents (id_resident, partager_contact) VALUES (:id, 0)";
+        $this->db->send($sql, [':id' => $userId]);
+    }
+
+    public function Create_Proprio(int $userId): void
+    {
+        $sql = "INSERT INTO proprietaires (id_proprietaire, partager_contact) VALUES (:id, 0)";
+        $this->db->send($sql, [':id' => $userId]);
+    }
+
+
+
+
+    /**
+     * Récupère les voisins d'une copropriété.
+     *
+     * Deux requêtes séparées (proprios + résidents) pour éviter les doublons
+     * liés au produit cartésien des jointures implicites.
+     *
+     * Les coordonnées (téléphone, email) sont masquées si l'utilisateur
+     * n'a pas activé le partage de contact.
+     *
+     * @param int $id_copropriete  ID de la copropriété
+     * @param int $id_user         ID de l'utilisateur courant (exclu des résultats)
+     * @return array               Liste des voisins avec statut et coordonnées
+     */
+
+
+    //SOUCIS DE COMPREHENTION VOISIN partage= 1 ON VX PARTAGER CONTACT OU PAS????
+
+
+    public function getVoisinsByCopro(int $id_copropriete, int $id_user): array
+    {
+        // ── 1. Récupère les proprios ───────────────────────────────────
+        $queryProprio = QueryBuilder::select(
+            "u.id",
+            "u.prenom",
+            "u.nom",
+            "l.num_logement",
+            "l.ID_copropriete",
+            "'Propriétaire' AS statut",
+            "u.telephone",
+            "u.email",
+            "p.partager_contact AS partager_contact"
+        )
+            ->from("utilisateurs u, logements l, proprietaires p")
+            ->where("l.ID_copropriete = :id_copro", [":id_copro" => $id_copropriete])
+            ->where("u.id = l.proprietaire")
+            ->where("p.id_proprietaire = u.id")
+            ->where("u.id != :id_user", [":id_user" => $id_user]);
+
+        // ── 2. Récupère les résidents ──────────────────────────────────
+        $queryResident = QueryBuilder::select(
+            "u.id",
+            "u.prenom",
+            "u.nom",
+            "l.num_logement",
+            "l.ID_copropriete",
+            "'Résident' AS statut",
+            "u.telephone",
+            "u.email",
+            "r.partager_contact AS partager_contact"
+        )
+            ->from("utilisateurs u, logements l, residents r")
+            ->where("l.ID_copropriete = :id_copro", [":id_copro" => $id_copropriete])
+            ->where("u.id = l.locataire")
+            ->where("r.id_resident = u.id")
+            ->where("u.id != :id_user", [":id_user" => $id_user]);
+
+        $voisins = array_merge(
+            $this->db->fetchAll($queryProprio->getSQL(), $queryProprio->getParams()),
+            $this->db->fetchAll($queryResident->getSQL(), $queryResident->getParams())
+        );
+        //la séparation des requète permet de ne pas d'avoir de doublon sur les partager_contact car on recoit int(Null)->0 et donc on affiche un fois qqn avec et sans ses contacts
+        foreach ($voisins as &$v) {
+            if (!$v['partager_contact']) {
+                $v['telephone'] = '';
+                $v['email']     = '';
+            }
+            unset($v['partager_contact']); //enlève partager contact des données a renvoyer
+        }
+
+        return $voisins;
+    }
+
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │              C O P R O P R I É T É S                │
+     * └─────────────────────────────────────────────────────┘ */
+
+    /** Insère une copropriété et retourne son id */
     public function Create_Copro(array $body): int
     {
         $sql = "INSERT INTO coproprietes
@@ -342,82 +310,380 @@ class DataQuery
         return $newCoproId;
     }
 
+    /* get Copros d'un syndic */
+    public function getCoprosBySyndic(int $idSyndic): array|false
+    {
+        $sql = QueryBuilder::select("id_copropriete", "nom_copropriete")
+            ->from("coproprietes")
+            ->where("id_syndic = :id_syndic", [":id_syndic" => $idSyndic])
+            ->orderBy("nom_copropriete", "ASC");
+
+        return $this->db->fetchAll($sql->getSQL(), $sql->getParams());
+    }
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │                  I N C I D E N T S                  │
+     * └─────────────────────────────────────────────────────┘ */
+    /**
+     * Récupère tous les votes d'un incident filtrés par copropriété.
+     */
+
+    public function getVotesIncident(int $id_copropriete): array
+    {
+        $query = QueryBuilder::select("v.num_incident", "v.id_proprietaire")
+            ->from("votes_incident v, incidents i")
+            ->where("v.num_incident = i.num_incident")
+            ->where("i.id_copropriete = :id", [":id" => $id_copropriete])
+            ->orderBy("v.id_proprietaire");
+
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
+
+    /**
+     * Récupère tous les incidents d'une copropriété, triés par date de signalement
+     */
+    public function GetIncidentByCopro(int $id_copropriete): array
+    {
+        $query = QueryBuilder::select(
+            "i.num_incident",
+            "i.titre",
+            "i.description",
+            "i.celui_qui_signale",
+            "i.statut",
+            "i.date_signalement",
+            "i.url_photo",
+            "u.prenom",
+            "u.nom"
+        )
+            ->from("incidents i, utilisateurs u")
+            ->where("i.id_copropriete = :id AND i.celui_qui_signale = u.id", [":id" => $id_copropriete])
+            ->orderBy("i.date_signalement", "DESC");
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
+
+    /**
+     * Récupère le Top 3 des incidents ayant le plus de votes
+     */
+    public function getIncidentsPrioritaires(int $id_copropriete): array
+    {
+        $query = QueryBuilder::select(
+            "i.num_incident AS id",
+            "i.titre",
+            "i.description",
+            "i.statut",
+            "i.url_photo",
+            "COUNT(v.id_proprietaire) AS totalVotes"
+        )
+            ->from("incidents i, votes_incident v")
+            ->where("i.num_incident = v.num_incident")
+            ->where("i.id_copropriete = :id GROUP BY i.num_incident", [":id" => $id_copropriete])
+            //->groupBy("i.num_incident") // on regroupe pour pouvoir compter
+            ->orderBy("totalVotes", "DESC")
+            ->limit(3);
+
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
+
+    /**
+     * Récupère tous les appels d'offres d'une copropriété avec leurs devis associés (version sans JOIN).
+     */
+    public function GetDevisByCopro(int $id_copropriete): array
+    {
+        // recup les appels d'offres
+        $queryAO = QueryBuilder::select(
+            "id_appel_offre",
+            "titre_appel_offre",
+            "description",
+            "date_mise_en_ligne",
+            "date_expiration"
+        )
+            ->from("appels_offres")
+            ->where("id_copropriete = :id", [":id" => $id_copropriete]);
+
+        $appels = $this->db->fetchAll($queryAO->getSQL(), $queryAO->getParams());
+
+        // recup les devis et les entreprises associees à l'appel d'offre
+        foreach ($appels as &$appel) {
+            $queryDevis = QueryBuilder::select(
+                "d.id_devis",
+                "d.titre_devis",
+                "e.nom_entreprise",
+                "CONCAT('/devis/', d.url_devis) AS fichier" // On mappe url_devis vers "fichier" pour le front
+            )
+                ->from("devis d, entreprises e")
+                ->where("d.id_appel_offre = :id_ao AND d.id_entreprise = e.id_entreprise", [":id_ao" => $appel['id_appel_offre']]);
+
+            $listeDevis = $this->db->fetchAll($queryDevis->getSQL(), $queryDevis->getParams());
+
+            // compte les votes par devis
+            foreach ($listeDevis as &$devis) {
+                $sqlVote = "SELECT COUNT(*) as total FROM votes WHERE id_devis = :id_devis";
+                $res = $this->db->fetch($sqlVote, [":id_devis" => $devis['id_devis']]);
+                $devis['votes'] = (int) $res['total'];
+            }
+
+            $appel['devis'] = $listeDevis;
+            $appel['choixProprio'] = null;
+        }
+
+        return $appels;
+    }
+
+
+    /** Enregistre un signalement de travaux — résident ou proprio uniquement */
+
+    public function signaler_travaux(array $body): array
+    {
+        $sql = "INSERT INTO incidents
+                    (titre, description, url_photo, id_copropriete, celui_qui_signale)
+                VALUES
+                    (:titre, :description, :url_photo, :id_copropriete, :celui_qui_signale)";
+
+        $this->db->send($sql, [
+            ':titre'             => $body['titre'],
+            ':description'       => $body['description'],
+            ':url_photo'         => $body['url_photo']         ?? null,
+            ':id_copropriete'    => $body['id_copropriete'],
+            ':celui_qui_signale' => $body['celui_qui_signale'],
+        ]);
+
+        return ["succes" => true];
+    }
+
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │                    D E V I S                        │
+     * └─────────────────────────────────────────────────────┘ */
+    /**
+     * Récupère tous les votes d'un devis filtrés par copropriété.
+     */
+    public function getVotesDevis(int $id_copropriete): array
+    {
+        $query = QueryBuilder::select("v.id_devis", "v.id_proprietaire")
+            ->from("votes v, devis d, appels_offres ao")
+            ->where("v.id_devis = d.id_devis")
+            ->where("d.ID_appel_offre = ao.ID_appel_offre")
+            ->where("ao.ID_copropriete = :id", [":id" => $id_copropriete])
+            ->orderBy("v.id_proprietaire");
+
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
+    /** Soumission d'un devis par une entreprise */
+    public function devis_entreprise(array $body): array
+    {
+
+        return [];
+    }
+
+
+    /** Vote d'un proprio sur un devis */
+    public function vote(array $body): array
+    {
+
+        return [];
+    }
+    /** Création d'un appel d'offre — syndic uniquement */
+    public function appel_offre(array $body): array
+    {
+
+        return [];
+    }
     public function devis_syndic(array $body): array
     {
-        if ($this->user->getRole() !== "syndic") Error::reject(403, "Accès refusé");
-        // TODO
+
         return [];
+    }
+    public function getAppelOffresByEntreprise(int $id_user): array
+    {
+        $query = QueryBuilder::select(
+            "ao.id_appel_offre",
+            "ao.titre_appel_offre",
+            "ao.description",
+            "ao.date_mise_en_ligne",
+            "ao.date_expiration",
+            "ao.secteur_activité_recherche",
+            "c.code_postal",
+            "i.url_photo",
+            "sa.nom_du_secteur"
+        )
+            ->from("appels_offres ao, entreprises e, coproprietes c, incidents i, secteurs_activite sa")
+            ->where("ao.id_copropriete = c.id_copropriete")
+            ->where("e.responsable = :id", [":id" => $id_user])
+            ->where("(ao.secteur_activité_recherche = e.secteur_activité_principal
+                      OR ao.secteur_activité_recherche = e.secteur_activité_second)")
+            ->where("SUBSTRING(c.code_postal, 1, 2) = SUBSTRING(e.code_postal, 1, 2)")
+            ->where("i.num_incident=ao.num_incident")
+            ->where("ao.secteur_activité_recherche = sa.id_secteur_activite")
+            ->orderBy("ao.date_mise_en_ligne", "DESC");
+
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
+
+
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │                  A R C H I V E S                    │
+     * └─────────────────────────────────────────────────────┘ */
+
+    public function getArchiveByCopro(int $id_copro): array
+    {
+        $query = QueryBuilder::select("a.id_archive", "a.titre_archive", "a.url_fichier", "a.date")
+            ->from("archives a, conseil_syndical c")
+            ->where("a.id_conseil_syndical = c.id_conseil_syndical")
+            ->where("c.id_copropriete = :id_copro", [":id_copro" => $id_copro])
+            ->orderBy("a.date", "DESC");
+
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
+    }
+
+    public function archiver(array $body): array
+    {
+        $sql = "INSERT INTO archives
+                    (titre_archive, date, url_fichier, id_conseil_syndical)
+                VALUES
+                    (:titre_archive, :date, :url_fichier, :id_conseil_syndical)";
+
+        $this->db->send($sql, [
+            ':titre_archive'       => $body['titre_archive'],
+            ':date'                => date("Y-m-d"),
+            ':url_fichier'         => $body['url_fichier'],
+            ':id_conseil_syndical' => $body['id_conseil_syndical'],
+        ]);
+
+        return ["succes" => true];
+    }
+
+
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │                   S Y N D I C                       │
+     * └─────────────────────────────────────────────────────┘ */
+    public function getIdSyndicByIdUser(int $id_user): int
+    {
+        $sql = QueryBuilder::select("id_syndic")
+            ->from("syndic")
+            ->where("id_responsable = :id_user", [":id_user" => $id_user]);
+
+        $result = $this->db->fetch($sql->getSQL(), $sql->getParams());
+        return $result ? (int) $result['id_syndic'] : false;
+    }
+
+    public function Create_Syndic(int $userId, array $syndic): int
+    {
+        $sql = "INSERT INTO syndic
+                 (id_responsable, nom_syndic, ville, code_postal)
+             VALUES
+                 (:responsable, :nom_syndic, :ville, :code_postal)";
+
+        $this->db->send($sql, [
+            ':responsable' => $userId,
+            ':nom_syndic'  => $syndic['nom_syndic'],
+            ':ville'       => $syndic['ville']      ?? null,
+            ':code_postal' => $syndic['code_postal'] ?? null,
+        ]);
+
+        return $this->db->lastInsertId();
+    }
+
+
+
+    public function GetAllSecteurActivite(): array
+    {
+        $query = QueryBuilder::select(
+            "id_secteur_activite",
+            "nom_du_secteur"
+        )
+            ->from("secteurs_activite")
+            ->orderBy("id_secteur_activite");
+        return $this->db->fetchAll(
+            $query->getSQL(),
+            $query->getParams()
+        );
+    }
+
+    /* ┌─────────────────────────────────────────────────────┐
+ * │               E N T R E P R I S E S                 │
+ * └─────────────────────────────────────────────────────┘ */
+
+    public function Create_Entreprise(int $userId, array $entreprise): void
+    {
+        $sql = "INSERT INTO entreprises
+                (responsable, nom_entreprise, ville, code_postal, secteur_activité_principal, secteur_activité_second)
+            VALUES
+                (:responsable, :nom_entreprise, :ville, :code_postal, :secteur_principal, :secteur_second)";
+
+        $this->db->send($sql, [
+            ':responsable'      => $userId,
+            ':nom_entreprise'   => $entreprise['nom_entreprise'],
+            ':ville'            => $entreprise['ville']               ?? null,
+            ':code_postal'      => $entreprise['code_postal']         ?? null,
+            ':secteur_principal' => $entreprise['secteur_principal'],
+            ':secteur_second'   => $entreprise['secteur_secondaire']  ?? null,
+        ]);
+    }
+
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │     A N N O N C E S  /  N O T I F I C A T I O N S   │
+     * └─────────────────────────────────────────────────────┘ */
+
+    /**
+     * Récupère toutes les annonces d'une copropriété, triées de la plus récente à la plus ancienne.
+     */
+    public function GetAnnoncesByID(int $id_copropriete): array
+    {
+        $query = QueryBuilder::select(
+            "titre_annonce",
+            "message_annonce",
+            "date_mise_en_ligne_annonce",
+            "date_expiration_annonce"
+        )
+            ->from("annonces")
+            ->where("id_copropriete = :id", [":id" => $id_copropriete])
+            ->orderBy("date_mise_en_ligne_annonce", "DESC"); // de la + à la - recentes
+
+        return $this->db->fetchAll($query->getSQL(), $query->getParams());
     }
 
     public function change_etat(array $body): array
     {
-        if ($this->user->getRole() !== "syndic") Error::reject(403, "Accès refusé");
-        // TODO
+
         return [];
     }
 
     public function change_prem_user(array $body): array
     {
-        if ($this->user->getRole() !== "syndic") Error::reject(403, "Accès refusé");
-        // TODO
+
         return [];
     }
 
     public function creation_espace(array $body): array
     {
-        if ($this->user->getRole() !== "syndic") Error::reject(403, "Accès refusé");
-        // TODO
+
         return [];
     }
 
     public function notification(array $body): array
     {
-        if ($this->user->getRole() !== "syndic") Error::reject(403, "Accès refusé");
-        // TODO
+
         return [];
     }
 
-    public function appel_offre(array $body): array
-    {
-        if ($this->user->getRole() !== "syndic") Error::reject(403, "Accès refusé");
-        // TODO
-        return [];
-    }
+    /** ==================================
+     *  ===========P O S T================
+     *  ================================== */
 
-    public function devis_entreprise(array $body): array
-    {
-        if ($this->user->getRole() !== "entreprise") Error::reject(403, "Accès refusé");
-        // TODO
-        return [];
-    }
 
-    public function vote(array $body): array
-    {
-        if ($this->user->getRole() !== "proprietaire") Error::reject(403, "Accès refusé");
-        // TODO
-        return [];
-    }
 
-    public function archiver(array $body): array
-    {
-        if ($this->user->getRole() !== "conseil_syndical") Error::reject(403, "Accès refusé");
-        // TODO
-        return [];
-    }
 
-    public function signaler_travaux(array $body): array
-    {
-        if ($this->user->getRole() !== "resident" && $this->user->getRole() !== "proprietaire") {
-            Error::reject(403, "Accès refusé");
-        }
-        // TODO
-        return [];
-    }
 
-    /**  =======================================
-     *   ===========C O O K I E ================
-     *   ======================================= */
 
+
+
+
+    /* ┌─────────────────────────────────────────────────────┐
+     * │           S E S S I O N  /  C O O K I E             │
+     * └─────────────────────────────────────────────────────┘ */
 
     public function setUserSession(string $userId, string $token, string $validity): bool
     {
@@ -447,9 +713,10 @@ class DataQuery
         if (!$user) return false;
 
         // ── 2. Récupère la copro liée si elle existe(Hydratation de user) ────────
-        $copro = QueryBuilder::select("id_copropriete")
-            ->from("logements l")
-            ->where("l.proprietaire = :id", [":id" => $user['id']])
+        $copro = QueryBuilder::select("l.id_copropriete", "c.nom_copropriete")
+            ->from("logements l, coproprietes c")
+            ->where("(l.proprietaire = :id OR l.locataire = :id)", [":id" => $user['id']])
+            ->where("l.id_copropriete = c.id_copropriete")
             ->limit(1);
 
         $details = $this->db->fetch($copro->getSQL(), $copro->getParams());
