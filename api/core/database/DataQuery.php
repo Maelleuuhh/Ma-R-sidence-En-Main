@@ -186,16 +186,18 @@ class DataQuery
         ]);
     }
 
-    public function getLogementByCoproAndNum(int $copro, int $num_logement, int $userId)
+    public function getLogementByCoproAndNum(int $copro, int $num_logement, ?int $user_id = null): array|false
     {
-
-        $sql = QueryBuilder::select("l.num_logement, l.locataire", "l.proprietaire")
+        $sql = QueryBuilder::select("l.num_logement", "l.locataire", "l.proprietaire")
             ->from("logements l")
-            ->where("l.id_copropriete = :id_corpo", [":id_corpo" => $copro])
-            ->where("l.num_logement = :num_logement", [":num_logement" => $num_logement])
-            ->where("l.locataire = :id OR l.proprietaire = :id", [":id" => $userId]);
-        $result = $this->db->fetch($sql->getSQL(), $sql->getParams());
-        return $result;
+            ->where("l.id_copropriete = :id_copro", [":id_copro" => $copro])
+            ->where("l.num_logement = :num_logement", [":num_logement" => $num_logement]);
+
+        if ($user_id !== null) {
+            $sql->where("l.locataire = :id OR l.proprietaire = :id", [":id" => $user_id]);
+        }
+
+        return $this->db->fetch($sql->getSQL(), $sql->getParams());
     }
 
     public function Create_Resident(int $userId): void

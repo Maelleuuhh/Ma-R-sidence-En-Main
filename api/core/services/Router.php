@@ -275,7 +275,7 @@ class Router
             $role = $userData['role'];
 
             // 1. Vérifie logement
-            $logement = $this->db->getLogementByCoproAndNum($num_logement, $id_copropriete, $userId);
+            $logement = $this->db->getLogementByCoproAndNum($num_logement, $id_copropriete);
 
             if ($logement) {
                 if (!empty($logement['locataire'])) {
