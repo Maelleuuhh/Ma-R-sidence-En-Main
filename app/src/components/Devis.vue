@@ -1,6 +1,6 @@
 <script setup>
 import { ref, inject, onMounted } from 'vue';
-import { etat, recupererDevis } from '../store.js'
+import { etat, recupererDevis, envoyerVoteDevis } from '../store.js'
 console.log(etat.value.role)
 
 const appelsDOffres = ref([]);
@@ -21,9 +21,27 @@ const classerDevis = (listeDevis) => {
     return [...listeDevis].sort((a, b) => b.votes - a.votes);
 };
 
-const gererVote = (idAppelOffre) => {
-    console.log("Le proprietaire a voté !")
-    // après faudra faire le lien avec l'api
+const gererVote = async (appel) => {
+    // On récupère l'ID du devis sélectionné par le bouton radio
+    const idDevisSelected = appel.choixProprio;
+
+    if (!idDevisSelected) {
+        alert("Veuillez d'abord sélectionner un devis !");
+        return;
+    }
+
+    console.log("Le proprietaire vote pour le devis n° :", idDevisSelected);
+
+    // On appelle notre nouvelle fonction du store
+    const succes = await envoyerVoteDevis(idDevisSelected);
+
+    if (succes) {
+        console.log("Votre vote a bien été pris en compte !");
+        // On recharge la liste des devis depuis la BDD pour mettre à jour l'affichage
+        appelsDOffres.value = await recupererDevis();
+    } else {
+        console.log("Une erreur est survenue lors du vote.");
+    }
 };
 
 </script>
@@ -36,11 +54,11 @@ const gererVote = (idAppelOffre) => {
     </div>
 
     <div v-else class="liste-appel-d-offres">
-        <div v-for="appel in appelsDOffres" :key="appel.id" class="appel-d-offres blanc">
+        <div v-for="appel in appelsDOffres" :key="appel.id_devis" class="appel-d-offres blanc">
             <div class="haut">
                 <h2 class="font-seasons">{{ appel.titre_appel_offre }}</h2>
                 <div class="voir-devis">
-                    <a v-for="(devis, index) in appel.devis" :key="devis.id" :href="devis.fichier" target="_blank"
+                    <a v-for="(devis, index) in appel.devis" :key="devis.id_devis" :href="devis.fichier" target="_blank"
                         class="font-serif marronf">Ouvrir {{ devis.titre_devis }} ({{ devis.nom_entreprise }})</a>
                 </div>
                 <div class="haut-footer">
@@ -49,14 +67,13 @@ const gererVote = (idAppelOffre) => {
                 </div>
             </div>
             <div class="bas">
-                <form v-if="etat.role === 'proprio'" class="vote-devis" @submit.prevent="gererVote">
+                <form v-if="etat.role === 'proprio'" class="vote-devis" @submit.prevent="gererVote(appel)">
                     <h3 class="font-seasons marronf centre">Choisir un devis</h3>
-
                     <div class="vote">
                         <div class="groupe-deviss">
-                            <div class="groupe-devis" v-for="devis in appel.devis" :key="devis.id">
+                            <div class="groupe-devis" v-for="devis in appel.devis" :key="devis.id_devis">
                                 <label class="radio-item font-serif marronf">
-                                    <input type="radio" :name="'vote-' + appel.id" :value="devis.id"
+                                    <input type="radio" :name="'vote-' + appel.id_appel_offre" :value="devis.id_devis"
                                         v-model="appel.choixProprio" />
                                     {{ devis.titre_devis }} proposé par {{ devis.nom_entreprise }}
                                 </label>
@@ -70,7 +87,7 @@ const gererVote = (idAppelOffre) => {
                 <div v-else-if="etat.role === 'syndic'" class="vue-syndic marronc">
                     <h3 class="font-seasons marronf centre">Classement des votes</h3>
                     <div class="classement">
-                        <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id">
+                        <div class="classement-devis" v-for="(devis) in classerDevis(appel.devis)" :key="devis.id_devis">
                             <div class="infos-devis">
                                 <p class="marronf">{{ devis.titre_devis }} <span class="entreprise marronc">par {{
                                     devis.nom_entreprise }}</span></p>

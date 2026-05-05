@@ -601,3 +601,29 @@ export const creerIncident = async (donneesFormData) => {
     etat.value.chargement = false;
   }
 };
+
+// Envoyer un vote pour un devis
+export const envoyerVoteDevis = async (idDevis) => {
+  try {
+    etat.value.chargement = true;
+
+    const data = await requeteAPI("dashboard/vote", {
+      method: "POST",
+      body: JSON.stringify({ id_devis: idDevis }),
+    });
+
+    if (data.succes === true) {
+      return true;
+    } else {
+      etat.value.messageErreur =
+        data.messageErreur || "Erreur lors de l'enregistrement du vote.";
+      return false;
+    }
+  } catch (error) {
+    console.error("Erreur API lors du vote :", error);
+    etat.value.messageErreur = "Impossible de joindre le serveur.";
+    return false;
+  } finally {
+    etat.value.chargement = false;
+  }
+};

@@ -275,7 +275,7 @@ class Router
             $role = $userData['role'];
 
             // 1. Vérifie logement
-            $logement = $this->db->getLogementByCoproAndNum($num_logement, $id_copropriete);
+            $logement = $this->db->getLogementByCoproAndNum($num_logement, $id_copropriete, $userId);
 
             if ($logement) {
                 if (!empty($logement['locataire'])) {
@@ -291,6 +291,10 @@ class Router
             $userId = (int) $this->auth->signup($userData, [], []);
             if (!$userId) Error::reject(500, "Erreur création user");
 
+            // 5. Entité liée
+            if ($role === 'resident') $this->db->Create_Resident($userId);
+            if ($role === 'proprio')  $this->db->Create_Proprio($userId);
+
             // 3. Création logement
             $this->db->Create_Logement([
                 'num_logement'   => $num_logement,
@@ -300,13 +304,8 @@ class Router
             ]);
 
             // 4. Vérification
-            $check = $this->db->getLogementByCoproAndNum($num_logement, $id_copropriete);
+            $check = $this->db->getLogementByCoproAndNum($num_logement, $id_copropriete, $userId);
             if (!$check) Error::reject(500, "Erreur création logement");
-
-            // 5. Entité liée
-            if ($role === 'resident') $this->db->Create_Resident($userId);
-            if ($role === 'proprio')  $this->db->Create_Proprio($userId);
-
             return ["succes" => true];
         }
 

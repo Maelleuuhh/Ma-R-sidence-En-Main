@@ -171,7 +171,7 @@ class DataQuery
         return $this->db->fetch($query->getSQL(), $query->getParams());
     }
 
-        public function Create_Logement(array $body): void
+    public function Create_Logement(array $body): void
     {
         $sql = "INSERT INTO logements
                     (num_logement, id_copropriete, proprietaire, locataire)
@@ -186,15 +186,16 @@ class DataQuery
         ]);
     }
 
-    public function getLogementByCoproAndNum(int $copro ,int $num_logement ){
+    public function getLogementByCoproAndNum(int $copro, int $num_logement, int $userId)
+    {
 
-        $sql = QueryBuilder::select("l.num_logement, l.locataire")
+        $sql = QueryBuilder::select("l.num_logement, l.locataire", "l.proprietaire")
             ->from("logements l")
-            ->where("l.id_coproprietes = :id_corpo", [":id_corpo" => $copro])
-            ->where("l.num_logement = :num_logement", [":num_logement" => $num_logement]);
+            ->where("l.id_copropriete = :id_corpo", [":id_corpo" => $copro])
+            ->where("l.num_logement = :num_logement", [":num_logement" => $num_logement])
+            ->where("l.locataire = :id OR l.proprietaire = :id", [":id" => $userId]);
         $result = $this->db->fetch($sql->getSQL(), $sql->getParams());
         return $result;
-
     }
 
     public function Create_Resident(int $userId): void
