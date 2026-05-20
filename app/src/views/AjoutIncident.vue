@@ -66,7 +66,7 @@ const gererIncident = async () => {
         </div>
         <div class="input-group">
           <label>Description</label>
-          <textarea v-model="description" rows="4" class="champ-texte font-serif" required></textarea>
+          <textarea v-model="description_incident" rows="4" class="champ-texte font-serif" required></textarea>
         </div>
 
         <div class="input-group">

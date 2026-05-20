@@ -171,7 +171,7 @@ class Router
 
         if ($context === ["signup"]) {
             $result = $this->auth->signup($body["user"], $body["entreprise"] ?? [], $body["syndic"] ?? []);
-            if ($result !== 1) Error::reject(500, "Not found");
+            if (!$result) Error::reject(500, "Not found");
 
             return ["succes" => true];
         }
@@ -335,7 +335,7 @@ class Router
         if ($id) {
             // Syndic — copro active via header
             if ($role === 'syndic') {
-                $idCoproHeader = $this->request->get("copro_active");
+                $idCoproHeader =  $_SERVER['HTTP_X_COPRO_ACTIVE'] ?? "";
                 foreach ($this->user->getCopros() ?? [] as $c) {
                     if ($c['id_copropriete'] == $idCoproHeader) {
                         $this->user->setCoproPrincipale($c['id_copropriete'], $c['nom_copropriete']);

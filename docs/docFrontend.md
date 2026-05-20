@@ -159,11 +159,6 @@ L'affichage est découpé en 4 niveaux de dossiers :
 
 ## Styles et charte graphique
 
-**Couleurs :**
-- Bleu foncé (`#48559b`) : utilisé pour les textes (classe `.marronf`), le menu latéral et les survols
-- Bleu (`#6775d1`) : utilisé pour les fonds des cartes et les boutons principaux (classe `.marronc` ou `.carre-marronc`)
-- Blanc (`#fff`) : fond général de l'application (classe `.blanc`)
-
 **Polices :**
 - `.font-seasons` : police "Seasons" utilisée pour les titres
 - `.font-serif` : police "DM Serif Display" utilisée pour le corps de texte

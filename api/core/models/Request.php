@@ -5,6 +5,7 @@ namespace core\models;
 // Uses
 use core\middleware\Security;
 use core\middleware\Json;
+use core\middleware\Error;
 
 /**
  * Récupération des données de la requête.
